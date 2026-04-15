@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХимКонспект — Конспекты по химии</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C3CE1;
+            --primary-light: #8B5CF6;
+            --primary-dark: #5228CC;
+            --accent: #06D6A0;
+            --accent2: #FF6B6B;
+            --bg: #0F0F1A;
+            --bg-card: #1A1A2E;
+            --bg-card-hover: #222240;
+            --text: #E8E8F0;
+            --text-muted: #9090A8;
+            --border: #2A2A45;
+            --grade8: #6C3CE1;
+            --grade9: #06D6A0;
+            --grade10: #FF6B6B;
+            --grade11: #FFD93D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== ФОНОВАЯ АНИМАЦИЯ ===== */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-decoration .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-decoration .orb:nth-child(1) {
+            width: 400px; height: 400px;
+            background: var(--primary);
+            top: -100px; left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-decoration .orb:nth-child(2) {
+            width: 300px; height: 300px;
+            background: var(--accent);
+            top: 50%; right: -80px;
+            animation-delay: -7s;
+        }
+
+        .bg-decoration .orb:nth-child(3) {
+            width: 350px; height: 350px;
+            background: var(--accent2);
+            bottom: -100px; left: 30%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.95); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
+        }
+
+        /* ===== ХИМИЧЕСКИЕ ЭЛЕМЕНТЫ (декор) ===== */
+        .chem-elements {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .chem-symbol {
+            position: absolute;
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(108, 60, 225, 0.1);
+            animation: drift 30s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2));
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 16px;
+            gap: 8px;
+            width: 320px;
+            transition: border-color 0.3s;
+        }
+
+        .header-search:focus-within {
+            border-color: var(--primary-light);
+        }
+
+        .header-search input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header-search input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== НАВИГАЦИЯ ПО КЛАССАМ ===== */
+        .grade-nav {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+        }
+
+        .grade-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .grade-tab {
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grade-tab::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .grade-tab:hover {
+            transform: translateY(-2px);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .grade-tab[data-grade="8"]:hover,
+        .grade-tab[data-grade="8"].active {
+            border-color: var(--grade8);
+            background: var(--grade8);
+            box-shadow: 0 4px 20px rgba(108, 60, 225, 0.4);
+        }
+
+        .grade-tab[data-grade="9"]:hover,
+        .grade-tab[data-grade="9"].active {
+            border-color: var(--grade9);
+            background: var(--grade9);
+            box-shadow: 0 4px 20px rgba(6, 214, 160, 0.4);
+            color: #0F0F1A;
+        }
+
+        .grade-tab[data-grade="10"]:hover,
+        .grade-tab[data-grade="10"].active {
+            border-color: var(--grade10);
+            background: var(--grade10);
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .grade-tab[data-grade="11"]:hover,
+        .grade-tab[data-grade="11"].active {
+            border-color: var(--grade11);
+            background: var(--grade11);
+            box-shadow: 0 4px 20px rgba(255, 217, 61, 0.4);
+            color: #0F0F1A;
+        }
+
+        .grade-tab .tab-count {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-left: 6px;
+        }
+
+        /* ===== КОНТЕНТ ===== */
+        .content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .grade-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .grade-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header .grade-badge {
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .grade-section[data-grade="8"] .grade-badge {
+            background: rgba(108, 60, 225, 0.2);
+            color: var(--grade8);
+            border: 1px solid rgba(108, 60, 225, 0.3);
+        }
+
+        .grade-section[data-grade="9"] .grade-badge {
+            background: rgba(6, 214, 160, 0.2);
+            color: var(--grade9);
+            border: 1px solid rgba(6, 214, 160, 0.3);
+        }
+
+        .grade-section[data-grade="10"] .grade-badge {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--grade10);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .grade-section[data-grade="11"] .grade-badge {
+            background: rgba(255, 217, 61, 0.2);
+            color: var(--grade11);
+            border: 1px solid rgba(255, 217, 61, 0.3);
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ===== КАРТОЧКИ ТЕМ ===== */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 4px 0 0 4px;
+            transition: height 0.3s;
+        }
+
+        .grade-section[data-grade="8"] .topic-card::before { background: var(--grade8); }
+        .grade-section[data-grade="9"] .topic-card::before { background: var(--grade9); }
+        .grade-section[data-grade="10"] .topic-card::before { background: var(--grade10); }
+        .grade-section[data-grade="11"] .topic-card::before { background: var(--grade11); }
+
+        .topic-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border-color: transparent;
+        }
+
+        .topic-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .topic-number {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .topic-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .grade-section[data-grade="8"] .topic-icon {
+            background: rgba(108, 60, 225, 0.15);
+        }
+        .grade-section[data-grade="9"] .topic-icon {
+            background: rgba(6, 214, 160, 0.15);
+        }
+        .grade-section[data-grade="10"] .topic-icon {
+            background: rgba(255, 107, 107, 0.15);
+        }
+        .grade-section[data-grade="11"] .topic-icon {
+            background: rgba(255, 217, 61, 0.15);
+        }
+
+        .topic-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .topic-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .topic-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .topic-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .topic-arrow {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--text-muted);
+        }
+
+        .topic-card:hover .topic-arrow {
+            background: var(--primary);
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 0;
+                gap: 10px;
+            }
+
+            .header-search {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grade-tabs {
+                gap: 6px;
+            }
+
+            .grade-tab {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 1rem 1.5rem;
+            }
+
+            .content {
+                padding: 0 1rem 3rem;
+            }
+
+            .grade-nav {
+                padding: 0 1rem 1.5rem;
+            }
+        }
+
+        /* ===== СКРОЛЛБАР ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые декорации -->
+    <div class="bg-decoration">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Летающие символы элементов -->
+    <div class="chem-elements" id="chemElements"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">⚗️</div>
+                <div class="logo-text"><span>Хим</span>Конспект</div>
+            </a>
+            <div class="header-search">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="text" placeholder="Поиск конспекта..." id="searchInput">
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Конспекты по <span class="gradient-text">химии</span></h1>
+        <p>Структурированные конспекты для 8–11 классов. Всё самое важное — кратко, понятно и с примерами.</p>
+    </section>
+
+    <!-- НАВИГАЦИЯ ПО КЛАССАМ -->
+    <nav class="grade-nav">
+        <div class="grade-tabs">
+            <button class="grade-tab active" data-grade="8">
+                8 класс <span class="tab-count">6</span>
+            </button>
+            <button class="grade-tab" data-grade="9">
+                9 класс <span class="tab-count">6</span>
+            </button>
+            <button class="grade-tab" data-grade="10">
+                10 класс <span class="tab-count">6</span>
+            </button>
+            <button class="grade-tab" data-grade="11">
+                11 класс <span class="tab-count">6</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- КОНТЕНТ -->
+    <main class="content">
+
+        <!-- ===== 8 КЛАСС ===== -->
+        <section class="grade-section active" data-grade="8">
+            <div class="section-header">
+                <div class="grade-badge">8 КЛАСС</div>
+                <h2>Основы общей химии</h2>
+            </div>
+            <div class="topics-grid">
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 01</span>
+                        <div class="topic-icon">⚛️</div>
+                    </div>
+                    <h3>Предмет химии. Вещества и их свойства</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~10 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 02</span>
+                        <div class="topic-icon">🔢</div>
+                    </div>
+                    <h3>Атомы и молекулы. Химические элементы</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~12 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 03</span>
+                        <div class="topic-icon">📊</div>
+                    </div>
+                    <h3>Периодическая система химических элементов</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~15 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 04</span>
+                        <div class="topic-icon">🧪</div>
+                    </div>
+                    <h3>Химическая связь. Строение вещества</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~14 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 05</span>
+                        <div class="topic-icon">📐</div>
+                    </div>
+                    <h3>Количество вещества. Моль и молярная масса</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~10 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 06</span>
+                        <div class="topic-icon">⚖️</div>
+                    </div>
+                    <h3>Химические реакции. Уравнения реакций</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~13 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== 9 КЛАСС ===== -->
+        <section class="grade-section" data-grade="9">
+            <div class="section-header">
+                <div class="grade-badge">9 КЛАСС</div>
+                <h2>Неорганическая химия</h2>
+            </div>
+            <div class="topics-grid">
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 01</span>
+                        <div class="topic-icon">⚡</div>
+                    </div>
+                    <h3>Электролитическая диссоциация</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~15 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 02</span>
+                        <div class="topic-icon">🌊</div>
+                    </div>
+                    <h3>Кислоты, основания и соли</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~14 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 03</span>
+                        <div class="topic-icon">🔄</div>
+                    </div>
+                    <h3>Окислительно-восстановительные реакции</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~16 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 04</span>
+                        <div class="topic-icon">🔥</div>
+                    </div>
+                    <h3>Металлы и их свойства</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~13 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 05</span>
+                        <div class="topic-icon">💎</div>
+                    </div>
+                    <h3>Неметаллы. Галогены, кислород, сера</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~15 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 06</span>
+                        <div class="topic-icon">🌡️</div>
+                    </div>
+                    <h3>Скорость химических реакций</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~11 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== 10 КЛАСС ===== -->
+        <section class="grade-section" data-grade="10">
+            <div class="section-header">
+                <div class="grade-badge">10 КЛАСС</div>
+                <h2>Органическая химия</h2>
+            </div>
+            <div class="topics-grid">
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 01</span>
+                        <div class="topic-icon">🧬</div>
+                    </div>
+                    <h3>Теория строения органических веществ</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~14 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 02</span>
+                        <div class="topic-icon">🛢️</div>
+                    </div>
+                    <h3>Углеводороды: алканы, алкены, алкины</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~18 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 03</span>
+                        <div class="topic-icon">🔗</div>
+                    </div>
+                    <h3>Ароматические углеводороды. Бензол</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~12 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 04</span>
+                        <div class="topic-icon">🍷</div>
+                    </div>
+                    <h3>Спирты, фенолы, альдегиды</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~16 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 05</span>
+                        <div class="topic-icon">🫧</div>
+                    </div>
+                    <h3>Карбоновые кислоты и сложные эфиры</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~13 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 06</span>
+                        <div class="topic-icon">🧫</div>
+                    </div>
+                    <h3>Углеводы, белки, жиры</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~15 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== 11 КЛАСС ===== -->
+        <section class="grade-section" data-grade="11">
+            <div class="section-header">
+                <div class="grade-badge">11 КЛАСС</div>
+                <h2>Углублённый курс химии</h2>
+            </div>
+            <div class="topics-grid">
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 01</span>
+                        <div class="topic-icon">🧲</div>
+                    </div>
+                    <h3>Строение атома. Квантовые числа</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~16 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 02</span>
+                        <div class="topic-icon">📈</div>
+                    </div>
+                    <h3>Химическая термодинамика</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~15 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 03</span>
+                        <div class="topic-icon">⚖️</div>
+                    </div>
+                    <h3>Химическое равновесие</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~14 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 04</span>
+                        <div class="topic-icon">💧</div>
+                    </div>
+                    <h3>Растворы. pH. Гидролиз солей</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~17 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 05</span>
+                        <div class="topic-icon">⚡</div>
+                    </div>
+                    <h3>Электролиз и гальванические элементы</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~14 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-card-header">
+                        <span class="topic-number">Тема 06</span>
+                        <div class="topic-icon">🔬</div>
+                    </div>
+                    <h3>Качественный и количественный анализ</h3>
+                    <p>Описание скоро появится. Здесь будет конспект по теме.</p>
+                    <div class="topic-meta">
+                        <span>📄 Конспект</span>
+                        <span>⏱ ~12 мин чтения</span>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 ХимКонспект. Все права защищены. Сделано с 💜 для школьников.</p>
+    </footer>
+
+    <script>
+        // ===== Переключение классов =====
+        const tabs = document.querySelectorAll('.grade-tab');
+        const sections = document.querySelectorAll('.grade-section');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const grade = tab.dataset.grade;
+
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                sections.forEach(s => s.classList.remove('active'));
+                document.querySelector(`.grade-section[data-grade="${grade}"]`).classList.add('active');
+            });
+        });
+
+        // ===== Летающие химические символы =====
+        const symbols = ['H', 'He', 'Li', 'C', 'N', 'O', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'K', 'Ca', 'Fe', 'Cu', 'Zn', 'Ag', 'Au', 'Hg', 'Pb'];
+        const container = document.getElementById('chemElements');
+
+        function createChemSymbol() {
+            const el = document.createElement('span');
+            el.classList.add('chem-symbol');
+            el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (12 + Math.random() * 18) + 'px';
+            el.style.animationDuration = (20 + Math.random() * 25) + 's';
+            el.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(el);
+
+            setTimeout(() => el.remove(), 50000);
+        }
+
+        // Создаём начальные символы
+        for (let i = 0; i < 12; i++) {
+            setTimeout(createChemSymbol, i * 800);
+        }
+        // Постоянно добавляем новые
+        setInterval(createChemSymbol, 3000);
+
+        // ===== Поиск =====
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+
+            document.querySelectorAll('.topic-card').forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                const match = !query || title.includes(query) || desc.includes(query);
+                card.style.display = match ? '' : 'none';
+            });
+
+            // Показываем все секции при поиске
+            if (query) {
+                sections.forEach(s => s.classList.add('active'));
+                tabs.forEach(t => t.classList.remove('active'));
+            } else {
+                // Возвращаем активную вкладку
+                const activeTab = document.querySelector('.grade-tab.active');
+                if (activeTab) {
+                    const grade = activeTab.dataset.grade;
+                    sections.forEach(s => s.classList.remove('active'));
+                    document.querySelector(`.grade-section[data-grade="${grade}"]`).classList.add('active');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

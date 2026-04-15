@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный дневник | Умный просмотр</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
+  padding: 40px 20px;
+  color: #1a2634;
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #1e2a3a, #2c3e50, #1e2a3a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 32px;
+  padding: 30px 32px;
+  margin-bottom: 40px;
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.section h2 {
+  margin-bottom: 28px;
+  font-weight: 700;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1e2f3f;
+  border-left: 5px solid #ff9a5a;
+  padding-left: 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  padding: 16px 18px;
+  border-radius: 24px;
+  border: 2px solid #e9edf2;
+  background: #ffffff;
+  font-size: 1rem;
+  transition: all 0.25s;
+  margin-bottom: 20px;
+  outline: none;
+  font-family: inherit;
+}
+
+textarea:focus {
+  border-color: #ff9a5a;
+  box-shadow: 0 0 0 4px rgba(255, 154, 90, 0.1);
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 18px 0 12px;
+  height: 8px;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, #ff6b6b, #ffb347, #6bcf7f);
+  border-radius: 10px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  border: 2px solid #ff9a5a;
+}
+
+.mood-preview {
+  text-align: center;
+  font-size: 68px;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #2c3e50, #1e2a3a);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #1e2a3a, #2c3e50);
+}
+
+/* Стили для поиска и фильтрации */
+.search-section {
+  background: #f8fafc;
+  border-radius: 28px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #e9edf2;
+}
+
+.search-box {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 2px solid #e9edf2;
+  border-radius: 40px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+  background: white;
+}
+
+.search-input:focus {
+  border-color: #ff9a5a;
+  box-shadow: 0 0 0 3px rgba(255, 154, 90, 0.1);
+}
+
+.date-filter {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.date-input {
+  padding: 10px 16px;
+  border: 2px solid #e9edf2;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  outline: none;
+  background: white;
+}
+
+.date-input:focus {
+  border-color: #ff9a5a;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 8px 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  color: #2c3e50;
+}
+
+.filter-chip:hover {
+  border-color: #ff9a5a;
+  background: #fff5eb;
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, #ff9a5a, #ff7e2e);
+  color: white;
+  border-color: transparent;
+}
+
+.clear-filter {
+  background: #e2e8f0;
+  color: #2c3e50;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+}
+
+.results-info {
+  margin: 15px 0;
+  padding: 10px;
+  background: #fff5eb;
+  border-radius: 40px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #ff7e2e;
+}
+
+/* Пагинация */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  color: #2c3e50;
+  min-width: 40px;
+}
+
+.page-btn:hover {
+  border-color: #ff9a5a;
+  background: #fff5eb;
+}
+
+.page-btn.active {
+  background: linear-gradient(135deg, #ff9a5a, #ff7e2e);
+  color: white;
+  border-color: transparent;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Стили для группированных записей по дням */
+.day-group {
+  background: #ffffff;
+  border-radius: 28px;
+  margin-bottom: 20px;
+  border: 1px solid #eef2f8;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  transition: all 0.25s;
+}
+
+.day-group:hover {
+  border-color: #ffd9b5;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #f8fafc, #ffffff);
+  border-bottom: 1px solid #eef2f8;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.day-header:hover {
+  background: #fff9f5;
+}
+
+.day-header.collapsed .day-entries {
+  display: none;
+}
+
+.day-header .toggle-icon {
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+.day-header.collapsed .toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.day-info {
+  flex: 1;
+}
+
+.day-date {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e2a3a;
+  margin-bottom: 4px;
+}
+
+.day-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #5c6f87;
+}
+
+.day-mood {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #ff7e2e;
+}
+
+.day-emoji {
+  font-size: 32px;
+  min-width: 45px;
+  text-align: center;
+}
+
+.day-entries {
+  padding: 0 24px 20px;
+}
+
+.entry-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed #e9edf2;
+}
+
+.entry-item:last-child {
+  border-bottom: none;
+}
+
+.entry-item .entry-emoji {
+  font-size: 28px;
+  min-width: 40px;
+  text-align: center;
+  line-height: 1;
+}
+
+.entry-item .entry-content {
+  flex: 1;
+}
+
+.entry-item .entry-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-bottom: 4px;
+  color: #5c6f87;
+}
+
+.entry-item .entry-text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #2c3e50;
+  word-break: break-word;
+}
+
+.entry-item .entry-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.entry-item button {
+  padding: 5px 12px;
+  font-size: 11px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #2c3e50;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.entry-item button:hover {
+  background: #ffefe3;
+  border-color: #ff9a5a;
+}
+
+/* График */
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.stats-info {
+  font-size: 0.9rem;
+  color: #ff8c42;
+  font-weight: 500;
+  background: rgba(255, 140, 66, 0.1);
+  padding: 6px 14px;
+  border-radius: 30px;
+}
+
+.filters {
+  margin-bottom: 30px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  background: #f1f5f9;
+  color: #2c3e50;
+  border: none;
+  padding: 10px 24px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: all 0.2s;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #ff9a5a, #ff7e2e);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 126, 46, 0.3);
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  background: #e2e8f0;
+}
+
+.chart-container {
+  background: linear-gradient(145deg, #ffffff, #fefefe);
+  border-radius: 32px;
+  padding: 20px;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 8px 24px rgba(0,0,0,0.05);
+  position: relative;
+  min-height: 400px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: transparent;
+  border-radius: 28px;
+}
+
+.chart-stats-cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #f8fafc, #ffffff);
+  border-radius: 28px;
+  padding: 16px 24px;
+  text-align: center;
+  flex: 1;
+  min-width: 130px;
+  border: 1px solid #ffe5d0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card .stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ff8c42;
+  font-weight: 700;
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e2a3a;
+  margin-top: 8px;
+}
+
+.stat-card .stat-sub {
+  font-size: 0.7rem;
+  color: #7c8ea0;
+}
+
+.mood-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  background: #f8fafc;
+  padding: 5px 12px;
+  border-radius: 40px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 20px;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.nav-buttons button {
+  background: rgba(255,255,255,0.9);
+  color: #2c3e50;
+  border: 1px solid #e2e8f0;
+  backdrop-filter: blur(4px);
+  font-weight: 700;
+  padding: 12px 32px;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.nav-buttons button:hover {
+  background: white;
+  border-color: #ff9a5a;
+  color: #ff7e2e;
+}
+
+.section {
+  display: none;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 48px;
+  padding: 32px 28px;
+  width: 380px;
+  text-align: center;
+  transform: scale(0.95);
+  transition: 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+  box-shadow: 0 40px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-overlay.active .modal-box {
+  transform: scale(1);
+}
+
+.modal-buttons {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.cancel-btn {
+  background: #e2e8f0;
+  color: #2c3e50;
+}
+
+.delete-btn {
+  background: #ff6b6b;
+}
+
+.back-button {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #e2e8f0;
+  border-radius: 60px;
+  padding: 8px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: 0.2s;
+  z-index: 999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: white;
+  transform: translateX(-3px);
+  border-color: #ff9a5a;
+}
+
+@media (max-width: 640px) {
+  body { padding: 20px 16px; }
+  .section { padding: 20px; }
+  .modal-box { width: 90%; padding: 24px; }
+  .stat-card .stat-value { font-size: 1.5rem; }
+  .nav-buttons button { padding: 8px 20px; }
+  .search-box { flex-direction: column; }
+  .day-header { flex-wrap: wrap; gap: 10px; }
+  .day-stats { width: 100%; justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+
+<div class="back-button" id="fakeBackBtn">← На главную</div>
+
+<h1>📔 Личный дневник</h1>
+
+<div class="nav-buttons">
+  <button onclick="showSection('add')">✨ Добавление</button>
+  <button onclick="showSection('view')">📖 Просмотр</button>
+  <button onclick="showSection('stats')">📈 График настроения</button>
+</div>
+
+<div class="container">
+
+<!-- Добавление -->
+<div class="section" id="addSection">
+  <h2>➕ Новая запись</h2>
+  <div class="mood-preview" id="moodPreview">🙂</div>
+  <input type="range" min="1" max="10" value="5" id="moodRange">
+  <textarea id="entryText" placeholder="Как прошёл день? Запиши эмоции, мысли, события..."></textarea>
+  <button onclick="addEntry()">💾 Сохранить в дневник</button>
+</div>
+
+<!-- Просмотр с группировкой по дням -->
+<div class="section" id="viewSection">
+  <h2>📖 Мои записи</h2>
+  
+  <!-- Панель поиска и фильтрации -->
+  <div class="search-section">
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Поиск по тексту...">
+    </div>
+    
+    <div class="date-filter">
+      <input type="date" id="startDate" class="date-input" placeholder="С даты">
+      <span>—</span>
+      <input type="date" id="endDate" class="date-input" placeholder="По дату">
+      <div class="filter-buttons">
+        <div class="filter-chip" onclick="setTodayFilter()">📅 Сегодня</div>
+        <div class="filter-chip" onclick="setWeekFilter()">📆 Эта неделя</div>
+        <div class="filter-chip" onclick="setMonthFilter()">📅 Этот месяц</div>
+        <div class="filter-chip clear-filter" onclick="clearFilters()">✖ Сбросить</div>
+      </div>
+    </div>
+    
+    <div class="results-info" id="resultsInfo"></div>
+  </div>
+  
+  <div id="entries"></div>
+  
+  <!-- Пагинация -->
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- График -->
+<div class="section" id="statsSection">
+  <div class="stats-header">
+    <h2>📊 Динамика настроения</h2>
+    <div class="stats-info" id="trendInfo">📈 Тенденция</div>
+  </div>
+  
+  <div class="filters" id="filterGroup">
+    <button class="filter-btn active" data-days="7">🗓 7 дней</button>
+    <button class="filter-btn" data-days="30">📅 30 дней</button>
+    <button class="filter-btn" data-days="90">🍂 3 месяца</button>
+    <button class="filter-btn" data-days="365">🌟 Весь год</button>
+  </div>
+  
+  <div class="chart-container">
+    <canvas id="moodChart" width="900" height="350" style="width:100%; height:auto; max-height:380px"></canvas>
+  </div>
+  
+  <div class="chart-stats-cards">
+    <div class="stat-card">
+      <div class="stat-label">Среднее настроение</div>
+      <div class="stat-value" id="avgMood">—</div>
+      <div class="stat-sub">из 10</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Самый яркий день</div>
+      <div class="stat-value" id="bestMood">—</div>
+      <div class="stat-sub">максимум</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Период</div>
+      <div class="stat-value" id="periodCount">0</div>
+      <div class="stat-sub">дней</div>
+    </div>
+  </div>
+  
+  <div class="mood-legend">
+    <div class="legend-item"><div class="legend-color" style="background:#ff6b6b;"></div> <span>Низкое (1-3) 🔴</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#ffb347;"></div> <span>Среднее (4-7) 🟠</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#6bcf7f;"></div> <span>Высокое (8-10) 🟢</span></div>
+    <div class="legend-item"><div class="legend-color" style="background:#2c3e50;"></div> <span>Линия тренда</span></div>
+  </div>
+</div>
+
+</div>
+
+<!-- Модалки -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom: 12px;">✏️ Редактирование</h3>
+    <div class="mood-preview" id="editMoodPreview" style="font-size: 52px;">🙂</div>
+    <input type="range" min="1" max="10" value="5" id="editMoodRange">
+    <textarea id="editText" placeholder="Изменить запись..."></textarea>
+    <div class="modal-buttons">
+      <button class="cancel-btn" onclick="closeEditModal()">Отмена</button>
+      <button onclick="saveEdit()">💾 Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <h3>🗑 Удаление</h3>
+    <p style="margin: 16px 0;">Вы уверены? Запись исчезнет навсегда.</p>
+    <div class="modal-buttons">
+      <button class="cancel-btn" onclick="closeModal()">Отмена</button>
+      <button class="delete-btn" onclick="confirmDelete()">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // DOM элементы
+  const moodRange = document.getElementById("moodRange");
+  const moodPreview = document.getElementById("moodPreview");
+  const entriesContainer = document.getElementById("entries");
+  const moodCanvas = document.getElementById("moodChart");
+  let currentDays = 7;
+  
+  // Переменные для фильтрации и пагинации
+  let currentEntries = [];
+  let filteredEntries = [];
+  let currentPage = 1;
+  const itemsPerPage = 5;
+  
+  let searchQuery = "";
+  let startDateFilter = "";
+  let endDateFilter = "";
+
+  // Функция для получения цвета точки
+  function getPointColor(mood) {
+    if (mood <= 3) return "#ff6b6b";
+    if (mood <= 7) return "#ffb347";
+    return "#6bcf7f";
+  }
+
+  function getMoodEmoji(v) {
+    if (v <= 2) return "😢";
+    if (v <= 4) return "🙁";
+    if (v <= 6) return "🙂";
+    if (v <= 8) return "😊";
+    return "🤩";
+  }
+
+  function getMoodColorBg(v) {
+    if (v <= 2) return "#ffe4e0";
+    if (v <= 4) return "#fff0e0";
+    if (v <= 6) return "#e3f0fd";
+    if (v <= 8) return "#dcfce8";
+    return "#fff3cf";
+  }
+
+  // Получение даты в формате YYYY-MM-DD
+  function getDateKey(dateStr) {
+    return new Date(dateStr).toISOString().split('T')[0];
+  }
+
+  // Группировка записей по дням
+  function groupEntriesByDay(entries) {
+    const groups = {};
+    entries.forEach(entry => {
+      const dayKey = getDateKey(entry.date);
+      if (!groups[dayKey]) {
+        groups[dayKey] = {
+          date: dayKey,
+          entries: [],
+          avgMood: 0
+        };
+      }
+      groups[dayKey].entries.push(entry);
+    });
+    
+    // Вычисляем среднее настроение для каждого дня
+    Object.values(groups).forEach(group => {
+      const sum = group.entries.reduce((acc, e) => acc + e.mood, 0);
+      group.avgMood = Math.round((sum / group.entries.length) * 10) / 10;
+      // Сортируем записи внутри дня по времени (новые сверху)
+      group.entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+    });
+    
+    // Возвращаем массив, отсортированный по дате (новые дни сверху)
+    return Object.values(groups).sort((a, b) => new Date(b.date) - new Date(a.date));
+  }
+
+  // Инициализация
+  function initStorage() {
+    if (!localStorage.getItem("diaryEntries")) {
+      const now = new Date();
+      const demo = [
+        { text: "Солнечное утро, пробежка в парке 🌞", mood: 9, date: new Date(now - 1*86400000).toISOString() },
+        { text: "Рабочий дедлайн, но справился! Чувствую гордость", mood: 7, date: new Date(now - 2*86400000).toISOString() },
+        { text: "Немного грустно, дождь за окном", mood: 4, date: new Date(now - 4*86400000).toISOString() },
+        { text: "Встреча с друзьями, много смеха", mood: 10, date: new Date(now - 6*86400000).toISOString() },
+        { text: "Продуктивный день, новые идеи", mood: 8, date: new Date(now).toISOString() },
+        { text: "Чтение книги вечером, уютно 📚", mood: 8, date: new Date(now - 8*86400000).toISOString() },
+        { text: "Сложный разговор, но всё хорошо", mood: 5, date: new Date(now - 10*86400000).toISOString() },
+        { text: "Вечерняя прогулка, закат был прекрасен", mood: 9, date: new Date(now).toISOString() },
+        { text: "Обед с коллегами, обсудили проекты", mood: 7, date: new Date(now - 1*86400000).toISOString() }
+      ];
+      localStorage.setItem("diaryEntries", JSON.stringify(demo));
+    }
+  }
+  initStorage();
+
+  moodRange.addEventListener("input", () => {
+    moodPreview.textContent = getMoodEmoji(parseInt(moodRange.value));
+  });
+
+  function addEntry() {
+    const text = document.getElementById("entryText").value.trim();
+    const mood = parseInt(moodRange.value);
+    if (!text) { alert("✏️ Напишите что-нибудь о дне"); return; }
+    const entries = JSON.parse(localStorage.getItem("diaryEntries")) || [];
+    entries.unshift({ text, mood, date: new Date().toISOString() });
+    localStorage.setItem("diaryEntries", JSON.stringify(entries));
+    document.getElementById("entryText").value = "";
+    moodRange.value = 5;
+    moodPreview.textContent = "🙂";
+    loadEntries();
+    if (document.getElementById("statsSection").classList.contains("active")) renderChart(currentDays);
+    showSection('view');
+  }
+
+  // Загрузка и фильтрация записей
+  function loadEntries() {
+    currentEntries = JSON.parse(localStorage.getItem("diaryEntries")) || [];
+    applyFilters();
+  }
+  
+  // ✅ ИСПРАВЛЕННАЯ ФУНКЦИЯ applyFilters()
+  function applyFilters() {
+    let filtered = [...currentEntries];
+    
+    // Поиск по тексту
+    if (searchQuery) {
+      filtered = filtered.filter(entry => 
+        entry.text.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+    
+    // Фильтр по дате
+    if (startDateFilter) {
+      const start = new Date(startDateFilter);
+      start.setHours(0, 0, 0, 0);
+      filtered = filtered.filter(entry => 
+        new Date(entry.date) >= start
+      );
+    }
+    
+    if (endDateFilter) {
+      const end = new Date(endDateFilter);
+      end.setHours(23, 59, 59, 999);
+      filtered = filtered.filter(entry => 
+        new Date(entry.date) <= end
+      );
+    }
+    
+    // ✅ FIX: считаем общее количество записей ДО группировки
+    const totalEntriesCount = filtered.length;
+    
+    // Группируем отфильтрованные записи по дням
+    filteredEntries = groupEntriesByDay(filtered);
+    
+    // Обновляем информацию о результатах
+    const info = document.getElementById("resultsInfo");
+    if (filteredEntries.length === 0) {
+      info.innerHTML = "🔍 Записей не найдено";
+    } else {
+      info.innerHTML = `📅 ${filteredEntries.length} дней • 📝 ${totalEntriesCount} записей`;
+    }
+    
+    currentPage = 1;
+    renderFilteredEntries();
+  }
+  
+  function renderFilteredEntries() {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const pageGroups = filteredEntries.slice(startIndex, endIndex);
+    
+    entriesContainer.innerHTML = "";
+    if (pageGroups.length === 0 && filteredEntries.length === 0) {
+      entriesContainer.innerHTML = `<div style="text-align:center; padding: 50px; background:#fafcff; border-radius: 48px; color:#8a9bb0;">📭 Нет записей. Добавьте первую!</div>`;
+      document.getElementById("pagination").innerHTML = "";
+      return;
+    }
+    
+    if (pageGroups.length === 0 && filteredEntries.length > 0) {
+      entriesContainer.innerHTML = `<div style="text-align:center; padding: 50px; background:#fafcff; border-radius: 48px; color:#8a9bb0;">📄 Нет записей на этой странице</div>`;
+    }
+    
+    pageGroups.forEach(dayGroup => {
+      const div = document.createElement("div");
+      div.className = "day-group";
+      div.style.backgroundColor = getMoodColorBg(dayGroup.avgMood);
+      
+      const dateObj = new Date(dayGroup.date + "T00:00:00");
+      const formattedDate = dateObj.toLocaleDateString("ru-RU", { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      
+      let entriesHtml = dayGroup.entries.map((entry) => {
+        // Находим глобальный индекс записи для редактирования/удаления
+        const globalIndex = currentEntries.findIndex(e => 
+          e.date === entry.date && e.text === entry.text
+        );
+        const entryTime = new Date(entry.date);
+        const timeStr = entryTime.toLocaleTimeString("ru-RU", { hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="entry-item">
+            <div class="entry-emoji">${getMoodEmoji(entry.mood)}</div>
+            <div class="entry-content">
+              <div class="entry-time">🕐 ${timeStr} • Оценка: ${entry.mood}/10</div>
+              <div class="entry-text">${escapeHtml(entry.text)}</div>
+              <div class="entry-actions">
+                <button onclick="openEditModal(${globalIndex})">✏️</button>
+                <button onclick="openDeleteModal(${globalIndex})">🗑</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      div.innerHTML = `
+        <div class="day-header" onclick="toggleDayGroup(this)">
+          <div class="day-emoji">${getMoodEmoji(dayGroup.avgMood)}</div>
+          <div class="day-info">
+            <div class="day-date">${formattedDate}</div>
+            <div class="day-stats">
+              <span class="day-mood">⭐ Среднее: ${dayGroup.avgMood}/10</span>
+              <span>📝 ${dayGroup.entries.length} записей</span>
+            </div>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="day-entries">
+          ${entriesHtml}
+        </div>
+      `;
+      entriesContainer.appendChild(div);
+    });
+    
+    renderPagination();
+  }
+  
+  function toggleDayGroup(headerEl) {
+    headerEl.classList.toggle('collapsed');
+  }
+  
+  function renderPagination() {
+    const totalPages = Math.ceil(filteredEntries.length / itemsPerPage);
+    const paginationDiv = document.getElementById("pagination");
+    
+    if (totalPages <= 1) {
+      paginationDiv.innerHTML = "";
+      return;
+    }
+    
+    let html = `<button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>←</button>`;
+    
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+        html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      } else if (i === currentPage - 2 || i === currentPage + 2) {
+        html += `<span style="padding: 8px;">...</span>`;
+      }
+    }
+    
+    html += `<button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>→</button>`;
+    paginationDiv.innerHTML = html;
+  }
+  
+  function changePage(page) {
+    const totalPages = Math.ceil(filteredEntries.length / itemsPerPage);
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderFilteredEntries();
+  }
+  
+  function setTodayFilter() {
+    const today = new Date().toISOString().split('T')[0];
+    startDateFilter = today;
+    endDateFilter = today;
+    document.getElementById("startDate").value = today;
+    document.getElementById("endDate").value = today;
+    applyFilters();
+  }
+  
+  function setWeekFilter() {
+    const today = new Date();
+    const weekAgo = new Date(today);
+    weekAgo.setDate(today.getDate() - 7);
+    startDateFilter = weekAgo.toISOString().split('T')[0];
+    endDateFilter = today.toISOString().split('T')[0];
+    document.getElementById("startDate").value = startDateFilter;
+    document.getElementById("endDate").value = endDateFilter;
+    applyFilters();
+  }
+  
+  function setMonthFilter() {
+    const today = new Date();
+    const monthAgo = new Date(today);
+    monthAgo.setDate(today.getDate() - 30);
+    startDateFilter = monthAgo.toISOString().split('T')[0];
+    endDateFilter = today.toISOString().split('T')[0];
+    document.getElementById("startDate").value = startDateFilter;
+    document.getElementById("endDate").value = endDateFilter;
+    applyFilters();
+  }
+  
+  function clearFilters() {
+    searchQuery = "";
+    startDateFilter = "";
+    endDateFilter = "";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("startDate").value = "";
+    document.getElementById("endDate").value = "";
+    applyFilters();
+  }
+  
+  function escapeHtml(str) { 
+    return str.replace(/[&<>]/g, function(m){ 
+      return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m] || m;
+    }); 
+  }
+
+  // Поиск при вводе
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    applyFilters();
+  });
+  
+  document.getElementById("startDate").addEventListener("change", (e) => {
+    startDateFilter = e.target.value;
+    applyFilters();
+  });
+  
+  document.getElementById("endDate").addEventListener("change", (e) => {
+    endDateFilter = e.target.value;
+    applyFilters();
+  });
+
+  // График с дневными средними
+  function renderChart(days) {
+    currentDays = days;
+    const entries = JSON.parse(localStorage.getItem("diaryEntries")) || [];
+    const now = new Date();
+    
+    // Фильтруем записи по периоду
+    const filtered = entries.filter(e => (now - new Date(e.date)) / (1000*3600*24) <= days);
+    
+    // Группируем по дням и считаем среднее настроение
+    const dailyAverages = {};
+    filtered.forEach(entry => {
+      const dayKey = getDateKey(entry.date);
+      if (!dailyAverages[dayKey]) {
+        dailyAverages[dayKey] = { date: dayKey, moods: [], avgMood: 0 };
+      }
+      dailyAverages[dayKey].moods.push(entry.mood);
+    });
+    
+    // Вычисляем средние и сортируем по дате
+    const chartData = Object.values(dailyAverages)
+      .map(d => {
+        d.avgMood = Math.round((d.moods.reduce((a,b)=>a+b,0) / d.moods.length) * 10) / 10;
+        return d;
+      })
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
+    
+    const canvas = moodCanvas;
+    const ctx = canvas.getContext("2d");
+    const container = canvas.parentElement;
+    const width = container.clientWidth - 40;
+    canvas.width = width;
+    canvas.height = 350;
+    canvas.style.width = width + "px";
+    canvas.style.height = "350px";
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    if (chartData.length === 0) {
+      ctx.font = "bold 16px 'Segoe UI'";
+      ctx.fillStyle = "#a0b4c8";
+      ctx.textAlign = "center";
+      ctx.fillText("📭 Нет данных", canvas.width/2, canvas.height/2);
+      document.getElementById("avgMood").innerHTML = "—";
+      document.getElementById("bestMood").innerHTML = "—";
+      document.getElementById("periodCount").innerHTML = "0";
+      document.getElementById("trendInfo").innerHTML = "📊 Нет данных";
+      return;
+    }
+    
+    // Статистика
+    const avgMoods = chartData.map(d => d.avgMood);
+    const overallAvg = (avgMoods.reduce((a,b)=>a+b,0)/avgMoods.length).toFixed(1);
+    const maxMood = Math.max(...avgMoods);
+    document.getElementById("avgMood").innerHTML = overallAvg;
+    document.getElementById("bestMood").innerHTML = maxMood;
+    document.getElementById("periodCount").innerHTML = chartData.length;
+    
+    // Определяем тренд
+    if (chartData.length >= 2) {
+      const firstHalf = chartData.slice(0, Math.ceil(chartData.length/2));
+      const secondHalf = chartData.slice(Math.ceil(chartData.length/2));
+      const avgFirst = firstHalf.reduce((a,b)=>a+b.avgMood,0)/firstHalf.length;
+      const avgSecond = secondHalf.reduce((a,b)=>a+b.avgMood,0)/secondHalf.length;
+      const trend = avgSecond - avgFirst;
+      let trendText = trend > 0.5 ? "📈 Улучшение" : trend < -0.5 ? "📉 Снижение" : "➡️ Стабильно";
+      document.getElementById("trendInfo").innerHTML = trendText;
+    }
+    
+    const w = canvas.width, h = canvas.height;
+    const padL = 55, padR = 28, padT = 28, padB = 45;
+    const graphW = w - padL - padR;
+    const graphH = h - padT - padB;
+    const stepX = graphW / (chartData.length - 1 || 1);
+    
+    ctx.save();
+    // Сетка
+    ctx.strokeStyle = "#e2edf7";
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 5; i++) {
+      const y = padT + (i/5) * graphH;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+    }
+    
+    // Оси
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, h - padB);
+    ctx.lineTo(w - padR, h - padB);
+    ctx.stroke();
+    
+    // Подписи оси Y
+    ctx.fillStyle = "#5c6f87";
+    ctx.font = "12px 'Segoe UI'";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (let i = 1; i <= 10; i++) {
+      const y = padT + graphH - ((i-1)/9) * graphH;
+      if (i % 2 === 1 || i === 10) {
+        ctx.fillText(i.toString(), padL - 12, y);
+      }
+    }
+    ctx.textAlign = "left";
+    
+    // Подписи оси X (даты)
+    ctx.fillStyle = "#5b6f8c";
+    ctx.font = "10px 'Segoe UI'";
+    ctx.textAlign = "center";
+    chartData.forEach((d, i) => {
+      const x = padL + i * stepX;
+      const dateLabel = new Date(d.date).toLocaleDateString("ru-RU", { day: 'numeric', month: 'short' });
+      ctx.save();
+      ctx.translate(x, h - padB + 18);
+      ctx.rotate(-0.35);
+      ctx.fillText(dateLabel, 0, 0);
+      ctx.restore();
+    });
+    
+    // Линия графика
+    ctx.beginPath();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#2c3e50";
+    let first = true;
+    chartData.forEach((d, i) => {
+      const x = padL + i * stepX;
+      const y = padT + graphH - ((d.avgMood - 1) / 9) * graphH;
+      if (first) {
+        ctx.moveTo(x, y);
+        first = false;
+      } else {
+        ctx.lineTo(x, y);
+      }
+    });
+    ctx.stroke();
+    
+    // Точки
+    chartData.forEach((d, i) => {
+      const x = padL + i * stepX;
+      const y = padT + graphH - ((d.avgMood - 1) / 9) * graphH;
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, 2 * Math.PI);
+      ctx.fillStyle = getPointColor(d.avgMood);
+      ctx.shadowBlur = 3;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, 2 * Math.PI);
+      ctx.fillStyle = "white";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, 2 * Math.PI);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+
+  function setActiveFilter(days) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      if (parseInt(btn.dataset.days) === days) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+  }
+  
+  function showSection(name) {
+    document.getElementById("addSection").classList.remove("active");
+    document.getElementById("viewSection").classList.remove("active");
+    document.getElementById("statsSection").classList.remove("active");
+    if (name === "add") document.getElementById("addSection").classList.add("active");
+    if (name === "view") { 
+      document.getElementById("viewSection").classList.add("active"); 
+      loadEntries();
+    }
+    if (name === "stats") { 
+      document.getElementById("statsSection").classList.add("active"); 
+      setTimeout(() => renderChart(currentDays), 50);
+      setActiveFilter(currentDays);
+    }
+  }
+  
+  // Редактирование
+  let editIndex = null;
+  const editModal = document.getElementById("editModal");
+  const editTextarea = document.getElementById("editText");
+  const editMoodRangeEl = document.getElementById("editMoodRange");
+  const editMoodPreviewEl = document.getElementById("editMoodPreview");
+  
+  function openEditModal(index) {
+    const entries = JSON.parse(localStorage.getItem("diaryEntries"));
+    if (!entries || !entries[index]) return;
+    editIndex = index;
+    editTextarea.value = entries[index].text;
+    editMoodRangeEl.value = entries[index].mood;
+    editMoodPreviewEl.textContent = getMoodEmoji(entries[index].mood);
+    editModal.classList.add("active");
+  }
+  
+  function closeEditModal() { 
+    editModal.classList.remove("active"); 
+    editIndex = null; 
+  }
+  
+  editMoodRangeEl.addEventListener("input", () => {
+    editMoodPreviewEl.textContent = getMoodEmoji(parseInt(editMoodRangeEl.value));
+  });
+  
+  function saveEdit() {
+    if (editIndex === null) return;
+    const entries = JSON.parse(localStorage.getItem("diaryEntries"));
+    const newText = editTextarea.value.trim();
+    const newMood = parseInt(editMoodRangeEl.value);
+    if (!newText) return;
+    entries[editIndex].text = newText;
+    entries[editIndex].mood = newMood;
+    localStorage.setItem("diaryEntries", JSON.stringify(entries));
+    closeEditModal();
+    loadEntries();
+    if (document.getElementById("statsSection").classList.contains("active")) renderChart(currentDays);
+  }
+  
+  let delIndex = null;
+  const confirmModal = document.getElementById("confirmModal");
+  
+  function openDeleteModal(idx) { 
+    delIndex = idx; 
+    confirmModal.classList.add("active"); 
+  }
+  
+  function closeModal() { 
+    confirmModal.classList.remove("active"); 
+    delIndex = null; 
+  }
+  
+  function confirmDelete() {
+    if (delIndex !== null) {
+      let entries = JSON.parse(localStorage.getItem("diaryEntries"));
+      entries.splice(delIndex, 1);
+      localStorage.setItem("diaryEntries", JSON.stringify(entries));
+      closeModal();
+      loadEntries();
+      if (document.getElementById("statsSection").classList.contains("active")) renderChart(currentDays);
+    }
+  }
+  
+  // Экспорт функций в глобальную область
+  window.showSection = showSection;
+  window.addEntry = addEntry;
+  window.renderChart = renderChart;
+  window.closeEditModal = closeEditModal;
+  window.saveEdit = saveEdit;
+  window.closeModal = closeModal;
+  window.confirmDelete = confirmDelete;
+  window.openEditModal = openEditModal;
+  window.openDeleteModal = openDeleteModal;
+  window.changePage = changePage;
+  window.setTodayFilter = setTodayFilter;
+  window.setWeekFilter = setWeekFilter;
+  window.setMonthFilter = setMonthFilter;
+  window.clearFilters = clearFilters;
+  window.toggleDayGroup = toggleDayGroup;
+  
+  // Обработчики кнопок фильтра графика
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const days = parseInt(btn.dataset.days);
+      currentDays = days;
+      renderChart(days);
+      setActiveFilter(days);
+    });
+  });
+  
+  // Кнопка "Назад"
+  document.getElementById("fakeBackBtn").addEventListener("click", (e) => {
+      window.location.href = "../index.html";
+    
+  });
+  
+  // Перерисовка графика при изменении размера окна
+  window.addEventListener("resize", () => {
+    if (document.getElementById("statsSection").classList.contains("active")) {
+      renderChart(currentDays);
+    }
+  });
+  
+  // Инициализация
+  loadEntries();
+  setTimeout(() => renderChart(7), 100);
+  showSection("add");
+  setActiveFilter(7);
+</script>
+</body>
+</html>

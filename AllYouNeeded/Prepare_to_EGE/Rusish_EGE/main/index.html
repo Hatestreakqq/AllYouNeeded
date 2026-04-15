@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка к ЕГЭ по русскому | Главная</title>
+    <!-- Подключение шрифтов и стилей -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <a href="../../../index.html" class="back-button">← Назад</a>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <span class="badge">ЕГЭ 2026 · Русский язык</span>
+            <h1>Теория по каждому заданию</h1>
+        </div>
+
+        <!-- Строка поиска и фильтрации -->
+        <div class="search-section">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск задания (например, 14 или ударение)">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="single">Одиночные</button>
+                <button class="filter-btn" data-filter="group">Группы</button>
+            </div>
+        </div>
+
+        <!-- Группа: задания 1-3 (теория по тексту) -->
+        <div class="section-title">
+            <h2>📚 Анализ текста</h2>
+            <span>задания 1-3</span>
+        </div>
+        <div class="tasks-grid" id="group1">
+            <!-- Карточка группы 1-3 (оставляем без изменений) -->
+            <a href="../teoriya/zadanie-1-3.html" class="task-card group-card" data-task="1-3" data-type="group">
+                <div class="task-number">1–3</div>
+                <div class="task-name">Текст и его строение</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <!-- отдельные карточки по заданиям 1, 2, 3 с новым путём -->
+            <a href="../theory/task1.html" class="task-card" data-task="1" data-type="single">
+                <div class="task-number">1</div>
+                <div class="task-name">Логические связи</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task2.html" class="task-card" data-task="2" data-type="single">
+                <div class="task-number">2</div>
+                <div class="task-name">Средства связи</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task3.html" class="task-card" data-task="3" data-type="single">
+                <div class="task-number">3</div>
+                <div class="task-name">Стилистика</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+        </div>
+
+        <!-- Группа: орфография и нормы (задания 4-7) -->
+        <div class="section-title">
+            <h2>✍️ Орфография и нормы</h2>
+            <span>задания 4-7</span>
+        </div>
+        <div class="tasks-grid">
+            <!-- группа 4-5 (оставляем) -->
+            <a href="../teoriya/zadanie-4-5.html" class="task-card group-card" data-task="4-5" data-type="group">
+                <div class="task-number">4–5</div>
+                <div class="task-name">Ударение, паронимы</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <!-- отдельные 4, 5 с новым путём -->
+            <a href="../theory/task4.html" class="task-card" data-task="4" data-type="single">
+                <div class="task-number">4</div>
+                <div class="task-name">Ударения</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task5.html" class="task-card" data-task="5" data-type="single">
+                <div class="task-number">5</div>
+                <div class="task-name">Паронимы</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <!-- группа 6-7 (оставляем) -->
+            <a href="../teoriya/zadanie-6-7.html" class="task-card group-card" data-task="6-7" data-type="group">
+                <div class="task-number">6–7</div>
+                <div class="task-name">Лексика и формы слов</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <a href="../theory/task6.html" class="task-card" data-task="6" data-type="single">
+                <div class="task-number">6</div>
+                <div class="task-name">Лексические нормы</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task7.html" class="task-card" data-task="7" data-type="single">
+                <div class="task-number">7</div>
+                <div class="task-name">Грамматика</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+        </div>
+
+        <!-- Группа: синтаксис и пунктуация (8-14) -->
+        <div class="section-title">
+            <h2>🔗 Синтаксис и пунктуация</h2>
+            <span>задания 8-14</span>
+        </div>
+        <div class="tasks-grid">
+            <!-- группа 8-9 (оставляем) -->
+            <a href="../teoriya/zadanie-8-9.html" class="task-card group-card" data-task="8-9" data-type="group">
+                <div class="task-number">8–9</div>
+                <div class="task-name">Ошибки и корни</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <a href="../theory/task8.html" class="task-card" data-task="8" data-type="single">
+                <div class="task-number">8</div>
+                <div class="task-name">Синтаксические ошибки</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task9.html" class="task-card" data-task="9" data-type="single">
+                <div class="task-number">9</div>
+                <div class="task-name">Корни</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <!-- группа 10-12 (оставляем) -->
+            <a href="../teoriya/zadanie-10-12.html" class="task-card group-card" data-task="10-12" data-type="group">
+                <div class="task-number">10–12</div>
+                <div class="task-name">Приставки, суффиксы</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <a href="../theory/task10.html" class="task-card" data-task="10" data-type="single">
+                <div class="task-number">10</div>
+                <div class="task-name">Приставки</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task11.html" class="task-card" data-task="11" data-type="single">
+                <div class="task-number">11</div>
+                <div class="task-name">Суффиксы</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task12.html" class="task-card" data-task="12" data-type="single">
+                <div class="task-number">12</div>
+                <div class="task-name">Окончания</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <!-- группа 13-14 (оставляем) -->
+            <a href="../teoriya/zadanie-13-14.html" class="task-card group-card" data-task="13-14" data-type="group">
+                <div class="task-number">13–14</div>
+                <div class="task-name">НЕ, НИ и написание</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <a href="../theory/task13.html" class="task-card" data-task="13" data-type="single">
+                <div class="task-number">13</div>
+                <div class="task-name">НЕ и НИ</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task14.html" class="task-card" data-task="14" data-type="single">
+                <div class="task-number">14</div>
+                <div class="task-name">Слитно/раздельно</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+        </div>
+
+        <!-- Группа: пунктуация (15-19) -->
+        <div class="section-title">
+            <h2>⚙️ Пунктуация</h2>
+            <span>задания 15-19</span>
+        </div>
+        <div class="tasks-grid">
+            <!-- группа 15-16 (оставляем) -->
+            <a href="../teoriya/zadanie-15-16.html" class="task-card group-card" data-task="15-16" data-type="group">
+                <div class="task-number">15–16</div>
+                <div class="task-name">Н/НН и ССП</div>
+                <div class="task-group-badge">теория</div>
+            </a>
+            <a href="../theory/task15.html" class="task-card" data-task="15" data-type="single">
+                <div class="task-number">15</div>
+                <div class="task-name">-Н- и -НН-</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task16.html" class="task-card" data-task="16" data-type="single">
+                <div class="task-number">16</div>
+                <div class="task-name">Пунктуация ССП</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            
+            <!-- 17-19 -->
+            <a href="../theory/task17.html" class="task-card" data-task="17" data-type="single">
+                <div class="task-number">17</div>
+                <div class="task-name">Обособленные члены</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task18.html" class="task-card" data-task="18" data-type="single">
+                <div class="task-number">18</div>
+                <div class="task-name">Вводные слова</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task19.html" class="task-card" data-task="19" data-type="single">
+                <div class="task-number">19</div>
+                <div class="task-name">Сложноподчиненное</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+        </div>
+
+        <!-- Группа: речь и анализ текста (20-26) -->
+        <div class="section-title">
+            <h2>📝 Речь и анализ текста</h2>
+            <span>задания 20-26</span>
+        </div>
+        <div class="tasks-grid">
+            <a href="../theory/task20.html" class="task-card" data-task="20" data-type="single">
+                <div class="task-number">20</div>
+                <div class="task-name">Сложные предложения</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task21.html" class="task-card" data-task="21" data-type="single">
+                <div class="task-number">21</div>
+                <div class="task-name">Постановка знаков</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task22.html" class="task-card" data-task="22" data-type="single">
+                <div class="task-number">22</div>
+                <div class="task-name">Выразительные средства</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task23.html" class="task-card" data-task="23" data-type="single">
+                <div class="task-number">23</div>
+                <div class="task-name">Целостность текста</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task24.html" class="task-card" data-task="24" data-type="single">
+                <div class="task-number">24</div>
+                <div class="task-name">Типы речи</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task25.html" class="task-card" data-task="25" data-type="single">
+                <div class="task-number">25</div>
+                <div class="task-name">Лексическое значение</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+            <a href="../theory/task26.html" class="task-card" data-task="26" data-type="single">
+                <div class="task-number">26</div>
+                <div class="task-name">Средства связи</div>
+                <div class="task-group-badge" style="background:#e9d9ff;">отд.</div>
+            </a>
+        </div>
+
+        <!-- Баннер с напоминанием -->
+        <div class="info-banner">
+            <p>
+                <span class="emoji">📘</span> Нажми на любое задание — откроется страница с полной теорией
+            </p>
+            <div class="small-note">Все правила, примеры, исключения</div>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p style="margin-top: 12px;">Полная теория по всем заданиям с учётом последних изменений ФИПИ</p>
+        </div>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>

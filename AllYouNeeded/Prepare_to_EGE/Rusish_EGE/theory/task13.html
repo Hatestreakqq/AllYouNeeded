@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 13 ЕГЭ: правописание НЕ и НИ</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .comparison {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-item {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .comparison-left {
+            background: #fff0f0;
+            border-left: 5px solid #f56565;
+        }
+
+        .comparison-right {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 13. Правописание НЕ и НИ с разными частями речи</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Определите предложение, в котором НЕ с выделенным словом пишется СЛИТНО (или РАЗДЕЛЬНО). Раскройте скобки и выпишите это слово.</p>
+                    <p><span class="badge">Важно!</span> В задании 13 нужно различать частицы НЕ и НИ, а также знать правила слитного и раздельного написания для каждой части речи.</p>
+                </div>
+
+                <h3>📌 Главное правило: НЕ с частями речи</h3>
+                
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>Часть речи</th>
+                            <th>Слитно</th>
+                            <th>Раздельно</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Существительные</strong></td>
+                            <td>
+                                • Без НЕ не употребляется (невежда)<br>
+                                • Можно заменить синонимом (неправда = ложь)
+                            </td>
+                            <td>
+                                • Есть противопоставление с союзом А (не правда, а ложь)<br>
+                                • В вопросительных предложениях с логическим подчеркиванием (Не правда ли?)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Прилагательные</strong></td>
+                            <td>
+                                • Без НЕ не употребляется (небрежный)<br>
+                                • Можно заменить синонимом (небольшой = маленький)
+                            </td>
+                            <td>
+                                • Есть противопоставление с А (не большой, а маленький)<br>
+                                • Есть слова далеко не, вовсе не, отнюдь не (далеко не красивый)<br>
+                                • С относительными прилагательными (не деревянный)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Глаголы</strong></td>
+                            <td>
+                                • Без НЕ не употребляется (ненавидеть)<br>
+                                • С приставкой НЕДО- (недосыпать, недовыполнить)
+                            </td>
+                            <td>
+                                • Со всеми остальными глаголами (не был, не знал)<br>
+                                • С деепричастиями (не зная, не делая)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Причастия</strong></td>
+                            <td>
+                                • Без НЕ не употребляется (негодующий)<br>
+                                • Нет зависимых слов (нераспустившийся цветок)<br>
+                                • Полные причастия без противопоставления
+                            </td>
+                            <td>
+                                • Есть зависимые слова (не распустившийся вовремя цветок)<br>
+                                • Есть противопоставление (не распустившийся, а закрытый)<br>
+                                • С краткими причастиями (не сделан, не прочитан)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Наречия на -О/-Е</strong></td>
+                            <td>
+                                • Без НЕ не употребляется (нелепо)<br>
+                                • Можно заменить синонимом (недалеко = близко)
+                            </td>
+                            <td>
+                                • Есть противопоставление (не далеко, а близко)<br>
+                                • Есть слова далеко не, вовсе не (далеко не интересно)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Местоимения</strong></td>
+                            <td>
+                                • Отрицательные и неопределенные без предлога (некто, нечто, некого)
+                            </td>
+                            <td>
+                                • Есть предлог (не у кого, не с кем)<br>
+                                • Остальные местоимения (не я, не этот)
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>🔍 Подробный разбор по частям речи</h3>
+                
+                <h4>1️⃣ НЕ с существительными</h4>
+                <div class="example-row">
+                    <div class="example-card">
+                        <strong>Слитно:</strong><br>
+                        • <u>Невежда</u> (без НЕ не употр.)<br>
+                        • <u>Неправда</u> (можно заменить: ложь)<br>
+                        • <u>Несчастье</u> (можно заменить: горе)
+                    </div>
+                    <div class="example-card">
+                        <strong>Раздельно:</strong><br>
+                        • Не правда, <u>а</u> ложь (противопост.)<br>
+                        • Не счастье, <u>а</u> горе<br>
+                        • Не правда ли? (вопросит.)
+                    </div>
+                </div>
+
+                <h4>2️⃣ НЕ с прилагательными</h4>
+                <div class="example-row">
+                    <div class="example-card">
+                        <strong>Слитно:</strong><br>
+                        • <u>Небрежный</u> (без НЕ не употр.)<br>
+                        • <u>Небольшой</u> = маленький<br>
+                        • <u>Неглупый</u> = умный
+                    </div>
+                    <div class="example-card">
+                        <strong>Раздельно:</strong><br>
+                        • Не большой, <u>а</u> маленький<br>
+                        • <u>Далеко не</u> красивый<br>
+                        • <u>Вовсе не</u> интересный<br>
+                        • <u>Ничуть не</u> трудный
+                    </div>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Важно!</strong> С относительными прилагательными НЕ всегда пишется раздельно: <u>не деревянный</u>, <u>не городской</u>, <u>не утренний</u>.</p>
+                </div>
+
+                <h4>3️⃣ НЕ с глаголами и деепричастиями</h4>
+                <div class="example-row">
+                    <div class="example-card">
+                        <strong>Слитно:</strong><br>
+                        • <u>Ненавидеть</u> (без НЕ не употр.)<br>
+                        • <u>Негодовать</u><br>
+                        • <u>Недомогать</u>
+                    </div>
+                    <div class="example-card">
+                        <strong>Раздельно:</strong><br>
+                        • <u>Не был</u>, <u>не знал</u><br>
+                        • <u>Не делая</u>, <u>не зная</u><br>
+                        • <u>Не читал</u>, <u>не писал</u>
+                    </div>
+                </div>
+
+                <h4>4️⃣ Приставка НЕДО- и частица НЕ с глаголами ДО-</h4>
+                <table>
+                    <tr>
+                        <th>Случай</th>
+                        <th>Значение</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>НЕДО-</strong> (приставка)</td>
+                        <td>Значение "меньше нормы", "не полностью"</td>
+                        <td>недосыпать (мало спать), недоедать, недовыполнить</td>
+                    </tr>
+                    <tr>
+                        <td><strong>НЕ ДО-</strong> (частица + приставка)</td>
+                        <td>Не довёл действие до конца</td>
+                        <td>не доел суп (оставил), не дошёл до дома</td>
+                    </tr>
+                </table>
+
+                <div class="example-row">
+                    <div class="example-card">
+                        <strong>Сравните:</strong><br>
+                        • Ребёнок <u>недосыпает</u> (спит мало)<br>
+                        • Ребёнок <u>не досыпает</u> до подушки (не дотягивается)
+                    </div>
+                </div>
+
+                <h4>5️⃣ НЕ с причастиями</h4>
+                <table>
+                    <tr>
+                        <th>Условие</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Слитно, если:</strong> нет зависимых слов</td>
+                        <td><u>нераспустившийся</u> цветок</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Слитно, если:</strong> без НЕ не употребляется</td>
+                        <td><u>негодующий</u> взгляд</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Раздельно, если:</strong> есть зависимые слова</td>
+                        <td><u>не распустившийся</u> <strong>вовремя</strong> цветок</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Раздельно, если:</strong> есть противопоставление</td>
+                        <td><u>не распустившийся</u>, <strong>а</strong> закрытый цветок</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Раздельно, если:</strong> краткое причастие</td>
+                        <td>задание <u>не сделано</u>, книга <u>не прочитана</u></td>
+                    </tr>
+                </table>
+
+                <h4>6️⃣ НЕ с наречиями на -О/-Е</h4>
+                <div class="example-row">
+                    <div class="example-card">
+                        <strong>Слитно:</strong><br>
+                        • <u>Нелепо</u> (без НЕ не употр.)<br>
+                        • <u>Недалеко</u> = близко<br>
+                        • <u>Неплохо</u> = хорошо
+                    </div>
+                    <div class="example-card">
+                        <strong>Раздельно:</strong><br>
+                        • Не далеко, <u>а</u> близко<br>
+                        • <u>Далеко не</u> интересно<br>
+                        • <u>Вовсе не</u> плохо
+                    </div>
+                </div>
+
+                <h4>7️⃣ НЕ с местоимениями</h4>
+                <table>
+                    <tr>
+                        <th>Слитно</th>
+                        <th>Раздельно</th>
+                    </tr>
+                    <tr>
+                        <td><u>Некто</u>, <u>нечто</u>, <u>некого</u>, <u>нечему</u> (без предлога)</td>
+                        <td><u>Не у кого</u>, <u>не с кем</u>, <u>не о чем</u> (с предлогом)</td>
+                    </tr>
+                    <tr>
+                        <td><u>Несколько</u>, <u>некоторый</u></td>
+                        <td><u>Не я</u>, <u>не ты</u>, <u>не этот</u> (все остальные)</td>
+                    </tr>
+                </table>
+
+                <h3>📝 Различие НЕ и НИ</h3>
+                
+                <table>
+                    <tr>
+                        <th>Частица</th>
+                        <th>Значение</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>НЕ</strong></td>
+                        <td>Отрицание</td>
+                        <td>Он <u>не</u> пришёл. <u>Не</u> знаю.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>НИ</strong></td>
+                        <td>Усиление отрицания (при уже имеющемся НЕ)</td>
+                        <td>Нет <u>ни</u> души. <u>Ни</u> разу <u>не</u> был.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>НИ</strong></td>
+                        <td>В устойчивых оборотах</td>
+                        <td><u>ни</u> свет <u>ни</u> заря, <u>ни</u> пуха <u>ни</u> пера</td>
+                    </tr>
+                    <tr>
+                        <td><strong>НИ</strong></td>
+                        <td>В придаточных с уступительным значением</td>
+                        <td>Что <u>ни</u> сделает, всё хорошо.</td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    <strong>🧠 Запоминалка:</strong> В предложениях без сказуемого (в именительном падеже) пишется НИ: <u>Ни</u> звука, <u>ни</u> движения.
+                </div>
+
+                <h3>⚠️ Самые сложные случаи (омофоны)</h3>
+                
+                <table>
+                    <tr>
+                        <th>Слово</th>
+                        <th>Значение / правило</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>несмотря на</strong></td>
+                        <td>предлог (= вопреки) — слитно</td>
+                        <td>Он пришёл, <u>несмотря на</u> дождь.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>не смотря</strong></td>
+                        <td>деепричастие (не глядя) — раздельно</td>
+                        <td>Он шёл, <u>не смотря</u> по сторонам.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>невзирая на</strong></td>
+                        <td>предлог — слитно</td>
+                        <td><u>Невзирая на</u> трудности</td>
+                    </tr>
+                    <tr>
+                        <td><strong>не взирая</strong></td>
+                        <td>деепричастие — раздельно</td>
+                        <td><u>Не взирая</u> на лица (устар.)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>нельзя</strong></td>
+                        <td>всегда слитно</td>
+                        <td>Так <u>нельзя</u> делать.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>не готов</strong></td>
+                        <td>краткое прилагательное — раздельно</td>
+                        <td>Он <u>не готов</u> к ответу.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>не рад</strong></td>
+                        <td>краткое прилагательное — раздельно</td>
+                        <td>Он <u>не рад</u> встрече.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>не должен</strong></td>
+                        <td>краткое прилагательное — раздельно</td>
+                        <td>Он <u>не должен</u> этого делать.</td>
+                    </tr>
+                </table>
+
+                <h3>🧠 Алгоритм выполнения задания 13</h3>
+                
+                <div class="algorithm" style="background: #4a3f96; color: white; padding: 20px; border-radius: 10px;">
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Определите часть речи</strong> выделенного слова (с НЕ или НИ).</li>
+                        <li><strong>Проверьте, употребляется ли слово без НЕ</strong> — если нет, пишем слитно.</li>
+                        <li><strong>Для существительных, прилагательных, наречий:</strong> можно ли заменить синонимом? → слитно. Есть ли противопоставление с А? → раздельно.</li>
+                        <li><strong>Для причастий:</strong> есть ли зависимые слова? есть ли противопоставление? краткое ли это причастие? → если да, то раздельно.</li>
+                        <li><strong>Для глаголов и деепричастий:</strong> почти всегда раздельно, кроме слов-исключений и приставки НЕДО-.</li>
+                        <li><strong>Различайте НЕ и НИ:</strong> НИ усиливает отрицание, НЕ — отрицает.</li>
+                        <li><strong>Запишите слово</strong> в ответ (так, как оно должно писаться — слитно или раздельно).</li>
+                    </ol>
+                </div>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Определите предложение, в котором НЕ с выделенным словом пишется СЛИТНО. Раскройте скобки и выпишите это слово.</p>
+                    
+                    <p>1) Это был (не)лёгкий, а тяжёлый выбор.<br>
+                    2) (Не)смотря на дождь, мы пошли гулять.<br>
+                    3) (Не)годующий взгляд был обращён на меня.<br>
+                    4) Задание (не)выполнено вовремя.<br>
+                    5) Он (не)был готов к ответу.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) не лёгкий, а тяжёлый — противопоставление → раздельно ❌</li>
+                        <li>2) несмотря на — предлог (вопреки) → слитно ✅</li>
+                        <li>3) негодующий — без НЕ не употребляется → слитно ✅</li>
+                        <li>4) не выполнено — краткое причастие → раздельно ❌</li>
+                        <li>5) не был — глагол → раздельно ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> несмотря (или негодующий — оба подходят, но в задании обычно одно слово. Выберите то, которое точно есть)</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Определите предложение, в котором НЕ с выделенным словом пишется РАЗДЕЛЬНО. Раскройте скобки и выпишите это слово.</p>
+                    
+                    <p>1) (Не)навидя ложь, он всегда говорил правду.<br>
+                    2) (Не)скошенная трава росла на лугу.<br>
+                    3) Это было (не)приятное происшествие.<br>
+                    4) Вовсе (не)интересная книга.<br>
+                    5) (Не)кто постучал в дверь.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) ненавидя — без НЕ не употр. → слитно ❌</li>
+                        <li>2) нескошенная — нет зависимых слов → слитно ❌</li>
+                        <li>3) неприятное — можно заменить (противное) → слитно ❌</li>
+                        <li>4) вовсе не интересная — есть слово "вовсе не" → раздельно ✅</li>
+                        <li>5) некто — без предлога → слитно ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> интересная (слово "не" пишется раздельно: "вовсе не интересная")</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Определите предложение, в котором НЕ с выделенным словом пишется СЛИТНО. Раскройте скобки и выпишите это слово.</p>
+                    
+                    <p>1) (Не)смотря по сторонам, он перешёл дорогу.<br>
+                    2) (Не)досыпая из-за работы, он чувствовал усталость.<br>
+                    3) Ему (не)здоровилось.<br>
+                    4) (Не)за что благодарить.<br>
+                    5) (Не)тронутый снег лежал на полях.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) не смотря — деепричастие (не глядя) → раздельно ❌</li>
+                        <li>2) недосыпая — приставка НЕДО- (мало спит) → слитно ✅</li>
+                        <li>3) нездоровилось — без НЕ не употр. → слитно ✅</li>
+                        <li>4) не за что — с предлогом → раздельно ❌</li>
+                        <li>5) нетронутый — нет зависимых слов → слитно ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> недосыпая (или нездоровилось, или нетронутый — зависит от контекста)</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 13: Правописание НЕ и НИ</p>
+        </div>
+    </footer>
+</body>
+</html>

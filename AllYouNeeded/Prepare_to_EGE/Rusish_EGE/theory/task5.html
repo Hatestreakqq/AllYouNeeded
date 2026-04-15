@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 5 ЕГЭ: паронимы</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            background: white;
+            vertical-align: top;
+        }
+
+        .paronym-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.1);
+            border: 1px solid #e0e7ff;
+            transition: transform 0.2s;
+        }
+
+        .paronym-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.2);
+        }
+
+        .paronym-pair {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .paronym-word {
+            flex: 1;
+            min-width: 200px;
+            background: #f8faff;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+
+        .paronym-word strong {
+            font-size: 1.3rem;
+            color: #4a3f96;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .paronym-word .meaning {
+            color: #2d3748;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .paronym-word .example {
+            background: #fff9d7;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border-left: 3px solid #ffd700;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-highlight {
+            background: #fff9d7;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #ffd700;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 5. Паронимы</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> В одном из приведённых ниже предложений <strong>НЕВЕРНО</strong> употреблено выделенное слово. Исправьте лексическую ошибку, подобрав к выделенному слову пароним. Запишите подобранное слово.</p>
+                    <p><span class="badge">Важно!</span> В 2026 году используется обновлённый словарь паронимов ФИПИ. Все пары ниже — из официального списка.</p>
+                </div>
+
+                <h3>📌 Что такое паронимы?</h3>
+                <p><strong>Паронимы</strong> — это однокоренные слова, близкие по звучанию, но разные по значению или сочетаемости.</p>
+                <p>Например: <strong>одеть</strong> (кого-то) vs <strong>надеть</strong> (что-то).</p>
+
+                <h3>📋 ПОЛНЫЙ СЛОВАРЬ ПАРОНИМОВ ФИПИ 2026</h3>
+                <p><em>Для каждой пары дано значение и пример правильного употребления.</em></p>
+
+                <!-- А -->
+                <h4>А</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Абонемент</strong>
+                            <div class="meaning">право пользования чем-либо, документ</div>
+                            <div class="example">✓ абонемент в бассейн, библиотечный абонемент</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Абонент</strong>
+                            <div class="meaning">тот, кто пользуется абонементом</div>
+                            <div class="example">✓ абонент не отвечает, новый абонент</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Б -->
+                <h4>Б</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Бережливый</strong>
+                            <div class="meaning">экономный, расчётливый (о человеке)</div>
+                            <div class="example">✓ бережливый хозяин</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Бережный</strong>
+                            <div class="meaning">заботливый, осторожный</div>
+                            <div class="example">✓ бережное отношение, бережный уход</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- В -->
+                <h4>В</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Вдох</strong>
+                            <div class="meaning">впускание воздуха</div>
+                            <div class="example">✓ глубокий вдох</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Вздох</strong>
+                            <div class="meaning">усиленный выдох (часто при вздохе)</div>
+                            <div class="example">✓ вздох облегчения</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Вековой</strong>
+                            <div class="meaning">многовековой, старый</div>
+                            <div class="example">✓ вековые традиции, вековой дуб</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Вечный</strong>
+                            <div class="meaning">бесконечный во времени</div>
+                            <div class="example">✓ вечные ценности, вечная мерзлота</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Великий</strong>
+                            <div class="meaning">выдающийся, огромный</div>
+                            <div class="example">✓ великий писатель, великое множество</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Величественный</strong>
+                            <div class="meaning">производящий впечатление величия</div>
+                            <div class="example">✓ величественный вид, величественное здание</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Восполнить</strong>
+                            <div class="meaning">добавить то, чего не хватало</div>
+                            <div class="example">✓ восполнить пробелы в знаниях</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Дополнить</strong>
+                            <div class="meaning">сделать полнее, прибавить</div>
+                            <div class="example">✓ дополнить ответ примерами</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Г -->
+                <h4>Г</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Глинистый</strong>
+                            <div class="meaning">содержащий глину</div>
+                            <div class="example">✓ глинистая почва</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Глиняный</strong>
+                            <div class="meaning">сделанный из глины</div>
+                            <div class="example">✓ глиняный горшок</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Годовалый</strong>
+                            <div class="meaning">в возрасте одного года</div>
+                            <div class="example">✓ годовалый ребёнок</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Годовой</strong>
+                            <div class="meaning">относящийся к целому году</div>
+                            <div class="example">✓ годовой отчёт, годовой план</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Д -->
+                <h4>Д</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Двойной</strong>
+                            <div class="meaning">состоящий из двух частей</div>
+                            <div class="example">✓ двойная порция, двойной подбородок</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Двоякий</strong>
+                            <div class="meaning">проявляющийся в двух видах</div>
+                            <div class="example">✓ двоякий смысл, двоякое толкование</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Действенный</strong>
+                            <div class="meaning">эффективный, дающий результат</div>
+                            <div class="example">✓ действенное средство</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Действительный</strong>
+                            <div class="meaning">существующий на самом деле</div>
+                            <div class="example">✓ действительный факт</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Е -->
+                <h4>Е</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Единичный</strong>
+                            <div class="meaning">редкий, отдельный</div>
+                            <div class="example">✓ единичный случай</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Единственный</strong>
+                            <div class="meaning">только один</div>
+                            <div class="example">✓ единственный сын</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- И -->
+                <h4>И</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Исполнительный</strong>
+                            <div class="meaning">старательный, хорошо выполняющий</div>
+                            <div class="example">✓ исполнительный работник</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Исполнительский</strong>
+                            <div class="meaning">относящийся к исполнителю</div>
+                            <div class="example">✓ исполнительское мастерство</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- К -->
+                <h4>К</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Каменный</strong>
+                            <div class="meaning">из камня</div>
+                            <div class="example">✓ каменный дом</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Каменистый</strong>
+                            <div class="meaning">покрытый камнями</div>
+                            <div class="example">✓ каменистый берег</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Комфортный</strong>
+                            <div class="meaning">удобный</div>
+                            <div class="example">✓ комфортная температура</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Комфортабельный</strong>
+                            <div class="meaning">снабжённый комфортом</div>
+                            <div class="example">✓ комфортабельный отель</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Л -->
+                <h4>Л</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Ледовый</strong>
+                            <div class="meaning">находящийся во льдах</div>
+                            <div class="example">✓ ледовый дворец, ледовый поход</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Ледяной</strong>
+                            <div class="meaning">состоящий изо льда</div>
+                            <div class="example">✓ ледяная глыба, ледяной ветер</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Н -->
+                <h4>Н</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Надеть</strong>
+                            <div class="meaning">на себя (что?)</div>
+                            <div class="example">✓ надеть пальто, надеть очки</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Одеть</strong>
+                            <div class="meaning">кого-то (во что?)</div>
+                            <div class="example">✓ одеть ребёнка, одеть куклу</div>
+                        </div>
+                    </div>
+                    <div class="memory-tip">
+                        💡 Запоминалка: Надеть одежду — одеть Надежду
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Невежа</strong>
+                            <div class="meaning">грубый, невоспитанный человек</div>
+                            <div class="example">✓ ведёт себя как невежа</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Невежда</strong>
+                            <div class="meaning">необразованный человек</div>
+                            <div class="example">✓ полный невежда в физике</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- О -->
+                <h4>О</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Обидный</strong>
+                            <div class="meaning">причиняющий обиду</div>
+                            <div class="example">✓ обидное замечание</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Обидчивый</strong>
+                            <div class="meaning">легко обижающийся</div>
+                            <div class="example">✓ обидчивый человек</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Обосновать</strong>
+                            <div class="meaning">подтвердить доказательствами</div>
+                            <div class="example">✓ обосновать теорию</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Основать</strong>
+                            <div class="meaning">учредить, создать</div>
+                            <div class="example">✓ основать город</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- П -->
+                <h4>П</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Представить</strong>
+                            <div class="meaning">предъявить, показать; познакомить</div>
+                            <div class="example">✓ представить документы, представить гостя</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Предоставить</strong>
+                            <div class="meaning">дать в пользование, дать возможность</div>
+                            <div class="example">✓ предоставить отпуск, предоставить слово</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Провести</strong>
+                            <div class="meaning">вести, сопровождать; осуществить</div>
+                            <div class="example">✓ провести экскурсию, провести собрание</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Произвести</strong>
+                            <div class="meaning">сделать, выработать</div>
+                            <div class="example">✓ произвести впечатление, произвести товар</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Р -->
+                <h4>Р</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Ритмичный</strong>
+                            <div class="meaning">равномерный, размеренный</div>
+                            <div class="example">✓ ритмичная музыка</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Ритмический</strong>
+                            <div class="meaning">относящийся к ритму</div>
+                            <div class="example">✓ ритмический рисунок</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- С -->
+                <h4>С</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Скрытый</strong>
+                            <div class="meaning">тайный, невидимый</div>
+                            <div class="example">✓ скрытая угроза, скрытый смысл</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Скрытный</strong>
+                            <div class="meaning">неоткровенный, утаивающий мысли</div>
+                            <div class="example">✓ скрытный человек</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Старый</strong>
+                            <div class="meaning">проживший много лет</div>
+                            <div class="example">✓ старый дом, старый друг</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Старинный</strong>
+                            <div class="meaning">существующий давно, древний</div>
+                            <div class="example">✓ старинная книга, старинный обычай</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- У -->
+                <h4>У</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Удачливый</strong>
+                            <div class="meaning">тот, кому везёт</div>
+                            <div class="example">✓ удачливый охотник</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Удачный</strong>
+                            <div class="meaning">хороший, успешный</div>
+                            <div class="example">✓ удачный день, удачный снимок</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ф -->
+                <h4>Ф</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Фактический</strong>
+                            <div class="meaning">соответствующий фактам</div>
+                            <div class="example">✓ фактические данные</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Фактичный</strong>
+                            <div class="meaning">содержащий много фактов</div>
+                            <div class="example">✓ фактичный материал</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ц -->
+                <h4>Ц</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Целый</strong>
+                            <div class="meaning">весь, без изъятия</div>
+                            <div class="example">✓ целый день, целое яблоко</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Цельный</strong>
+                            <div class="meaning">единый, монолитный</div>
+                            <div class="example">✓ цельный характер, цельное молоко</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Э -->
+                <h4>Э</h4>
+                <div class="paronym-card">
+                    <div class="paronym-pair">
+                        <div class="paronym-word">
+                            <strong>Экономический</strong>
+                            <div class="meaning">относящийся к экономике</div>
+                            <div class="example">✓ экономический кризис</div>
+                        </div>
+                        <div class="paronym-word">
+                            <strong>Экономичный</strong>
+                            <div class="meaning">дающий экономию</div>
+                            <div class="example">✓ экономичный автомобиль</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🧠 Самые частотные пары (топ-10 для запоминания)</h3>
+                <table>
+                    <tr>
+                        <th>Пароним 1</th>
+                        <th>Пароним 2</th>
+                        <th>Частая ошибка</th>
+                    </tr>
+                    <tr>
+                        <td><strong>одеть</strong> (кого-то)</td>
+                        <td><strong>надеть</strong> (что-то)</td>
+                        <td>одеть пальто ❌</td>
+                    </tr>
+                    <tr>
+                        <td><strong>эффектный</strong> (яркий)</td>
+                        <td><strong>эффективный</strong> (действенный)</td>
+                        <td>эффектный метод ❌</td>
+                    </tr>
+                    <tr>
+                        <td><strong>командированный</strong> (человек)</td>
+                        <td><strong>командировочный</strong> (документ)</td>
+                        <td>командировочный специалист ❌</td>
+                    </tr>
+                    <tr>
+                        <td><strong>представить</strong> (показать)</td>
+                        <td><strong>предоставить</strong> (дать)</td>
+                        <td>предоставить друга ❌</td>
+                    </tr>
+                    <tr>
+                        <td><strong>невежа</strong> (грубый)</td>
+                        <td><strong>невежда</strong> (неуч)</td>
+                        <td>полный невежа в музыке ❌</td>
+                    </tr>
+                </table>
+
+                <h3>⚠️ Типичные ошибки</h3>
+                <div class="important-block">
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Одеть/надеть:</strong> самая частая ошибка. Запомните: одеть Надежду, надеть одежду.</li>
+                        <li><strong>Эффектный/эффективный:</strong> эффектный — производящий эффект (внешность), эффективный — дающий эффект (результат).</li>
+                        <li><strong>Командированный/командировочный:</strong> командированный — человек, командировочный — документ или деньги.</li>
+                        <li><strong>Представить/предоставить:</strong> представить — показать, познакомить; предоставить — дать в пользование.</li>
+                        <li><strong>Удачливый/удачный:</strong> удачливый — везучий человек, удачный — хороший результат.</li>
+                    </ul>
+                </div>
+
+                <h3>✅ Алгоритм выполнения</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Прочитайте все предложения</strong> и найдите выделенные слова.</li>
+                    <li><strong>Определите значение каждого выделенного слова</strong> в контексте.</li>
+                    <li><strong>Вспомните пароним</strong> к этому слову (из словаря выше).</li>
+                    <li><strong>Проверьте, правильное ли слово употреблено</strong> (нет ли смысловой ошибки).</li>
+                    <li><strong>Если нашли ошибку</strong> — подберите правильный пароним.</li>
+                    <li><strong>Запишите подобранное слово</strong> в ответ (в той же грамматической форме).</li>
+                </ol>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> В одном из приведённых ниже предложений НЕВЕРНО употреблено выделенное слово. Исправьте ошибку.</p>
+                    <p style="font-size: 1.1rem;">Мама попросила сына <strong>ОДЕТЬ</strong> шапку, потому что на улице было холодно.</p>
+                    <p><strong>Ошибка:</strong> "одеть шапку" — неправильно, шапку надевают.</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> НАДЕТЬ</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Найдите и исправьте ошибку.</p>
+                    <p style="font-size: 1.1rem;">Он был полным <strong>НЕВЕЖЕЙ</strong> в области физики, хотя в быту был очень образован.</p>
+                    <p><strong>Ошибка:</strong> невежа — грубый человек. Здесь нужен невежда (неуч).</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> НЕВЕЖДОЙ</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Найдите и исправьте ошибку.</p>
+                    <p style="font-size: 1.1rem;">Этот метод лечения очень <strong>ЭФФЕКТНЫЙ</strong> — помогает в 95% случаев.</p>
+                    <p><strong>Ошибка:</strong> эффектный — яркий, производящий впечатление. Здесь нужен эффективный (результативный).</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> ЭФФЕКТИВНЫЙ</p>
+                </div>
+
+                <!-- Кнопка возврата внизу -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 5: Паронимы</p>
+        </div>
+    </footer>
+</body>
+</html>

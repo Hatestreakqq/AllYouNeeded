@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 16: Пунктуация в ССП и с однородными | ЕГЭ Русский язык</title>
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Шапка */
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e9d9ff;
+            color: #6b21a5;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+            line-height: 1.2;
+        }
+
+        .task-range {
+            color: #64748b;
+            font-size: 1rem;
+            background: #f1f4f9;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        /* Навигация назад */
+        .back-nav {
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            color: #0f172a;
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        /* Карточка с теорией */
+        .theory-card {
+            background: white;
+            border-radius: 32px;
+            padding: 36px;
+            margin-bottom: 30px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+        }
+
+        .theory-card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .theory-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 36px 0 16px;
+        }
+
+        .theory-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 24px 0 12px;
+        }
+
+        .theory-card p {
+            margin-bottom: 16px;
+            color: #334155;
+        }
+
+        .theory-card ul, .theory-card ol {
+            margin: 12px 0 20px 24px;
+            color: #334155;
+        }
+
+        .theory-card li {
+            margin-bottom: 8px;
+        }
+
+        /* Таблицы */
+        .table-container {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 600;
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Примеры */
+        .example-block {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #6b21a5;
+        }
+
+        .example-block strong {
+            color: #1e293b;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .example-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .example-item {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .example-correct {
+            border-left: 4px solid #10b981;
+        }
+
+        .example-incorrect {
+            border-left: 4px solid #ef4444;
+        }
+
+        .example-scheme {
+            font-family: 'Courier New', monospace;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        /* Важные блоки */
+        .important-block {
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 24px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .important-block strong {
+            color: #c2410c;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .memory-block {
+            background: #e9f2ff;
+            border-left: 5px solid #3b82f6;
+            padding: 24px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .memory-block strong {
+            color: #1e40af;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* Схемы */
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .scheme-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .scheme-card .formula {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #6b21a5;
+            margin-bottom: 8px;
+        }
+
+        .scheme-card .desc {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .comma {
+            color: #ef4444;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .no-comma {
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        /* Кнопки */
+        .back-to-main {
+            display: inline-block;
+            background: white;
+            color: #0f172a;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+            margin-top: 20px;
+        }
+
+        .back-to-main:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            transform: translateY(-2px);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 60px;
+            padding-top: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .theory-card {
+                padding: 24px;
+            }
+            
+            .theory-card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <span class="badge">ЕГЭ 2026 · Русский язык</span>
+            <h1>Задание 16. Пунктуация в сложносочиненном предложении и в предложении с однородными членами</h1>
+            <div class="task-range">Задания 16 · базовая сложность · 1 первичный балл</div>
+        </div>
+
+        <!-- Навигация назад -->
+        <div class="back-nav">
+            <a href="../main/index.html" class="back-link">
+                <span>←</span> Назад к списку заданий
+            </a>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="theory-card">
+            <h2>📌 Что нужно знать?</h2>
+            <p>В задании 16 проверяются две темы:</p>
+            <ul>
+                <li><strong>Знаки препинания при однородных членах</strong> (в простом предложении)</li>
+                <li><strong>Знаки препинания в сложносочинённом предложении</strong> (ССП)</li>
+            </ul>
+            <p>Формулировка задания: <em>«Расставьте знаки препинания. Укажите предложения, в которых нужно поставить ОДНУ запятую. Запишите номера этих предложений.»</em></p>
+
+            <!-- ===== ЧАСТЬ 1: ОДНОРОДНЫЕ ЧЛЕНЫ ===== -->
+            <h2>✏️ Часть 1. Знаки препинания при однородных членах</h2>
+            
+            <h3>Схемы с союзом И</h3>
+            <div class="scheme-grid">
+                <div class="scheme-card">
+                    <div class="formula">O и O</div>
+                    <div class="desc">Два однородных с одиночным И — запятая не нужна</div>
+                    <div class="example-scheme">Купил хлеб и молоко.</div>
+                </div>
+                <div class="scheme-card">
+                    <div class="formula">O, O, O</div>
+                    <div class="desc">Без союзов — запятые между всеми</div>
+                    <div class="example-scheme">Купил хлеб, молоко, сыр.</div>
+                </div>
+                <div class="scheme-card">
+                    <div class="formula">и O, и O, и O</div>
+                    <div class="desc">Повторяющийся И — запятые ставятся</div>
+                    <div class="example-scheme">Купил и хлеб, и молоко, и сыр.</div>
+                </div>
+                <div class="scheme-card">
+                    <div class="formula">O и O, O и O</div>
+                    <div class="desc">Пары однородных — запятая между парами</div>
+                    <div class="example-scheme">Купил хлеб и молоко, сыр и масло.</div>
+                </div>
+            </div>
+
+            <h3>Двойные союзы</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Союз</th>
+                        <th>Где ставится запятая</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>как..., так и</strong></td>
+                        <td>перед <strong>так и</strong></td>
+                        <td>Он любит <u>как лето</u>, <u>так и зиму</u>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>не только..., но и</strong></td>
+                        <td>перед <strong>но и</strong></td>
+                        <td>Он <u>не только умён</u>, <u>но и красив</u>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>если не..., то</strong></td>
+                        <td>перед <strong>то</strong></td>
+                        <td>Приду <u>если не завтра</u>, <u>то послезавтра</u>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>хотя и..., но</strong></td>
+                        <td>перед <strong>но</strong></td>
+                        <td><u>Хотя и холодно</u>, <u>но солнечно</u>.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="important-block">
+                <strong>⚠️ ВАЖНО!</strong>
+                <p>В двойных союзах запятая ставится <strong>только перед второй частью</strong>!</p>
+            </div>
+
+            <h3>Однородные и неоднородные определения</h3>
+            <div class="example-list">
+                <div class="example-item example-correct">
+                    <strong>✅ Однородные (запятая есть):</strong>
+                    <ul style="margin-top: 8px;">
+                        <li>Характеризуют предмет с одной стороны</li>
+                        <li>Можно вставить <strong>И</strong></li>
+                        <li>Часто качественные прилагательные</li>
+                    </ul>
+                    <p><em>Красный, зелёный, синий шары.</em></p>
+                </div>
+                <div class="example-item example-incorrect">
+                    <strong>❌ Неоднородные (запятой нет):</strong>
+                    <ul style="margin-top: 8px;">
+                        <li>Характеризуют с разных сторон</li>
+                        <li>Нельзя вставить И</li>
+                        <li>Разные разряды</li>
+                    </ul>
+                    <p><em>Большой каменный дом.</em></p>
+                </div>
+            </div>
+
+            <!-- ===== ЧАСТЬ 2: СЛОЖНОСОЧИНЁННОЕ ПРЕДЛОЖЕНИЕ ===== -->
+            <h2 style="margin-top: 50px;">🔗 Часть 2. Знаки препинания в сложносочинённом предложении (ССП)</h2>
+            
+            <h3>Когда ставится запятая</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Союз</th>
+                        <th>Правило</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>И, ДА (=и), ИЛИ, ЛИБО</strong></td>
+                        <td>Запятая ставится, если части независимы</td>
+                        <td>Солнце село, <u>и</u> стало темно.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>НО, А, ДА (=но), ОДНАКО, ЗАТО</strong></td>
+                        <td>Запятая ставится всегда</td>
+                        <td>Было поздно, <u>но</u> никто не спал.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ТО...ТО, НЕ ТО...НЕ ТО</strong></td>
+                        <td>Запятая между частями</td>
+                        <td><u>То</u> светило солнце, <u>то</u> шёл дождь.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Когда НЕ ставится запятая (общий элемент)</h3>
+            <div class="example-block">
+                <strong>✅ Запятая НЕ нужна, если есть общий элемент:</strong>
+                <ul style="margin-top: 12px;">
+                    <li><strong>Общее второстепенное:</strong> <u>Вечером</u> стих ветер и стало тепло.</li>
+                    <li><strong>Общее придаточное:</strong> <u>Когда рассвело</u>, птицы запели и роса заблестела.</li>
+                    <li><strong>Общее вводное слово:</strong> <u>К счастью</u>, погода наладилась и мы пошли гулять.</li>
+                    <li><strong>Общая частица:</strong> <u>Неужели</u> ты уезжаешь и мы не увидимся?</li>
+                </ul>
+            </div>
+
+            <h3>Случаи с союзом И в ССП</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Случай</th>
+                        <th>Пример</th>
+                        <th>Запятая</th>
+                    </tr>
+                    <tr>
+                        <td>Две части, нет общего элемента</td>
+                        <td>Солнце село, и стало темно.</td>
+                        <td><span class="comma">➕ нужна</span></td>
+                    </tr>
+                    <tr>
+                        <td>Есть общее второстепенное</td>
+                        <td>Вечером стих ветер и стало тепло.</td>
+                        <td><span class="no-comma">➖ не нужна</span></td>
+                    </tr>
+                    <tr>
+                        <td>Вопросительные предложения</td>
+                        <td>Который час и сколько нам ждать?</td>
+                        <td><span class="no-comma">➖ не нужна</span></td>
+                    </tr>
+                    <tr>
+                        <td>Побудительные предложения</td>
+                        <td>Пусть придёт весна и расцветут цветы!</td>
+                        <td><span class="no-comma">➖ не нужна</span></td>
+                    </tr>
+                    <tr>
+                        <td>Назывные предложения</td>
+                        <td>Мороз и солнце...</td>
+                        <td><span class="no-comma">➖ не нужна</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="memory-block">
+                <strong>🧠 ЗАПОМИНАЛКА:</strong>
+                <p>Если есть общее слово (когда? где? почему? к счастью? неужели?) — запятую не ставим.</p>
+                <p style="margin-top: 12px;">Противительные союзы <strong>НО, А, ОДНАКО, ЗАТО</strong> — всегда требуют запятой!</p>
+            </div>
+
+            <!-- ===== КАК ОТЛИЧИТЬ ===== -->
+            <h2 style="margin-top: 50px;">🔍 Как отличить простое предложение с однородными от сложносочинённого?</h2>
+            
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Простое с однородными</th>
+                        <th>Сложносочинённое</th>
+                    </tr>
+                    <tr>
+                        <td>• Одна грамматическая основа<br>• Несколько сказуемых при одном подлежащем</td>
+                        <td>• Две и более грамматических основ<br>• Каждая часть имеет своё подлежащее и сказуемое</td>
+                    </tr>
+                    <tr>
+                        <td><em>Он <u>встал</u>, <u>умылся</u> и <u>пошёл</u>.</em></td>
+                        <td><em><u>Он встал</u>, и <u>солнце взошло</u>.</em></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ===== АЛГОРИТМ ===== -->
+            <h2 style="margin-top: 50px;">🧠 Алгоритм выполнения</h2>
+            
+            <div style="background: #f8fafc; padding: 24px; border-radius: 20px; margin: 20px 0;">
+                <ol style="margin-left: 20px;">
+                    <li><strong>Найдите грамматические основы</strong> в каждом предложении.</li>
+                    <li><strong>Определите тип предложения:</strong>
+                        <ul>
+                            <li>Одна основа → простое → работаем с однородными.</li>
+                            <li>Две и более основ → сложное → работаем с союзами между частями.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Для простого предложения:</strong>
+                        <ul>
+                            <li>Найдите ряды однородных.</li>
+                            <li>Посмотрите на союзы между ними.</li>
+                            <li>Расставьте запятые по схемам (O, O; O и O; и O, и O).</li>
+                            <li>Проверьте, нет ли фразеологизмов (ни свет ни заря — запятая не нужна).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Для сложносочинённого:</strong>
+                        <ul>
+                            <li>Найдите союз между частями.</li>
+                            <li>Проверьте, есть ли общий элемент (второстепенный, вводное слово, частица).</li>
+                            <li>Если есть общий элемент → запятая не нужна.</li>
+                            <li>Если нет общего элемента → запятая нужна.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Посчитайте количество запятых</strong> в предложении.</li>
+                    <li><strong>Выберите предложения, где нужно поставить ОДНУ запятую</strong>.</li>
+                </ol>
+            </div>
+
+            <!-- ===== ПРИМЕРЫ ИЗ ЕГЭ ===== -->
+            <h2 style="margin-top: 50px;">📝 Примеры из ЕГЭ</h2>
+            
+            <div class="example-list">
+                <div class="example-item">
+                    <strong>Пример 1 (однородные):</strong>
+                    <p style="margin: 10px 0;">На выставке представлены картины и скульптуры и графика молодых художников.</p>
+                    <p><strong>Разбор:</strong> повторяющийся союз И → нужны запятые: картины, и скульптуры, и графика. (2 запятые)</p>
+                </div>
+                <div class="example-item">
+                    <strong>Пример 2 (ССП):</strong>
+                    <p style="margin: 10px 0;">Вечером стих ветер и на небе появились звёзды.</p>
+                    <p><strong>Разбор:</strong> две основы, союз И, общего элемента нет → нужна запятая. (1 запятая)</p>
+                </div>
+                <div class="example-item">
+                    <strong>Пример 3 (общий элемент):</strong>
+                    <p style="margin: 10px 0;">К счастью погода наладилась и мы пошли гулять.</p>
+                    <p><strong>Разбор:</strong> общее вводное слово "к счастью" → запятая между частями не нужна. (одна запятая после вводного)</p>
+                </div>
+            </div>
+
+            <!-- ===== ТРЕНИРОВКА ===== -->
+            <h2 style="margin-top: 50px;">✏️ Тренировочное задание</h2>
+            
+            <div style="background: #f8fafc; border-radius: 20px; padding: 24px; margin: 20px 0;">
+                <p><strong>Расставьте знаки препинания. Укажите предложения, в которых нужно поставить ОДНУ запятую.</strong></p>
+                
+                <ol style="margin: 20px 0 20px 24px;">
+                    <li>Солнце светило ярко и грело по-летнему.</li>
+                    <li>Он купил яблоки и груши и бананы.</li>
+                    <li>Вечером стих ветер и на небе появились звёзды.</li>
+                    <li>Дети играли в саду а взрослые готовили ужин.</li>
+                    <li>Ни свет ни заря он уже был на ногах.</li>
+                </ol>
+                
+                <p><strong>Разбор:</strong></p>
+                <ul style="margin: 10px 0 10px 20px;">
+                    <li>1) простое, однородные сказуемые с одиночным И → 0 запятых ❌</li>
+                    <li>2) простое, повторяющийся И → нужны 2 запятые ❌</li>
+                    <li>3) сложное, две основы, союз И, нет общего элемента → 1 запятая ✅</li>
+                    <li>4) сложное, союз А → всегда запятая → 1 запятая ✅</li>
+                    <li>5) фразеологизм → 0 запятых ❌</li>
+                </ul>
+                
+                <p style="color: #10b981; font-weight: 600; margin-top: 20px;">✅ Ответ: 34</p>
+            </div>
+
+            <!-- Кнопка возврата -->
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="../main/index.html" class="back-to-main">← Вернуться к списку заданий</a>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p style="margin-top: 8px;">Задание 16: Пунктуация в ССП и с однородными членами</p>
+        </div>
+    </div>
+</body>
+</html>

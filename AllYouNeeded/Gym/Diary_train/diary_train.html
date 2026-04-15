@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Дневник тренировок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f5f7fc;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px 24px 48px 24px;
+            color: #1e2a3e;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 24px 28px 36px 28px;
+            transition: all 0.2s;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .back-btn-wrapper {
+            flex: 0 0 auto;
+            width: 80px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: #f0f2f5;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2c3e66;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .back-link:hover {
+            background-color: #e6e9ef;
+            transform: translateX(-2px);
+        }
+
+        .date-picker-area {
+            flex: 1;
+            text-align: center;
+        }
+
+        .date-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #5b6e8c;
+            margin-bottom: 6px;
+        }
+
+        input[type="date"] {
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-family: monospace;
+            padding: 8px 16px;
+            border: 1px solid #cfdfed;
+            border-radius: 44px;
+            background: white;
+            color: #0f2b3d;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+        }
+
+        .day-type-badge {
+            margin-top: 10px;
+            font-weight: 500;
+            background: #eef2ff;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #1e40af;
+        }
+
+        .workout-table-wrapper {
+            overflow-x: auto;
+            margin-top: 12px;
+            border-radius: 24px;
+            border: 1px solid #edf2f7;
+            background: white;
+        }
+
+        .workout-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 680px;
+        }
+
+        .workout-table th {
+            text-align: left;
+            padding: 18px 12px;
+            background-color: #fafcff;
+            border-bottom: 1px solid #e9edf2;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .workout-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eff3f8;
+            vertical-align: top;
+        }
+
+        .exercise-select {
+            width: 200px;
+            padding: 8px 10px;
+            border-radius: 16px;
+            border: 1px solid #cbdde9;
+            background: white;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .sets-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .set-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            background: #f9fafc;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .weight-input, .reps-input {
+            width: 85px;
+            padding: 8px 8px;
+            border-radius: 14px;
+            border: 1px solid #dce5ec;
+            text-align: center;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .failure-btn {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #1e293b;
+        }
+
+        .failure-plus {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .failure-minus {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .add-set-btn {
+            margin-top: 8px;
+            background: #eef2ff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 28px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .delete-exercise {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #94a3b8;
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+
+        .delete-exercise:hover {
+            background: #fee2e2;
+            color: #e11d48;
+        }
+
+        .add-exercise-btn {
+            margin-top: 24px;
+            background: white;
+            border: 2px dashed #cbdde9;
+            padding: 12px;
+            width: 100%;
+            border-radius: 32px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2c5f8a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-exercise-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6c86a3;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #8ba0bc;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 12px; }
+            .container { padding: 16px; }
+            .set-row { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-row">
+        <div class="back-btn-wrapper">
+            <a href="../../index.html" id="customBackLink" class="back-link">← Назад</a>
+        </div>
+        <div class="date-picker-area">
+            <div class="date-label">ДАТА ТРЕНИРОВКИ</div>
+            <input type="date" id="workoutDate" />
+            <div id="dayTypeDisplay" class="day-type-badge" style="display:none">—</div>
+        </div>
+        <div style="width: 80px;"></div>
+    </div>
+
+    <div id="workoutContent">
+        <div class="workout-table-wrapper">
+            <table class="workout-table" id="trainingTable">
+                <thead>
+                    <tr><th>Упражнение</th><th>Подходы (вес / повторения / отказ)</th><th style="width: 40px"></th></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        <button id="addExerciseBtn" class="add-exercise-btn">+ Добавить упражнение</button>
+    </div>
+    <footer>Данные сохраняются автоматически. Выберите дату — смотрите историю тренировок.</footer>
+</div>
+
+<script>
+    // ------------------- БАЗА ДАННЫХ (localStorage) ------------------
+    const STORAGE_KEY = "workout_diary_app_v2";
+    let allWorkouts = {};
+
+    // Общий справочник упражнений (для удобства выбора в выпадающем списке)
+    const EXERCISE_LIBRARY = [
+        "Жим штанги лёжа", "Жим гантелей на наклонной", "Жим сидя",
+        "Махи гантелями в стороны", "Брусья", "Французский жим",
+        "Подъём штанги на бицепс", "Становая тяга", "Тяга верхнего блока",
+        "Махи в наклоне (задняя дельта)", "Тяга T-грифа", "Тяга горизонтального блока",
+        "Приседания со штангой", "Жим ногами", "Сгибания ног лёжа",
+        "Разгибания ног сидя", "Подъём на носки", "Гиперэкстензия",
+        "Планка", "Скручивания", "Отжимания", "Подтягивания"
+    ];
+
+    // Структура одного подхода
+    class SetItem {
+        constructor(weight = "", reps = "", failure = false) {
+            this.weight = weight;
+            this.reps = reps;
+            this.failure = failure;
+        }
+    }
+
+    // Структура упражнения
+    class Exercise {
+        constructor(name, setsData = null) {
+            this.name = name;
+            this.sets = [];
+            if (setsData && Array.isArray(setsData)) {
+                this.sets = setsData.map(s => new SetItem(s.weight, s.reps, s.failure));
+            } else {
+                this.sets = [new SetItem("", "", false)];
+            }
+        }
+    }
+
+    // Загрузка данных
+    function loadData() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            try {
+                allWorkouts = JSON.parse(raw);
+                // Нормализация старых данных
+                for (let dateKey in allWorkouts) {
+                    const workout = allWorkouts[dateKey];
+                    if (workout?.exercises) {
+                        for (let ex of workout.exercises) {
+                            if (!ex.sets) {
+                                ex.sets = [new SetItem("", "", false)];
+                            } else {
+                                ex.sets = ex.sets.map(s => 
+                                    new SetItem(s.weight, s.reps, s.failure === true)
+                                );
+                            }
+                        }
+                    }
+                }
+            } catch(e) { console.warn("Ошибка загрузки:", e); allWorkouts = {}; }
+        }
+    }
+
+    // Сохранение данных
+    function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allWorkouts));
+    }
+
+    // Получить или создать пустую тренировку для даты
+    function getOrCreateWorkoutForDate(dateStr) {
+        if (!allWorkouts[dateStr]) {
+            allWorkouts[dateStr] = { exercises: [] };
+            saveData();
+        }
+        return allWorkouts[dateStr];
+    }
+
+    // Отрисовка таблицы
+    let currentDateStr = "";
+
+    function renderCurrentWorkout() {
+        const dateInput = document.getElementById("workoutDate");
+        const selectedDate = dateInput.value;
+        if (!selectedDate) return;
+        
+        currentDateStr = selectedDate;
+        const workout = getOrCreateWorkoutForDate(selectedDate);
+        
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        
+        if (!workout.exercises || workout.exercises.length === 0) {
+            const emptyRow = document.createElement("tr");
+            emptyRow.innerHTML = `<td colspan="3" class="empty-state">Нет упражнений. Нажмите "+ Добавить упражнение"</td>`;
+            tbody.appendChild(emptyRow);
+            return;
+        }
+
+        workout.exercises.forEach((exercise, exIndex) => {
+            const row = document.createElement("tr");
+            
+            // Ячейка: выбор упражнения
+            const tdName = document.createElement("td");
+            const selectEl = document.createElement("select");
+            selectEl.className = "exercise-select";
+            
+            // Формируем список: справочник + текущее название (уникальные)
+            const optionPool = [...new Set([...EXERCISE_LIBRARY, exercise.name].filter(Boolean))];
+            optionPool.forEach(exName => {
+                const opt = document.createElement("option");
+                opt.value = exName;
+                opt.textContent = exName;
+                if (exName === exercise.name) opt.selected = true;
+                selectEl.appendChild(opt);
+            });
+            
+            // Пустой вариант для ручного ввода
+            const emptyOpt = document.createElement("option");
+            emptyOpt.value = "";
+            emptyOpt.textContent = "— введите своё —";
+            if (!exercise.name) emptyOpt.selected = true;
+            selectEl.appendChild(emptyOpt);
+            
+            selectEl.addEventListener("change", (e) => {
+                const newName = e.target.value;
+                workout.exercises[exIndex].name = newName;
+                saveData();
+            });
+            tdName.appendChild(selectEl);
+            row.appendChild(tdName);
+
+            // Ячейка: подходы
+            const tdSets = document.createElement("td");
+            const setsContainer = document.createElement("div");
+            setsContainer.className = "sets-container";
+
+            function refreshSetsUI() {
+                setsContainer.innerHTML = "";
+                const currentExercise = workout.exercises[exIndex];
+                
+                currentExercise.sets.forEach((set, setIdx) => {
+                    const setDiv = document.createElement("div");
+                    setDiv.className = "set-row";
+                    
+                    const weightInput = document.createElement("input");
+                    weightInput.type = "text";
+                    weightInput.placeholder = "кг";
+                    weightInput.value = set.weight;
+                    weightInput.className = "weight-input";
+                    weightInput.addEventListener("input", (e) => {
+                        set.weight = e.target.value;
+                        saveData();
+                    });
+                    
+                    const repsInput = document.createElement("input");
+                    repsInput.type = "text";
+                    repsInput.placeholder = "повт.";
+                    repsInput.value = set.reps;
+                    repsInput.className = "reps-input";
+                    repsInput.addEventListener("input", (e) => {
+                        set.reps = e.target.value;
+                        saveData();
+                    });
+                    
+                    const failureBtn = document.createElement("button");
+                    failureBtn.className = `failure-btn ${set.failure ? "failure-plus" : "failure-minus"}`;
+                    failureBtn.textContent = set.failure ? "✅ Отказ +" : "❌ Отказ –";
+                    failureBtn.addEventListener("click", () => {
+                        set.failure = !set.failure;
+                        saveData();
+                        refreshSetsUI();
+                    });
+                    
+                    const delSetBtn = document.createElement("button");
+                    delSetBtn.textContent = "🗑";
+                    delSetBtn.style.cssText = "background:none;border:none;cursor:pointer;font-size:1rem;padding:0 5px;";
+                    delSetBtn.addEventListener("click", () => {
+                        currentExercise.sets.splice(setIdx, 1);
+                        if (currentExercise.sets.length === 0) {
+                            currentExercise.sets.push(new SetItem("", "", false));
+                        }
+                        saveData();
+                        refreshSetsUI();
+                    });
+                    
+                    setDiv.appendChild(weightInput);
+                    setDiv.appendChild(repsInput);
+                    setDiv.appendChild(failureBtn);
+                    setDiv.appendChild(delSetBtn);
+                    setsContainer.appendChild(setDiv);
+                });
+                
+                const addSetButton = document.createElement("button");
+                addSetButton.className = "add-set-btn";
+                addSetButton.textContent = "+ Добавить подход";
+                addSetButton.addEventListener("click", () => {
+                    workout.exercises[exIndex].sets.push(new SetItem("", "", false));
+                    saveData();
+                    refreshSetsUI();
+                });
+                setsContainer.appendChild(addSetButton);
+            }
+            
+            refreshSetsUI();
+            tdSets.appendChild(setsContainer);
+            row.appendChild(tdSets);
+
+            // Ячейка: удалить упражнение
+            const tdDel = document.createElement("td");
+            const delExBtn = document.createElement("button");
+            delExBtn.className = "delete-exercise";
+            delExBtn.textContent = "✕";
+            delExBtn.title = "Удалить упражнение";
+            delExBtn.addEventListener("click", () => {
+                workout.exercises.splice(exIndex, 1);
+                saveData();
+                renderCurrentWorkout();
+            });
+            tdDel.appendChild(delExBtn);
+            row.appendChild(tdDel);
+            
+            tbody.appendChild(row);
+        });
+    }
+
+    // Добавление нового упражнения
+    function addNewExercise() {
+        const workout = allWorkouts[currentDateStr];
+        if (!workout) return;
+        const newExercise = new Exercise("", [new SetItem("", "", false)]);
+        workout.exercises.push(newExercise);
+        saveData();
+        renderCurrentWorkout();
+    }
+
+    // Установка сегодняшней даты
+    function setTodayDate() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const todayStr = `${yyyy}-${mm}-${dd}`;
+        
+        const dateInput = document.getElementById("workoutDate");
+        dateInput.value = todayStr;
+        
+        getOrCreateWorkoutForDate(todayStr);
+        renderCurrentWorkout();
+    }
+
+    // Обработчик смены даты
+    function onDateChange() {
+        const dateInput = document.getElementById("workoutDate");
+        const newDate = dateInput.value;
+        if (!newDate) return;
+        getOrCreateWorkoutForDate(newDate);
+        renderCurrentWorkout();
+    }
+
+    // Настройка кнопки "Назад"
+    function setupBackButton() {
+        const backLink = document.getElementById("customBackLink");
+        backLink.setAttribute("href", "../../index.html");
+        backLink.addEventListener("click", (e) => {
+            const href = backLink.getAttribute("href");
+            if (!href || href === "#" || href === "") {
+                e.preventDefault();
+                alert("Укажите ссылку в атрибуте href. Пример: <a href='/' class='back-link'>← Назад</a>");
+            }
+        });
+    }
+
+    // Инициализация
+    document.addEventListener("DOMContentLoaded", () => {
+        loadData();
+        setupBackButton();
+        document.getElementById("workoutDate").addEventListener("change", onDateChange);
+        document.getElementById("addExerciseBtn").addEventListener("click", addNewExercise);
+        setTodayDate();
+    });
+</script>
+</body>
+</html>

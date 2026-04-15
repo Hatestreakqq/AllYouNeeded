@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 12 ЕГЭ: окончания глаголов и суффиксы причастий</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .algorithm {
+            background: #4a3f96;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .algorithm ol {
+            margin-left: 20px;
+            color: white;
+        }
+
+        .algorithm li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 12. Правописание личных окончаний глаголов и суффиксов причастий</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.</p>
+                    <p><span class="badge">Важно!</span> В задании 12 проверяются две взаимосвязанные темы: спряжение глаголов и суффиксы причастий (они зависят от того же спряжения).</p>
+                </div>
+
+                <h3>📌 Спряжение глаголов</h3>
+                
+                <h4>Таблица личных окончаний</h4>
+                <table>
+                    <tr>
+                        <th>Лицо</th>
+                        <th>I спряжение</th>
+                        <th>II спряжение</th>
+                    </tr>
+                    <tr>
+                        <td>1 лицо ед.ч. (я)</td>
+                        <td><strong>-у, -ю</strong> (пиш<strong>у</strong>, чита<strong>ю</strong>)</td>
+                        <td><strong>-у, -ю</strong> (стро<strong>ю</strong>, говор<strong>ю</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>2 лицо ед.ч. (ты)</td>
+                        <td><strong>-ешь</strong> (пиш<strong>ешь</strong>)</td>
+                        <td><strong>-ишь</strong> (стро<strong>ишь</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>3 лицо ед.ч. (он)</td>
+                        <td><strong>-ет</strong> (пиш<strong>ет</strong>)</td>
+                        <td><strong>-ит</strong> (стро<strong>ит</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>1 лицо мн.ч. (мы)</td>
+                        <td><strong>-ем</strong> (пиш<strong>ем</strong>)</td>
+                        <td><strong>-им</strong> (стро<strong>им</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>2 лицо мн.ч. (вы)</td>
+                        <td><strong>-ете</strong> (пиш<strong>ете</strong>)</td>
+                        <td><strong>-ите</strong> (стро<strong>ите</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>3 лицо мн.ч. (они)</td>
+                        <td><strong>-ут, -ют</strong> (пиш<strong>ут</strong>, чита<strong>ют</strong>)</td>
+                        <td><strong>-ат, -ят</strong> (стро<strong>ят</strong>, говор<strong>ят</strong>)</td>
+                    </tr>
+                </table>
+
+                <h4>Как определить спряжение?</h4>
+                
+                <div class="algorithm">
+                    <p><strong>Алгоритм определения спряжения:</strong></p>
+                    <ol>
+                        <li>Поставьте глагол в начальную форму (инфинитив) — что делать? что сделать?</li>
+                        <li>Определите, не входит ли глагол в число исключений.</li>
+                        <li>Посмотрите на окончание инфинитива:
+                            <ul>
+                                <li>Все глаголы на <strong>-ИТЬ</strong> (кроме исключений) — II спряжение</li>
+                                <li>Глаголы на <strong>-АТЬ, -ЯТЬ, -ЕТЬ, -ЫТЬ, -ОТЬ, -УТЬ, -ТИ</strong> — I спряжение (кроме исключений)</li>
+                                <li>Глаголы-исключения нужно запомнить!</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4>Глаголы-исключения</h4>
+                
+                <div class="word-grid">
+                    <span class="word-item exception"><strong>Гнать</strong> (II)</span>
+                    <span class="word-item exception"><strong>Держать</strong> (II)</span>
+                    <span class="word-item exception"><strong>Дышать</strong> (II)</span>
+                    <span class="word-item exception"><strong>Слышать</strong> (II)</span>
+                    <span class="word-item exception"><strong>Смотреть</strong> (II)</span>
+                    <span class="word-item exception"><strong>Видеть</strong> (II)</span>
+                    <span class="word-item exception"><strong>Ненавидеть</strong> (II)</span>
+                    <span class="word-item exception"><strong>Обидеть</strong> (II)</span>
+                    <span class="word-item exception"><strong>Вертеть</strong> (II)</span>
+                    <span class="word-item exception"><strong>Зависеть</strong> (II)</span>
+                    <span class="word-item exception"><strong>Терпеть</strong> (II)</span>
+                </div>
+
+                <div class="word-grid">
+                    <span class="word-item exception"><strong>Брить</strong> (I)</span>
+                    <span class="word-item exception"><strong>Стелить</strong> (I)</span>
+                    <span class="word-item exception"><strong>Зиждиться</strong> (I)</span>
+                </div>
+
+                <div class="memory-tip">
+                    <strong>🧠 Стишок для запоминания исключений:</strong><br>
+                    Ко второму же спряженью<br>
+                    Отнесём мы без сомненья<br>
+                    Все глаголы, что на -ить,<br>
+                    Кроме слов: <strong>стелить и брить</strong>.<br>
+                    А ещё: <strong>смотреть, обидеть,</strong><br>
+                    <strong>слышать, видеть, ненавидеть,</strong><br>
+                    <strong>гнать, дышать, держать, терпеть</strong><br>
+                    <strong>и зависеть и вертеть</strong>.
+                </div>
+
+                <h4>Разноспрягаемые глаголы</h4>
+                <table>
+                    <tr>
+                        <th>Глагол</th>
+                        <th>Особенность</th>
+                        <th>Формы</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Хотеть</strong></td>
+                        <td>ед.ч. — I спр., мн.ч. — II спр.</td>
+                        <td>хочет (I), хотят (II)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Бежать</strong></td>
+                        <td>ед.ч. — II спр., 3 лицо мн.ч. — I спр.</td>
+                        <td>бежит (II), бегут (I)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Дать, есть (кушать)</strong></td>
+                        <td>особые формы (архаичные)</td>
+                        <td>дам, дашь, даст, дадим, дадите, дадут</td>
+                    </tr>
+                </table>
+
+                <h3>📌 Суффиксы причастий</h3>
+                
+                <h4>Действительные причастия настоящего времени</h4>
+                <table>
+                    <tr>
+                        <th>Спряжение</th>
+                        <th>Суффиксы</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>I спряжение</strong></td>
+                        <td><strong>-УЩ- / -ЮЩ-</strong></td>
+                        <td>пиш<strong>ущ</strong>ий (писать — I), чита<strong>ющ</strong>ий (читать — I)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>II спряжение</strong></td>
+                        <td><strong>-АЩ- / -ЯЩ-</strong></td>
+                        <td>стро<strong>ящ</strong>ий (строить — II), дыш<strong>ащ</strong>ий (дышать — II, искл.)</td>
+                    </tr>
+                </table>
+
+                <h4>Страдательные причастия настоящего времени</h4>
+                <table>
+                    <tr>
+                        <th>Спряжение</th>
+                        <th>Суффиксы</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>I спряжение</strong></td>
+                        <td><strong>-ЕМ- / -ОМ-</strong></td>
+                        <td>чита<strong>ем</strong>ый, вед<strong>ом</strong>ый</td>
+                    </tr>
+                    <tr>
+                        <td><strong>II спряжение</strong></td>
+                        <td><strong>-ИМ-</strong></td>
+                        <td>стро<strong>им</strong>ый, вид<strong>им</strong>ый (искл.)</td>
+                    </tr>
+                </table>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Важно запомнить причастия-исключения:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Движимый</strong> (от глагола "движить" — устар., но причастие с -ИМ-)</li>
+                        <li><strong>Незыблемый</strong> (от "зыбить" — I спр., поэтому -ЕМ-)</li>
+                        <li><strong>Брезжущий</strong> (от "брезжить" — I спр., поэтому -УЩ-)</li>
+                    </ul>
+                </div>
+
+                <h4>Суффиксы причастий прошедшего времени</h4>
+                
+                <p><strong>Действительные причастия прошедшего времени:</strong> суффиксы <strong>-ВШ-</strong>, <strong>-Ш-</strong>. Перед ними пишется та же гласная, что и в инфинитиве.</p>
+                
+                <div class="word-grid">
+                    <span class="word-item">увид<strong>е</strong>вший (увид<strong>е</strong>ть)</span>
+                    <span class="word-item">кле<strong>и</strong>вший (кле<strong>и</strong>ть)</span>
+                    <span class="word-item">стро<strong>и</strong>вший (стро<strong>и</strong>ть)</span>
+                    <span class="word-item">се<strong>я</strong>вший (се<strong>я</strong>ть)</span>
+                    <span class="word-item">та<strong>я</strong>вший (та<strong>я</strong>ть)</span>
+                </div>
+
+                <p><strong>Страдательные причастия прошедшего времени:</strong> суффиксы <strong>-ЕНН-</strong>, <strong>-НН-</strong>, <strong>-Т-</strong>.</p>
+                
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЕНН-</strong></td>
+                        <td>От глаголов на -ИТЬ, -ЧЬ, -ТИ (основа на согласный)</td>
+                        <td>постро<strong>енн</strong>ый (строить), увле<strong>чённ</strong>ый (увлечь)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-НН-</strong></td>
+                        <td>От глаголов на -АТЬ, -ЯТЬ (если перед -ТЬ А или Я)</td>
+                        <td>прочит<strong>анн</strong>ый (прочитать), посе<strong>янн</strong>ый (посеять)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-Т-</strong></td>
+                        <td>От глаголов на -ОТЬ, -НУТЬ, -ЕРЕТЬ</td>
+                        <td>коло<strong>т</strong>ый, сверну<strong>т</strong>ый, запер<strong>т</strong>ый</td>
+                    </tr>
+                </table>
+
+                <h3>⚠️ Самые сложные случаи</h3>
+                
+                <div class="important-block">
+                    <p><strong>Глаголы, которые легко перепутать:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Клеить</strong> (II спр.) — кле<strong>и</strong>т, кле<strong>я</strong>щий</li>
+                        <li><strong>Сеять</strong> (I спр.) — се<strong>е</strong>т, се<strong>ю</strong>щий</li>
+                        <li><strong>Веять</strong> (I спр.) — ве<strong>е</strong>т, ве<strong>ю</strong>щий</li>
+                        <li><strong>Таять</strong> (I спр.) — та<strong>е</strong>т, та<strong>ю</strong>щий</li>
+                        <li><strong>Лаять</strong> (I спр.) — ла<strong>е</strong>т, ла<strong>ю</strong>щий</li>
+                        <li><strong>Чуять</strong> (I спр.) — чу<strong>е</strong>т, чу<strong>ю</strong>щий</li>
+                        <li><strong>Реять</strong> (I спр.) — ре<strong>е</strong>т, ре<strong>ю</strong>щий</li>
+                        <li><strong>Лелеять</strong> (I спр.) — леле<strong>е</strong>т, леле<strong>ю</strong>щий</li>
+                    </ul>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>Причастия-исключения:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Брезжущий</strong> (от "брезжить" — I спр., поэтому -УЩ-, не путать с "брезжащий")</li>
+                        <li><strong>Движимый</strong> (от "движить" — II спр., хотя в соврем. языке нет)</li>
+                        <li><strong>Незыблемый</strong> (от "зыбить" — I спр., поэтому -ЕМ-)</li>
+                        <li><strong>Исконый</strong> (словарное слово)</li>
+                    </ul>
+                </div>
+
+                <h3>🧠 Полный алгоритм выполнения задания 12</h3>
+                
+                <div class="algorithm">
+                    <p><strong>Для глаголов:</strong></p>
+                    <ol>
+                        <li>Поставьте глагол в начальную форму (инфинитив).</li>
+                        <li>Проверьте, не исключение ли это (гнать, держать и т.д.).</li>
+                        <li>Посмотрите на окончание инфинитива:
+                            <ul>
+                                <li>Если на -ИТЬ (не искл.) → II спр. → пишем И, А, Я</li>
+                                <li>Если не на -ИТЬ (или исключения на -ИТЬ, которые I спр.) → I спр. → пишем Е, У, Ю</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <p><strong>Для причастий:</strong></p>
+                    <ol>
+                        <li>Определите, от какого глагола образовано причастие.</li>
+                        <li>Найдите спряжение этого глагола (по тому же алгоритму).</li>
+                        <li>Для причастий настоящего времени:
+                            <ul>
+                                <li>I спр. → -УЩ-/-ЮЩ-, -ЕМ-/-ОМ-</li>
+                                <li>II спр. → -АЩ-/-ЯЩ-, -ИМ-</li>
+                            </ul>
+                        </li>
+                        <li>Для причастий прошедшего времени:
+                            <ul>
+                                <li>Перед -ВШ- та же буква, что в инфинитиве.</li>
+                                <li>-ЕНН- от глаголов на -ИТЬ, -ЧЬ, -ТИ.</li>
+                                <li>-НН- от глаголов на -АТЬ, -ЯТЬ.</li>
+                                <li>-Т- от глаголов на -ОТЬ, -НУТЬ, -ЕРЕТЬ.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) он дыш...т, они бор...тся<br>
+                    2) (они) леч...т, (они) се...т<br>
+                    3) кле...щий, стро...щий<br>
+                    4) слыш...мый, вид...мый<br>
+                    5) незыбл...мый, движ...мый</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) он дыш<strong>и</strong>т (II, искл.), они бор<strong>ю</strong>тся (I) — разные ❌</li>
+                        <li>2) они леч<strong>а</strong>т (II, лечить), они се<strong>ю</strong>т (I) — разные ❌</li>
+                        <li>3) кле<strong>я</strong>щий (II, клеить), стро<strong>я</strong>щий (II) — обе Я ✅</li>
+                        <li>4) слыш<strong>и</strong>мый (II, искл.), вид<strong>и</strong>мый (II, искл.) — обе И ✅</li>
+                        <li>5) незыбл<strong>е</strong>мый (искл., I), движ<strong>и</strong>мый (искл., II) — разные ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 34</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) (они) гон...т, (они) верт...т<br>
+                    2) та...вший, чу...вший<br>
+                    3) увид...вший, обиде...вший<br>
+                    4) леле...мый, ре...мый<br>
+                    5) дремл...щий, брезж...щий</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) они гон<strong>я</strong>т (II, искл.), они верт<strong>я</strong>т (II, искл.) — обе Я ✅</li>
+                        <li>2) та<strong>я</strong>вший (таять), чу<strong>я</strong>вший (чуять) — обе Я ✅</li>
+                        <li>3) увид<strong>е</strong>вший (увидеть), обид<strong>е</strong>вший (обидеть) — обе Е ✅</li>
+                        <li>4) леле<strong>е</strong>мый (лелеять — I), ре<strong>е</strong>мый (реять — I) — обе Е ✅</li>
+                        <li>5) дремл<strong>ю</strong>щий (дремать — I), брезж<strong>у</strong>щий (брезжить — I, искл.) — обе У/Ю (Ю и У — одна буква? да, это гласные, но разные. В ответе обычно требуют одинаковую букву, а не звук. Здесь Ю и У — разные буквы ❌)</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 1234</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) (они) крас...т, (они) стро...т<br>
+                    2) (он) се...т, (он) ве...т<br>
+                    3) знач...мый, слыш...мый<br>
+                    4) ла...щий, чу...щий<br>
+                    5) невид...мый, необита...мый</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) они крас<strong>я</strong>т (II), они стро<strong>я</strong>т (II) — обе Я ✅</li>
+                        <li>2) он се<strong>е</strong>т (I), он ве<strong>е</strong>т (I) — обе Е ✅</li>
+                        <li>3) знач<strong>и</strong>мый (значить — II), слыш<strong>и</strong>мый (II, искл.) — обе И ✅</li>
+                        <li>4) ла<strong>ю</strong>щий (лаять — I), чу<strong>ю</strong>щий (чуять — I) — обе Ю ✅</li>
+                        <li>5) невид<strong>и</strong>мый (II), необита<strong>е</strong>мый (обитать — I) — разные ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 1234</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 12: Окончания глаголов и суффиксы причастий</p>
+        </div>
+    </footer>
+</body>
+</html>

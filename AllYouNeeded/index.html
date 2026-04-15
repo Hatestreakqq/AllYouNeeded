@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Главная</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="symbols" id="symbols"></div>
+
+<main>
+  <h1>Главная</h1>
+  <div class="links">
+    <div class="card" id="egeBtn">📘 Подготовка к ЕГЭ</div>
+    <div class="card" id="workoutBtn">🏋️ Тренировки</div>
+    <div class="card" id="lessonsBtn">🎓 Уроки</div>
+    <div class="card" id="diaryCard">📖 Дневник</div>
+    <div class="card" id="programmingBtn">💻 Программирование</div>
+    <div class="card" id="habitsBtn">🔄 Привычки</div>
+  </div>
+
+  <!-- Мини-окна ЕГЭ -->
+  <div class="dropdown-menu ege-menu" id="egeMenu">
+    <a href="./Prepare_to_EGE/Math_EGE/main/index.html" class="dropdown-item">📐 Математика (профильная)</a>
+    <a class="dropdown-item">🇬🇧 Английский язык</a>
+    <a href="./Prepare_to_EGE/Rusish_EGE/main/index.html" class="dropdown-item">📝 Русский язык</a>
+    <a class="dropdown-item">💻 Информатика</a>
+  </div>
+
+  <!-- Мини-окна Тренировки -->
+  <div class="dropdown-menu workout-menu" id="workoutMenu">
+    <a href="./Gym/Gallery/gallery.html" class="dropdown-item">📸 Галерея фоток с зала</a>
+    <a href="./Gym/Diary_train/diary_train.html" class="dropdown-item">📔 Дневник тренировок</a>
+    <a href="./Gym/Plan/plan.html" class="dropdown-item">💪 Программа тренировок</a>
+  </div>
+
+  <!-- Мини-окна Уроки -->
+  <div class="dropdown-menu lessons-menu" id="lessonsMenu">
+    <a href="#" class="dropdown-item lesson-card">📘 Алгебра</a>
+    <a href="#" class="dropdown-item lesson-card">📐 Геометрия</a>
+    <a href="#" class="dropdown-item lesson-card">⚛ Физика</a>
+    <a href="#" class="dropdown-item lesson-card">🧬 Биология</a>
+    <a href="#" class="dropdown-item lesson-card">📊 Вероятность и статистика</a>
+    <a href="#" class="dropdown-item lesson-card">🇬🇧 Английский язык</a>
+    <a href="#" class="dropdown-item lesson-card">💻 Информатика</a>
+    <a href="./Lessons/chemistry/index.html" class="dropdown-item lesson-card">🧪 Химия</a>
+  </div>
+
+  <!-- Мини-окно Программирование -->
+  <div class="dropdown-menu programming-menu" id="programmingMenu">
+    <a href="./Programming/Python/python.html" class="dropdown-item">🐍 Python</a>
+    <a href="./Programming/JS/js.html" class="dropdown-item">🌐 JavaScript</a>
+    <a href="./Programming/Projects/projects.html" class="dropdown-item">🚀 Мои проекты</a>
+  </div>
+
+  <!-- Мини-окна Привычки -->
+  <div class="dropdown-menu habits-menu" id="habitsMenu">
+    <a href="./Habits/tracker.html" class="dropdown-item">📊 Трекер привычек</a>
+  </div>
+</main>
+
+<script src="./index.js"></script>
+</body>
+</html>

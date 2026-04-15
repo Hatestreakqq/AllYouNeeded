@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Центр Саморазвития</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { margin-bottom: 10px; font-size: 2rem; }
+        .subtitle { color: var(--text-light); margin-bottom: 20px; }
+        
+        /* Навигация */
+        nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+        .tab-btn {
+            padding: 12px 20px; border: none; background: var(--card); cursor: pointer;
+            border-radius: 8px; font-weight: 500; transition: all 0.2s; box-shadow: var(--shadow);
+            font-size: 14px; color: var(--text);
+        }
+        .tab-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .tab-btn.active { background: var(--primary); color: white; }
+        
+        /* Контент вкладок */
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Формы */
+        form { background: var(--card); padding: 20px; border-radius: 12px; margin-bottom: 25px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+        input, textarea, select { padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; transition: border 0.2s; }
+        input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+        textarea { min-height: 80px; resize: vertical; }
+        button[type="submit"] { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+        button[type="submit"]:hover { background: var(--primary-hover); }
+        
+        /* Списки и карточки */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+        .card { background: var(--card); padding: 18px; border-radius: 10px; box-shadow: var(--shadow); position: relative; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-3px); }
+        .card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+        .card p { color: var(--text-light); margin-bottom: 12px; font-size: 14px; }
+        .card a { color: var(--primary); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
+        .card a:hover { text-decoration: underline; }
+        
+        /* Кнопка удаления */
+        .delete-btn { 
+            position: absolute; top: 10px; right: 10px; background: var(--danger); color: white; border: none; 
+            border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 12px; opacity: 0.7; transition: opacity 0.2s;
+        }
+        .delete-btn:hover { opacity: 1; }
+        
+        /* Дерево навыков */
+        #skill-tree { list-style: none; }
+        .skill-node { margin: 10px 0; padding-left: 20px; border-left: 2px solid var(--border); }
+        .skill-header { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 12px; border-radius: 8px; }
+        .skill-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; }
+        .skill-progress { height: 100%; background: var(--success); border-radius: 3px; transition: width 0.3s ease; }
+        #level-value { font-weight: bold; color: var(--primary); margin-left: 8px; }
+        .empty-state { text-align: center; color: var(--text-light); padding: 30px; font-style: italic; }
+        
+        /* Заметки */
+        .note-date { font-size: 12px; color: var(--text-light); margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Мой Центр Развития</h1>
+            <p class="subtitle">Трекер навыков, проектов и заметок</p>
+        </header>
+
+        <nav id="tabs">
+            <button class="tab-btn active" data-tab="skills">🌳 Навыки</button>
+            <button class="tab-btn" data-tab="projects">💻 Проекты</button>
+            <button class="tab-btn" data-tab="notes">📝 Заметки</button>
+        </nav>
+
+        <main>
+            <!-- ВКЛАДКА: ДЕРЕВО НАВЫКОВ -->
+            <section id="skills" class="tab-content active">
+                <form id="skill-form">
+                    <input type="text" id="skill-name" placeholder="Название навыка (напр. JavaScript)" required>
+                    <div style="display: flex; gap: 10px;">
+                        <select id="skill-parent" style="flex: 2;">
+                            <option value="">📁 Корневой навык</option>
+                        </select>
+                        <div style="flex: 1; display: flex; align-items: center; gap: 5px;">
+                            <input type="range" id="skill-level" min="0" max="100" value="0" style="flex: 1;">
+                            <span id="level-value">0%</span>
+                        </div>
+                    </div>
+                    <button type="submit">➕ Добавить навык</button>
+                </form>
+                <ul id="skill-tree"></ul>
+            </section>
+
+            <!-- ВКЛАДКА: ПРОЕКТЫ -->
+            <section id="projects" class="tab-content">
+                <form id="project-form">
+                    <input type="text" id="proj-title" placeholder="Название проекта" required>
+                    <textarea id="proj-desc" placeholder="Краткое описание: стек, задачи, выводы..." required></textarea>
+                    <input type="url" id="proj-github" placeholder="https://github.com/username/repo" required>
+                    <button type="submit">🚀 Добавить проект</button>
+                </form>
+                <div id="projects-list" class="grid"></div>
+            </section>
+
+            <!-- ВКЛАДКА: ЗАМЕТКИ -->
+            <section id="notes" class="tab-content">
+                <form id="note-form">
+                    <input type="text" id="note-title" placeholder="Заголовок заметки" required>
+                    <textarea id="note-content" placeholder="Что узнал, какие ошибки исправил, идеи..." required></textarea>
+                    <button type="submit">💾 Сохранить запись</button>
+                </form>
+                <div id="notes-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // === УПРАВЛЕНИЕ ДАННЫМИ ===
+        const KEYS = { skills: 'dev_skills', projects: 'dev_projects', notes: 'dev_notes' };
+        const load = k => JSON.parse(localStorage.getItem(k) || '[]');
+        const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+        let skills = load(KEYS.skills);
+        let projects = load(KEYS.projects);
+        let notes = load(KEYS.notes);
+
+        // === ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ===
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // === ДЕРЕВО НАВЫКОВ ===
+        const skillForm = document.getElementById('skill-form');
+        const skillTree = document.getElementById('skill-tree');
+        const parentSelect = document.getElementById('skill-parent');
+        const levelRange = document.getElementById('skill-level');
+        const levelValue = document.getElementById('level-value');
+
+        levelRange.addEventListener('input', e => levelValue.textContent = `${e.target.value}%`);
+
+        const updateParentSelect = () => {
+            parentSelect.innerHTML = '<option value="">📁 Корневой навык</option>';
+            skills.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id; opt.textContent = s.name;
+                parentSelect.appendChild(opt);
+            });
+        };
+
+        const renderSkills = () => {
+            skillTree.innerHTML = '';
+            const renderChildren = (parentId) => {
+                const children = skills.filter(s => s.parentId === parentId);
+                if (!children.length) return '';
+                let html = '<ul style="list-style: none; padding-left: 0; margin: 0;">';
+                children.forEach(child => {
+                    html += `
+                    <li class="skill-node" data-id="${child.id}">
+                        <div class="skill-header">
+                            <div style="width: 100%;">
+                                <strong>${child.name}</strong>
+                                <div class="skill-bar"><div class="skill-progress" style="width: ${child.level}%"></div></div>
+                            </div>
+                            <button class="delete-btn" onclick="deleteItem('skills', '${child.id}')">✕</button>
+                        </div>
+                        ${renderChildren(child.id)}
+                    </li>`;
+                });
+                html += '</ul>';
+                return html;
+            };
+            skillTree.innerHTML = renderChildren('') || '<div class="empty-state">Пока нет навыков. Добавьте первый! 🌱</div>';
+        };
+
+        skillForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('skill-name').value.trim();
+            if (!name) return;
+            skills.push({ id: Date.now().toString(), name, parentId: parentSelect.value || '', level: parseInt(levelRange.value) });
+            save(KEYS.skills, skills);
+            skillForm.reset(); levelRange.value = 0; levelValue.textContent = '0%';
+            updateParentSelect(); renderSkills();
+        });
+
+        // === ПРОЕКТЫ ===
+        const projForm = document.getElementById('project-form');
+        const projList = document.getElementById('projects-list');
+
+        const renderProjects = () => {
+            projList.innerHTML = projects.map(p => `
+                <div class="card">
+                    <button class="delete-btn" onclick="deleteItem('projects', '${p.id}')">✕</button>
+                    <h3>${p.title}</h3>
+                    <p>${p.description}</p>
+                    <a href="${p.github}" target="_blank">🔗 Открыть на GitHub</a>
+                </div>
+            `).join('') || '<div class="empty-state">Здесь появятся ваши проекты 🛠️</div>';
+        };
+
+        projForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const title = document.getElementById('proj-title').value.trim();
+            const desc = document.getElementById('proj-desc').value.trim();
+            const github = document.getElementById('proj-github').value.trim();
+            if (!title || !desc || !github) return;
+            projects.unshift({ id: Date.now().toString(), title, description: desc, github });
+            save(KEYS.projects, projects);
+            projForm.reset(); renderProjects();
+        });
+
+        // === ЗАМЕТКИ ===
+        const noteForm = document.getElementById('note-form');
+        const noteList = document.getElementById('notes-list');
+
+        const renderNotes = () => {
+            noteList.innerHTML = notes.map(n => `
+                <div class="card" style="margin-bottom: 15px;">
+                    <button class="delete-btn" onclick="deleteItem('notes', '${n.id}')">✕</button>
+                    <span class="note-date">📅 ${new Date(n.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                    <h3>${n.title}</h3>
+                    <p style="white-space: pre-wrap;">${n.content}</p>
+                </div>
+            `).join('') || '<div class="empty-state">Записывайте идеи, баги и инсайты! 📓</div>';
+        };
+
+        noteForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const title = document.getElementById('note-title').value.trim();
+            const content = document.getElementById('note-content').value.trim();
+            if (!title || !content) return;
+            notes.unshift({ id: Date.now().toString(), title, content, date: new Date() });
+            save(KEYS.notes, notes);
+            noteForm.reset(); renderNotes();
+        });
+
+        // === ОБЩЕЕ УДАЛЕНИЕ ===
+        window.deleteItem = (type, id) => {
+            if (!confirm('Удалить запись?')) return;
+            if (type === 'skills') {
+                // Рекурсивное удаление дочерних навыков
+                const cascade = (parentId) => skills.filter(s => s.parentId === parentId).forEach(c => cascade(c.id));
+                cascade(id);
+                skills = skills.filter(s => s.id !== id);
+                save(KEYS.skills, skills);
+                updateParentSelect(); renderSkills();
+            } else {
+                const key = KEYS[type];
+                const arr = load(key).filter(item => item.id !== id);
+                save(key, arr);
+                if (type === 'projects') renderProjects();
+                if (type === 'notes') renderNotes();
+            }
+        };
+
+        // Инициализация
+        updateParentSelect(); renderSkills(); renderProjects(); renderNotes();
+    </script>
+</body>
+</html>

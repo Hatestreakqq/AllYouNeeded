@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 7 ЕГЭ: грамматические нормы</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .error-block {
+            background: #fff0f0;
+            border-left: 5px solid #f56565;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .correct-block {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            background: white;
+            vertical-align: top;
+        }
+
+        .example-pair {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-wrong {
+            flex: 1;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #fc8181;
+        }
+
+        .example-correct {
+            flex: 1;
+            background: #f0fff4;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #68d391;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .badge-new {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .term-definition {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #1890ff;
+        }
+
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 30px;
+            color: #4a3f96;
+            font-weight: 500;
+            text-align: center;
+            border: 1px solid #cbd5e0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Исправленная ссылка на main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 7. Грамматические нормы (морфология и словообразование)</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> В одном из выделенных ниже слов допущена ошибка в образовании формы слова. <strong>Исправьте ошибку</strong> и запишите слово правильно.</p>
+                    <p><span class="badge-new">НОВОЕ В 2026!</span> Теперь в задании 7 проверяются не только морфологические нормы (формы слова), но и <strong>словообразовательные нормы</strong> (например, «запечатлить» вместо «запечатлеть»).</p>
+                </div>
+
+                <h3>📌 Что нужно знать?</h3>
+                <p><strong>Морфологические нормы</strong> — это правила образования грамматических форм слов разных частей речи:</p>
+                <ul style="margin-left: 25px; margin-bottom: 20px;">
+                    <li>формы именительного и родительного падежей существительных (инженеры, носков)</li>
+                    <li>формы сравнительной степени прилагательных и наречий (красивее, более громко)</li>
+                    <li>формы глаголов, причастий, деепричастий (махает, сохнул)</li>
+                    <li>склонение числительных (пятисот, двумястами)</li>
+                    <li>формы местоимений (их, в отношении неё)</li>
+                </ul>
+
+                <h3>📋 Таблица самых частотных ошибок по частям речи</h3>
+                
+                <h4>1️⃣ Имя существительное</h4>
+                <table>
+                    <tr>
+                        <th>Тип ошибки</th>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Именительный падеж мн.ч. (окончание -Ы/-И или -А/-Я)</strong></td>
+                        <td>инженер<strong>а</strong>, договор<strong>а</strong>, торт<strong>ы</strong></td>
+                        <td>инженер<strong>ы</strong>, договор<strong>ы</strong>, торт<strong>ы</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Родительный падеж мн.ч. (нулевое окончание или -ОВ)</strong></td>
+                        <td>нет носок, чулок, помидор, килограмм</td>
+                        <td>нет носк<strong>ов</strong>, чул<strong>ок</strong>, помидор<strong>ов</strong>, килограмм<strong>ов</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Родительный падеж слов, оканчивающихся на -ня</strong></td>
+                        <td>нет басн<strong>ей</strong>, простын<strong>ей</strong></td>
+                        <td>нет бас<strong>ен</strong>, простын<strong>ь</strong></td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    💡 Запоминалка для родительного падежа:<br>
+                    <strong>ов/ев</strong> — фрукты и овощи (апельсинов, мандаринов, помидоров), национальности (калмыков, монголов), но: туркмен, узбек, грузин.<br>
+                    <strong>нулевое</strong> — парные предметы (ботинок, валенок, сапог, чулок), но: носков.
+                </div>
+
+                <h4>2️⃣ Имя прилагательное</h4>
+                <table>
+                    <tr>
+                        <th>Тип ошибки</th>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Образование сравнительной степени</strong></td>
+                        <td>более <strong>лучше</strong>, более <strong>выше</strong>, самый <strong>наилучший</strong></td>
+                        <td><strong>лучше</strong> (или более хороший), <strong>выше</strong>, <strong>наилучший</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Формы прилагательных</strong></td>
+                        <td>более <strong>интереснее</strong></td>
+                        <td><strong>интереснее</strong> или более интересный</td>
+                    </tr>
+                </table>
+
+                <h4>3️⃣ Имя числительное</h4>
+                <table>
+                    <tr>
+                        <th>Тип ошибки</th>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Склонение количественных числительных</strong></td>
+                        <td>около <strong>пятиста</strong>, с <strong>двухстами</strong></td>
+                        <td>около <strong>пятисот</strong>, с <strong>двумястами</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Склонение составных числительных</strong></td>
+                        <td>в <strong>тысяча</strong> девятисотом году</td>
+                        <td>в <strong>тысяча девятьсот</strong> каком? <strong>девятисотом</strong> (склоняется только последнее слово)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Склонение числительных оба/обе</strong></td>
+                        <td>с <strong>обоими</strong> подругами</td>
+                        <td>с <strong>обеими</strong> подругами</td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    💡 Запоминалка для числительных:<br>
+                    У числительных <strong>40, 90, 100</strong> только две формы: И.п. = сорок, Р.п. = сорока (во всех косвенных падежах).<br>
+                    У сложных числительных <strong>50-80, 200-900</strong> склоняются обе части: пятидесяти, пятьюдесятью; двухсот, двумястами.
+                </div>
+
+                <h4>4️⃣ Местоимение</h4>
+                <table>
+                    <tr>
+                        <th>Тип ошибки</th>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Притяжательные местоимения</strong></td>
+                        <td><strong>ихний</strong>, <strong>евонный</strong>, <strong>ейный</strong></td>
+                        <td><strong>их</strong>, <strong>его</strong>, <strong>её</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Формы местоимений с предлогами</strong></td>
+                        <td>внутри <strong>его</strong>, в отношении <strong>её</strong></td>
+                        <td>внутри <strong>него</strong>, в отношении <strong>неё</strong> (после предлогов добавляется Н-)</td>
+                    </tr>
+                </table>
+
+                <h4>5️⃣ Глагол</h4>
+                <table>
+                    <tr>
+                        <th>Тип ошибки</th>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Формы повелительного наклонения</strong></td>
+                        <td><strong>едь</strong>, <strong>ехай</strong>, <strong>ложи</strong>, <strong>поклади</strong></td>
+                        <td><strong>поезжай</strong>, <strong>положи</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Формы 1 лица единственного числа</strong></td>
+                        <td><strong>пылесосю</strong>, <strong>победю</strong>, <strong>убедю</strong></td>
+                        <td><strong>пылесошу</strong> (или буду пылесосить), <strong>одержу победу</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Формы прошедшего времени</strong></td>
+                        <td><strong>сохнул</strong>, <strong>мокнул</strong>, <strong>крепнул</strong></td>
+                        <td><strong>сох</strong>, <strong>мок</strong>, <strong>окреп</strong></td>
+                    </tr>
+                </table>
+
+                <h4>6️⃣ Деепричастия</h4>
+                <table>
+                    <tr>
+                        <th>Тип ошибки</th>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Образование деепричастий</strong></td>
+                        <td>пис<strong>я</strong> (от писать), жд<strong>я</strong> (от ждать)</td>
+                        <td>пиш<strong>а</strong> (устар.), ожида<strong>я</strong></td>
+                    </tr>
+                </table>
+
+                <h3>🆕 НОВОЕ В 2026: Словообразовательные ошибки</h3>
+                
+                <div class="important-block">
+                    <p><strong>Что это?</strong> Ошибки в образовании слова (неправильное использование суффиксов, приставок).</p>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Неправильно ❌</th>
+                        <th>Правильно ✅</th>
+                        <th>Пояснение</th>
+                    </tr>
+                    <tr>
+                        <td>запечатл<strong>и</strong>ть</td>
+                        <td>запечатл<strong>е</strong>ть</td>
+                        <td>Суффикс -е- (как "окостенеть")</td>
+                    </tr>
+                    <tr>
+                        <td>подскользнуться</td>
+                        <td>по<strong>д</strong>скользнуться</td>
+                        <td>Приставка по- (не под-)</td>
+                    </tr>
+                    <tr>
+                        <td>надсмехаться</td>
+                        <td>на<strong>с</strong>мехаться</td>
+                        <td>Приставка на-</td>
+                    </tr>
+                    <tr>
+                        <td>будующий</td>
+                        <td>будущий</td>
+                        <td>Нет суффикса -ующ-</td>
+                    </tr>
+                    <tr>
+                        <td>скучаю</td>
+                        <td>скучаю (норма), <br>скучаю по вас (книжн.)</td>
+                        <td>"Скучаю за вами" — просторечие</td>
+                    </tr>
+                </table>
+
+                <h3>📚 Полный список слов, в которых чаще всего ошибаются</h3>
+                
+                <h4>Существительные (мн.ч., И.п.)</h4>
+                <div class="word-list">
+                    <span class="word-item">инженер<strong>ы</strong></span>
+                    <span class="word-item">договор<strong>ы</strong></span>
+                    <span class="word-item">бухгалтер<strong>ы</strong></span>
+                    <span class="word-item">лектор<strong>ы</strong></span>
+                    <span class="word-item">тренер<strong>ы</strong></span>
+                    <span class="word-item">директор<strong>а</strong></span>
+                    <span class="word-item">профессор<strong>а</strong></span>
+                    <span class="word-item">доктор<strong>а</strong></span>
+                </div>
+
+                <h4>Существительные (мн.ч., Р.п.)</h4>
+                <div class="word-list">
+                    <span class="word-item">много нос<strong>ков</strong></span>
+                    <span class="word-item">пара чул<strong>ок</strong></span>
+                    <span class="word-item">нет сап<strong>ог</strong></span>
+                    <span class="word-item">нет вален<strong>ок</strong></span>
+                    <span class="word-item">килограмм яблок</span>
+                    <span class="word-item">помидор<strong>ов</strong></span>
+                    <span class="word-item">апельсин<strong>ов</strong></span>
+                    <span class="word-item">мандарин<strong>ов</strong></span>
+                </div>
+
+                <h4>Числительные</h4>
+                <div class="word-list">
+                    <span class="word-item">пят<strong>ью</strong>юстами</span>
+                    <span class="word-item">шест<strong>ью</strong>юдесятью</span>
+                    <span class="word-item">сем<strong>ью</strong>юстами</span>
+                    <span class="word-item">восем<strong>ью</strong>юдесятью</span>
+                    <span class="word-item">об<strong>е</strong>ими (ж.р.)</span>
+                    <span class="word-item">об<strong>о</strong>ими (м.р.)</span>
+                </div>
+
+                <h3>🧠 Разбор сложных случаев</h3>
+
+                <div class="error-block">
+                    <p><strong>Пример 1 (числительное):</strong> "Более <strong>пятиста</strong> человек приняли участие в конференции."</p>
+                    <p><strong>Ошибка:</strong> у числительного 500 в родительном падеже должно быть окончание -сот у второй части.</p>
+                    <p><strong>Исправление:</strong> более <strong>пятисот</strong> человек.</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 2 (существительное):</strong> "В магазине большой выбор <strong>чулков</strong> и <strong>носков</strong>."</p>
+                    <p><strong>Ошибка:</strong> чулки — в Р.п. мн.ч. нулевое окончание (чулок), носки — окончание -ов (носков).</p>
+                    <p><strong>Исправление:</strong> большой выбор <strong>чулок</strong> и носков.</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 3 (глагол):</strong> "Мама всегда <strong>ложит</strong> ключи на одно и то же место."</p>
+                    <p><strong>Ошибка:</strong> глагола "ложить" в литературном языке нет. Есть "класть" (без приставки) и "положить" (с приставкой).</p>
+                    <p><strong>Исправление:</strong> мама всегда <strong>кладет</strong> ключи.</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 4 (местоимение):</strong> "У <strong>их</strong> дома красивый сад."</p>
+                    <p><strong>Ошибка:</strong> после предлогов у местоимений 3 лица добавляется Н-.</p>
+                    <p><strong>Исправление:</strong> у <strong>них</strong> дома.</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 5 (словообразование — новое!):</strong> "Художник хотел <strong>запечатлить</strong> этот момент."</p>
+                    <p><strong>Ошибка:</strong> Неправильный суффикс. Нужен суффикс -е-.</p>
+                    <p><strong>Исправление:</strong> запечатл<strong>е</strong>ть.</p>
+                </div>
+
+                <h3>⚠️ Типичные ошибки при выполнении</h3>
+                <div class="important-block">
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Не видят ошибку в числительных:</strong> "с пятидесятью" (надо: с пятьюдесятью).</li>
+                        <li><strong>Путают окончания в Р.п. мн.ч.:</strong> "килограмм помидор" (надо: помидоров).</li>
+                        <li><strong>Забывают про "оба/обе":</strong> "с обоими сторонами" (сторона — ж.р., надо: с обеими).</li>
+                        <li><strong>Используют просторечные формы:</strong> "ляжь", "поклади", "ехай".</li>
+                        <li><strong>Не замечают словообразовательных ошибок</strong> (новое в 2026).</li>
+                    </ul>
+                </div>
+
+                <h3>✅ Алгоритм выполнения</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Прочитайте все словосочетания</strong> в задании.</li>
+                    <li><strong>Определите часть речи</strong> каждого выделенного слова.</li>
+                    <li><strong>Вспомните правила образования форм</strong> для этой части речи.</li>
+                    <li><strong>Найдите слово с ошибкой</strong> — то, которое "режет слух".</li>
+                    <li><strong>Образуйте правильную форму</strong> (измените слово).</li>
+                    <li><strong>Запишите исправленное слово</strong> в ответ.</li>
+                </ol>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> В одном из выделенных ниже слов допущена ошибка в образовании формы слова. Исправьте ошибку.</p>
+                    <p style="font-size: 1.1rem;"><strong>опытные ТРЕНЕРЫ</strong> / <strong>килограмм ЯБЛОК</strong> / <strong>ПЯТИСТА</strong> рублей / <strong>ИХ</strong> работа / <strong>клади</strong> на место</p>
+                    <p><strong>Ошибка:</strong> пятиста (надо: пятисот).</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> ПЯТИСОТ</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Исправьте ошибку.</p>
+                    <p style="font-size: 1.1rem;">пара ЧУЛКОВ / нет САПОГ / ИХНИЙ дом / более КРАСИВЫЙ / опытные ШОФЁРЫ</p>
+                    <p><strong>Ошибка:</strong> ихний (просторечие, надо: их).</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> ИХ</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3 (новое!):</strong> Исправьте словообразовательную ошибку.</p>
+                    <p style="font-size: 1.1rem;">Он чуть не <strong>ПОДСКОЛЬЗНУЛСЯ</strong> на льду.</p>
+                    <p><strong>Ошибка:</strong> приставка под- (надо: по-).</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> ПОСКОЛЬЗНУЛСЯ</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 7: Грамматические нормы</p>
+        </div>
+    </footer>
+</body>
+</html>

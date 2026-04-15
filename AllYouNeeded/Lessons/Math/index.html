@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгебра 10 класс (Сириус)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Стили для кнопки "Назад" */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin-top: 10px;
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .chapter {
+            background: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .chapter-title {
+            background-color: #eef2f5;
+            padding: 15px 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .lessons-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lesson-item {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        .lesson-item:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .lesson-link {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .lesson-link:hover {
+            color: var(--accent-color);
+        }
+
+        .lesson-number {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-right: 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        /* Адаптив для кнопки на мобильных */
+        @media (max-width: 600px) {
+            .back-button {
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Кнопка Назад -->
+<a href="index.html" class="back-button">
+    <span>←</span> Назад
+</a>
+
+<header>
+    <h1>Алгебра 10 класс</h1>
+    <p>Программа «Сириус»</p>
+</header>
+
+<div class="container">
+
+    <!-- Глава 1 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 1. Повторение</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson1.html" class="lesson-link"><span class="lesson-number">1</span>Числовые и алгебраические выражения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson2.html" class="lesson-link"><span class="lesson-number">2</span>Уравнения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson3.html" class="lesson-link"><span class="lesson-number">3</span>Системы линейных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson4.html" class="lesson-link"><span class="lesson-number">4</span>Линейная, квадратичная и дробно-линейная функции</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson5.html" class="lesson-link"><span class="lesson-number">5</span>Задачи, приводящие к понятию производной</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson6.html" class="lesson-link"><span class="lesson-number">6</span>Определение производной. Физический смысл производной</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 2 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 2. Тригонометрические выражения и уравнения</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson7.html" class="lesson-link"><span class="lesson-number">7</span>Радианная мера угла</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson8.html" class="lesson-link"><span class="lesson-number">8</span>Поворот точки вокруг начала координат</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson9.html" class="lesson-link"><span class="lesson-number">9</span>Определение синуса, косинуса, тангенса и котангенса</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson10.html" class="lesson-link"><span class="lesson-number">10</span>Знаки синуса, косинуса, тангенса и котангенса</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson11.html" class="lesson-link"><span class="lesson-number">11</span>Зависимость между синусом, косинусом, тангенсом и котангенсом одного и того же угла</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson12.html" class="lesson-link"><span class="lesson-number">12</span>Решение упражнений по теме «Тригонометрические выражения»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson13.html" class="lesson-link"><span class="lesson-number">13</span>Тригонометрические тождества</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson14.html" class="lesson-link"><span class="lesson-number">14</span>Синус, косинус, тангенс и котангенс углов α и -α</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson15.html" class="lesson-link"><span class="lesson-number">15</span>Формулы приведения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson16.html" class="lesson-link"><span class="lesson-number">16</span>Формулы сложения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson17.html" class="lesson-link"><span class="lesson-number">17</span>Синус, косинус, тангенс и котангенс двойного угла. Синус, косинус, тангенс и котангенс половинного угла</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson18.html" class="lesson-link"><span class="lesson-number">18</span>Сумма и разность синуса, косинуса, тангенса и котангенса</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson19.html" class="lesson-link"><span class="lesson-number">19</span>Решение упражнений по теме «Тригонометрические формулы»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson20.html" class="lesson-link"><span class="lesson-number">20</span>Практическая работа по теме «Тригонометрические выражения. Тригонометрические формулы»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson21.html" class="lesson-link"><span class="lesson-number">21</span>Арксинус, арккосинус и арктангенс числового аргумента</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson22.html" class="lesson-link"><span class="lesson-number">22</span>Уравнение cos⁡ x = a. Уравнение sin⁡ x = a</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson23.html" class="lesson-link"><span class="lesson-number">23</span>Уравнения tg x = a, ctg x = a</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson24.html" class="lesson-link"><span class="lesson-number">24</span>Решение тригонометрических уравнений (разложение на множители)</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson25.html" class="lesson-link"><span class="lesson-number">25</span>Решение тригонометрических уравнений (исследование ОДЗ)</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson26.html" class="lesson-link"><span class="lesson-number">26</span>Обобщение материала по теме «Тригонометрические уравнения»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson27.html" class="lesson-link"><span class="lesson-number">27</span>Решение уравнений повышенной сложности</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 3 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 3. Множество действительных чисел. Многочлены. Рациональные уравнения и неравенства. Системы линейных уравнений</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson28.html" class="lesson-link"><span class="lesson-number">28</span>Понятие множества, способы задания множества. Подмножества, равные множества</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson29.html" class="lesson-link"><span class="lesson-number">29</span>Основные операции над множеством. Объединение, пересечение, разность, дополнение</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson30.html" class="lesson-link"><span class="lesson-number">30</span>Операции над множествами и их свойства. Диаграммы Эйлера-Венна</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson31.html" class="lesson-link"><span class="lesson-number">31</span>Понятие отображения множества (функции). Мощность множества</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson32.html" class="lesson-link"><span class="lesson-number">32</span>Применение теоретико-множественного аппарата для решения задач</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson33.html" class="lesson-link"><span class="lesson-number">33</span>Понятие действительного числа. Множества чисел. Свойства действительных чисел</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson34.html" class="lesson-link"><span class="lesson-number">34</span>Обыкновенные и десятичные дроби. Бесконечные периодические дроби</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson35.html" class="lesson-link"><span class="lesson-number">35</span>Приближённые вычисления, правила округления, прикидка и оценка результата вычислений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson36.html" class="lesson-link"><span class="lesson-number">36</span>Проценты. Применение дробей и процентов для решения прикладных задач</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson37.html" class="lesson-link"><span class="lesson-number">37</span>Модуль действительного числа и его свойства</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson38.html" class="lesson-link"><span class="lesson-number">38</span>Основные методы решения целых и дробно-рациональных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson39.html" class="lesson-link"><span class="lesson-number">39</span>Определение многочлена. Тождественно равные многочлены. Многочлен от одной переменной</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson40.html" class="lesson-link"><span class="lesson-number">40</span>Деление многочленов на многочлен с остатком</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson41.html" class="lesson-link"><span class="lesson-number">41</span>Теорема Безу</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson42.html" class="lesson-link"><span class="lesson-number">42</span>Решение уравнений высшей степени с помощью теоремы Безу. Обобщённая теорема Виета</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson43.html" class="lesson-link"><span class="lesson-number">43</span>Решение рациональных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson44.html" class="lesson-link"><span class="lesson-number">44</span>Решение систем линейных уравнений. Определение и основные понятия матрицы</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson45.html" class="lesson-link"><span class="lesson-number">45</span>Определитель матрицы 2×2, его геометрический смысл и свойства. Вычисление его значения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson46.html" class="lesson-link"><span class="lesson-number">46</span>Применение определителя для решения системы линейных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson47.html" class="lesson-link"><span class="lesson-number">47</span>Решение прикладных задач с помощью системы линейных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson48.html" class="lesson-link"><span class="lesson-number">48</span>Обобщение материала по теме «Множество действительных чисел»</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 4 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 4. Функции и графики. Степенная функция с целым показателем</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson49.html" class="lesson-link"><span class="lesson-number">49</span>Понятие степенной функции</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson50.html" class="lesson-link"><span class="lesson-number">50</span>Степенная функция с натуральным показателем</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson51.html" class="lesson-link"><span class="lesson-number">51</span>Степенная функция с целым показателем</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson52.html" class="lesson-link"><span class="lesson-number">52</span>Преобразования графиков степенных функций</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson53.html" class="lesson-link"><span class="lesson-number">53</span>Композиция функции. Обратная функция</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson54.html" class="lesson-link"><span class="lesson-number">54</span>Решение примеров и задач по теме «Степенная функция, её свойства и график»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson55.html" class="lesson-link"><span class="lesson-number">55</span>Решение примеров и задач по теме: Степень с целым показателем и её свойства</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson56.html" class="lesson-link"><span class="lesson-number">56</span>Бином Ньютона</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson57.html" class="lesson-link"><span class="lesson-number">57</span>Бином Ньютона. Применение при решении примеров и задач</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson58.html" class="lesson-link"><span class="lesson-number">58</span>Треугольник Паскаля. Бином Ньютона с использованием треугольника Паскаля</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson59.html" class="lesson-link"><span class="lesson-number">59</span>Решение примеров и задач по теме: «Функции и графики. Степенная функция с целым показателем»</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 5 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 5. Арифметический корень n-й степени. Иррациональные уравнения</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson60.html" class="lesson-link"><span class="lesson-number">60</span>Определение корня n-й степени. Арифметический корень натуральной степени и его свойства</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson61.html" class="lesson-link"><span class="lesson-number">61</span>Способы вычисления корня n-й степени. Преобразования числовых выражений, содержащих степени и корни</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson62.html" class="lesson-link"><span class="lesson-number">62</span>Практические примеры на вычисления корней n-й степени</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson63.html" class="lesson-link"><span class="lesson-number">63</span>Простейшие иррациональные уравнения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson64.html" class="lesson-link"><span class="lesson-number">64</span>Основные методы решения иррациональных уравнений. Метод возведения обеих частей уравнения в одну и ту же степень</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson65.html" class="lesson-link"><span class="lesson-number">65</span>Основные методы решения иррациональных уравнений. Метод замены переменной</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson66.html" class="lesson-link"><span class="lesson-number">66</span>Основные методы решения иррациональных уравнений. Метод разложения на множители выражений входящих в уравнение</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson67.html" class="lesson-link"><span class="lesson-number">67</span>Основные методы решения иррациональных уравнений. Метод выделения полного квадрата</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson68.html" class="lesson-link"><span class="lesson-number">68</span>Равносильные переходы в решении иррациональных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson69.html" class="lesson-link"><span class="lesson-number">69</span>Решение иррациональных уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson70.html" class="lesson-link"><span class="lesson-number">70</span>Функция корня n-й степени (с натуральным четным показателем), её свойства и график</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson71.html" class="lesson-link"><span class="lesson-number">71</span>Функция корня n-й степени (с натуральным нечетным показателем), её свойства и график</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson72.html" class="lesson-link"><span class="lesson-number">72</span>Функция корня n-й степени и степенная функция, как взаимно обратные функции</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson73.html" class="lesson-link"><span class="lesson-number">73</span>Обобщение материала по теме «Арифметический корень n-й степени. Иррациональные уравнения»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson74.html" class="lesson-link"><span class="lesson-number">74</span>Решение задач повышенной сложности по теме «Арифметический корень n-й степени. Иррациональные уравнения»</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 6 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 6. Показательная функция. Показательные уравнения</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson75.html" class="lesson-link"><span class="lesson-number">75</span>Степень с рациональным показателем и её свойства</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson76.html" class="lesson-link"><span class="lesson-number">76</span>Решение упражнений и задач по теме «Степень с рациональным показателем и её свойства»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson77.html" class="lesson-link"><span class="lesson-number">77</span>Показательная функция, её свойства и график</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson78.html" class="lesson-link"><span class="lesson-number">78</span>Использование графика функции для решений уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson79.html" class="lesson-link"><span class="lesson-number">79</span>Основные методы решения показательных уравнений. Метод уравнивания показателей</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson80.html" class="lesson-link"><span class="lesson-number">80</span>Основные методы решения показательных уравнений. Метод введения новой переменной</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson81.html" class="lesson-link"><span class="lesson-number">81</span>Основные методы решения показательных уравнений. Вынесение общего множителя за скобки</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson82.html" class="lesson-link"><span class="lesson-number">82</span>Основные методы решения показательных уравнений. Однородные уравнения</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson83.html" class="lesson-link"><span class="lesson-number">83</span>Решение упражнений и задач по теме «Основные методы решения показательных уравнений»</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 7 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 7. Логарифмическая функция. Логарифмические уравнения</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson84.html" class="lesson-link"><span class="lesson-number">84</span>Определение логарифма. Логарифм числа</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson85.html" class="lesson-link"><span class="lesson-number">85</span>Решение упражнений по теме «Определение логарифма. Логарифм числа»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson86.html" class="lesson-link"><span class="lesson-number">86</span>Свойства логарифмов</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson87.html" class="lesson-link"><span class="lesson-number">87</span>Решение упражнений по теме «Свойства логарифмов»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson88.html" class="lesson-link"><span class="lesson-number">88</span>Десятичные и натуральные логарифмы</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson89.html" class="lesson-link"><span class="lesson-number">89</span>Преобразование выражений, содержащих логарифмы</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson90.html" class="lesson-link"><span class="lesson-number">90</span>Логарифмическая функция, её свойства и график</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson91.html" class="lesson-link"><span class="lesson-number">91</span>Решение упражнений по теме «Логарифмическая функция, её свойства и график»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson92.html" class="lesson-link"><span class="lesson-number">92</span>Использование графика функции для решения уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson93.html" class="lesson-link"><span class="lesson-number">93</span>Решение простейших логарифмических уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson94.html" class="lesson-link"><span class="lesson-number">94</span>Основные методы решения логарифмических уравнений. Потенцирование</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson95.html" class="lesson-link"><span class="lesson-number">95</span>Основные методы решения логарифмических уравнений. Метод введения новой переменной</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson96.html" class="lesson-link"><span class="lesson-number">96</span>Основные методы решения логарифмических уравнений. Логарифмирование</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson97.html" class="lesson-link"><span class="lesson-number">97</span>Основные методы решения логарифмических уравнений. Равносильные переходы в решении логарифмических уравнений</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson98.html" class="lesson-link"><span class="lesson-number">98</span>Решение упражнений по теме «Логарифмические уравнения»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson99.html" class="lesson-link"><span class="lesson-number">99</span>Обобщение материала по теме «Логарифмические и показательные функции»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson100.html" class="lesson-link"><span class="lesson-number">100</span>Решение задач повышенной сложности по теме «Логарифмические и показательные функции»</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 8 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 8. Последовательности и прогрессии</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson101.html" class="lesson-link"><span class="lesson-number">101</span>Последовательности, способы задания последовательностей</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson102.html" class="lesson-link"><span class="lesson-number">102</span>Метод математической индукции. Монотонные и ограниченные последовательности. История анализа бесконечно малых</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson103.html" class="lesson-link"><span class="lesson-number">103</span>Арифметическая и геометрическая прогрессии. Бесконечно убывающая геометрическая прогрессия</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson104.html" class="lesson-link"><span class="lesson-number">104</span>Сумма бесконечно убывающей геометрической прогрессии. Линейный и экспоненциальный рост. Число е</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson105.html" class="lesson-link"><span class="lesson-number">105</span>Формула сложных процентов. Примеры вычисления сложных процентов</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson106.html" class="lesson-link"><span class="lesson-number">106</span>Использование прогрессии и формулы сложных процентов для решения реальных задач прикладного характера. (Задачи на кредиты с аннуитетной схемой погашения кредита)</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson107.html" class="lesson-link"><span class="lesson-number">107</span>Использование прогрессии и формулы сложных процентов для решения реальных задач прикладного характера. (Задачи на кредиты с дифференцированной схемой погашения кредита)</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson108.html" class="lesson-link"><span class="lesson-number">108</span>Решение задач по теме «Последовательности и прогрессии»</a></li>
+        </ul>
+    </div>
+
+    <!-- Глава 9 -->
+    <div class="chapter">
+        <div class="chapter-title">Глава 9. Непрерывные функции. Производная</div>
+        <ul class="lessons-list">
+            <li class="lesson-item"><a href="./List_lessons/lesson109.html" class="lesson-link"><span class="lesson-number">109</span>Непрерывные функции и их свойства. Точка разрыва. Асимптоты графиков функций</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson110.html" class="lesson-link"><span class="lesson-number">110</span>Свойства функций непрерывных на отрезке. Метод интервалов для решения неравенств</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson111.html" class="lesson-link"><span class="lesson-number">111</span>Применение свойств непрерывных функций для решения задач</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson112.html" class="lesson-link"><span class="lesson-number">112</span>Решение задач по теме «Непрерывные функции»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson113.html" class="lesson-link"><span class="lesson-number">113</span>Первая и вторая производные функции. Определение, геометрический и физический смысл производной</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson114.html" class="lesson-link"><span class="lesson-number">114</span>Уравнение касательной к графику функции</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson115.html" class="lesson-link"><span class="lesson-number">115</span>Примеры решения задач по теме «Геометрический и физический смысл производной. Уравнение касательной к графику функции»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson116.html" class="lesson-link"><span class="lesson-number">116</span>Решение задач по теме «Геометрический и физический смысл производной. Уравнение касательной к графику функции»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson117.html" class="lesson-link"><span class="lesson-number">117</span>Определение производной. Производная степенной функции</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson118.html" class="lesson-link"><span class="lesson-number">118</span>Правила дифференцирования</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson119.html" class="lesson-link"><span class="lesson-number">119</span>Решение задач по теме «Правила дифференцирования»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson120.html" class="lesson-link"><span class="lesson-number">120</span>Производная некоторых элементарных функций</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson121.html" class="lesson-link"><span class="lesson-number">121</span>Решение задач по теме «Производная»</a></li>
+            <li class="lesson-item"><a href="./List_lessons/lesson122.html" class="lesson-link"><span class="lesson-number">122</span>Обобщение материала по теме «Непрерывные функции. Производная»</a></li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2023 Образовательный портал Сириус. Алгебра 10 класс.</p>
+</footer>
+
+</body>
+</html>

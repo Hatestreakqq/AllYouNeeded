@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>План тренировок | Upper / Lower</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#f4f7fc;color:#1a2c3e;padding:20px;line-height:1.4;transition:background.3s,color.3s}
+.container{max-width:1100px;margin:0 auto}
+
+/* Header */
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+h2{font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,#1e3c72,#2a5298);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Buttons */
+.btn{border:none;padding:10px 16px;border-radius:30px;font-size:.9rem;cursor:pointer;font-weight:600;transition:.2s;font-family:inherit}
+.themeBtn{background:#fff;color:#2c3e66;box-shadow:0 2px 8px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.08)}
+.themeBtn:hover{background:#eef2ff}
+
+.weekToggle{display:flex;gap:6px;background:#fff;padding:4px;border-radius:30px;border:1px solid rgba(0,0,0,.08)}
+.weekToggle button{background:transparent;border:none;padding:8px 14px;border-radius:24px;font-weight:600;color:#64748b;cursor:pointer}
+.weekToggle button.active{background:#1e3c72;color:#fff;box-shadow:0 4px 12px rgba(30,60,114,.25)}
+
+.backBtn{position:fixed;top:20px;left:20px;background:#fff;padding:8px 16px;border-radius:30px;font-weight:600;font-size:.85rem;color:#1e3c72;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.08);transition:.2s;z-index:100}
+.backBtn:hover{transform:translateX(-3px)}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:100px;padding:10px 12px;border:none;border-radius:16px;font-weight:600;font-size:.85rem;cursor:pointer;background:#fff;color:#4b5563;border:1px solid #e2e8f0;transition:.2s}
+.tabs button.active{background:#1e3c72;color:#fff;border-color:#1e3c72;box-shadow:0 4px 12px rgba(30,60,114,.2)}
+
+/* Card */
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 15px 30px -10px rgba(0,0,0,.1);border:1px solid #e2e8f0;min-height:450px;position:relative}
+
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;padding:12px 8px 10px;font-weight:600;color:#64748b;border-bottom:2px solid #eef2f6;font-size:.75rem;text-transform:uppercase}
+td{padding:12px 8px;border-bottom:1px solid #edf2f7;color:#1e293b;font-weight:500}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f8fafc}
+
+/* Elements */
+.ex-link{color:#2563eb;text-decoration:none;font-weight:600}
+.ex-link:hover{color:#1e40af}
+.sets-badge,.info-link{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:.8rem;font-weight:600;cursor:help;position:relative}
+.sets-badge{background:#e0e7ff;color:#3730a3}
+.info-link{background:#dbeafe;color:#1e40af;border:none}
+.info-link:hover{background:#bfdbfe}
+
+/* Tooltip */
+.tooltip{visibility:hidden;opacity:0;position:absolute;bottom:100%;left:0;background:#0f172a;color:#f1f5f9;padding:8px 12px;border-radius:10px;font-size:.75rem;white-space:nowrap;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:.15s;pointer-events:none;max-width:250px}
+.tooltip::after{content:'';position:absolute;top:100%;left:12px;border:5px solid transparent;border-top-color:#0f172a}
+.sets-badge:hover .tooltip,.info-link:hover .tooltip{visibility:visible;opacity:1;transform:translateY(-3px)}
+
+/* Day visibility */
+.day{display:none;animation:fadeIn.25s ease}
+.day.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+
+/* Progress */
+.day-progress{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}
+.progress-label{display:flex;justify-content:space-between;font-size:.75rem;color:#64748b;margin-bottom:5px}
+.progress-track{height:5px;background:#e2e8f0;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#1e3c72,#2a5298);width:0%;transition:width.3s ease;border-radius:8px}
+
+/* Checkbox */
+.check-cell{width:32px;text-align:center}
+.check-cell input{width:16px;height:16px;accent-color:#1e3c72;cursor:pointer}
+
+/* Dark theme */
+body.dark{background:#0f172a;color:#e2e8f0}
+body.dark .card{background:#1e293b;border-color:#334155;box-shadow:0 15px 30px -10px rgba(0,0,0,.4)}
+body.dark .tabs button{background:#0f172a;border-color:#334155;color:#cbd5e1}
+body.dark .tabs button.active{background:#3b82f6;color:#fff}
+body.dark th{color:#94a3b8;border-bottom-color:#334155}
+body.dark td{color:#cbd5e1;border-bottom-color:#334155}
+body.dark tr:hover td{background:#2d3a4e}
+body.dark .ex-link{color:#60a5fa}
+body.dark .ex-link:hover{color:#93c5fd}
+body.dark .sets-badge{background:#334155;color:#bfdbfe}
+body.dark .info-link{background:#334155;color:#93c5fd}
+body.dark .info-link:hover{background:#475569}
+body.dark .tooltip{background:#1e293b;color:#f1f5f9;border:1px solid #475569}
+body.dark .tooltip::after{border-top-color:#1e293b}
+body.dark .backBtn{background:#1e293b;color:#f1f5f9;border-color:#475569}
+body.dark .themeBtn{background:#334155;color:#facc15;border-color:#475569}
+body.dark .weekToggle{background:#1e293b;border-color:#475569}
+body.dark .weekToggle button{color:#94a3b8}
+body.dark .weekToggle button.active{background:#3b82f6;color:#fff}
+body.dark .progress-track{background:#334155}
+body.dark .day-progress{border-top-color:#334155}
+body.dark .progress-label{color:#94a3b8}
+body.dark h2{background:linear-gradient(135deg,#7dd3fc,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Done state */
+tr.done td:nth-child(2) .ex-link{text-decoration:line-through;opacity:.6}
+
+/* Mobile */
+@media(max-width:700px){
+  body{padding:16px}
+  .card{padding:16px;border-radius:20px}
+  table{font-size:.85rem}
+  th,td{padding:10px 6px}
+  .sets-badge,.info-link{padding:3px 8px;font-size:.75rem}
+  .tooltip{display:none}
+  .tabs button{font-size:.8rem;padding:8px 6px}
+  h2{font-size:1.4rem}
+  .backBtn{top:16px;left:16px;padding:6px 12px;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<a href="#" class="backBtn" onclick="history.back()">← Назад</a>
+
+<div class="container">
+  <div class="topbar">
+    <h2>🏋️ Upper / Lower</h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="weekToggle">
+        <button class="weekBtn active" data-week="1">Неделя 1</button>
+        <button class="weekBtn" data-week="2">Неделя 2</button>
+      </div>
+      <button class="themeBtn btn" id="themeToggle">🌙</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="dayTabs"></div>
+
+  <div class="card" id="card">
+    <div id="daysContainer"></div>
+  </div>
+</div>
+
+<script>
+// ===== ДАННЫЕ УПРАЖНЕНИЙ =====
+const EXERCISES = {
+  upperA: [
+    {n:"Жим штанги лёжа", s:"4×6–8", r:"2–3 мин", t:"Лопатки сведены, гриф на низ груди"},
+    {n:"Тяга штанги в наклоне", s:"4×8–10", r:"2 мин", t:"Спина параллельна полу, тяни к поясу"},
+    {n:"Жим гантелей сидя", s:"3×10–12", r:"90 сек", t:"Спина ровная, контролируй негатив"},
+    {n:"Подтягивания", s:"3×макс", r:"90 сек", t:"Без раскачки, лопатки вниз"},
+    {n:"Брусья / трицепс-блок", s:"3×10–12", r:"60 сек", t:"Корпус вперёд, локти не разводить"},
+    {n:"Сгибания рук со штангой", s:"3×12", r:"60 сек", t:"Локти прижаты, полная амплитуда"}
+  ],
+  lowerA: [
+    {n:"Приседания со штангой", s:"4×6–8", r:"2–3 мин", t:"Спина прямая, таз ниже колен"},
+    {n:"Румынская тяга", s:"4×8–10", r:"2 мин", t:"Штанга вдоль ног, тяни таз назад"},
+    {n:"Жим ногами", s:"3×10–12", r:"90 сек", t:"Не выпрямляй колени до щелчка"},
+    {n:"Сгибание ног лёжа", s:"3×12–15", r:"60 сек", t:"Пиковое сокращение вверху"},
+    {n:"Подъёмы на носки стоя", s:"4×15–20", r:"45 сек", t:"Полная амплитуда, задержка вверху"},
+    {n:"Планка", s:"3×30–45с", r:"30 сек", t:"Тело в линию, пресс напряжён"}
+  ],
+  upperB: [
+    {n:"Жим гантелей на наклонной", s:"4×8–10", r:"2 мин", t:"Угол 30°, локти под 45°"},
+    {n:"Тяга вертикального блока", s:"4×10–12", r:"90 сек", t:"Хват широкий, тяни локтями вниз"},
+    {n:"Махи гантелями в стороны", s:"3×15", r:"60 сек", t:"Локти чуть согнуты, без рывков"},
+    {n:"Тяга горизонтального блока", s:"3×12", r:"90 сек", t:"Спина прямая, своди лопатки"},
+    {n:"Французский жим / Блок", s:"3×12–15", r:"60 сек", t:"Локти зафиксированы"},
+    {n:"Молотки с гантелями", s:"3×12", r:"60 сек", t:"Хват нейтральный, без раскачки"}
+  ],
+  lowerB: [
+    {n:"Становая тяга", s:"3×5", r:"3 мин", t:"Спина нейтральна, гриф близко к ногам"},
+    {n:"Выпады с гантелями", s:"3×10/нога", r:"90 сек", t:"Колено не выходит за носок"},
+    {n:"Разгибание ног сидя", s:"3×15", r:"60 сек", t:"Медленно вверх, задержка в пике"},
+    {n:"Ягодичный мостик", s:"3×12", r:"90 сек", t:"Вверху сжимай ягодицы"},
+    {n:"Подъёмы на носки сидя", s:"4×20", r:"45 сек", t:"Акцент на камбаловидную мышцу"},
+    {n:"Скручивания на пресс", s:"3×15–20", r:"30 сек", t:"Подбородок к груди, выдох на усилии"}
+  ]
+};
+
+// ===== РАСПИСАНИЕ (исправленная структура) =====
+const SCHEDULE = {
+  1: [
+    {id:"uA", name:"Upper A", day:"Пн", data:EXERCISES.upperA},
+    {id:"lA", name:"Lower A", day:"Ср", EXERCISES.lowerA},
+    {id:"uB", name:"Upper B", day:"Пт", EXERCISES.upperB}
+  ],
+  2: [
+    {id:"lB", name:"Lower B", day:"Пн", EXERCISES.lowerB},
+    {id:"uA", name:"Upper A", day:"Ср", EXERCISES.upperA},
+    {id:"lA", name:"Lower A", day:"Пт", data:EXERCISES.lowerA}
+  ]
+};
+
+// ===== СОСТОЯНИЕ =====
+let week = 1;
+let activeDay = null;
+const LS_KEY = "ul_prog_v2";
+
+function getProg(){return JSON.parse(localStorage.getItem(LS_KEY)||"{}")}
+function setProg(id,val){const p=getProg();p[id]=val;localStorage.setItem(LS_KEY,JSON.stringify(p))}
+
+// ===== РЕНДЕР ТАБОВ =====
+function renderTabs(){
+  const tabs = document.getElementById("dayTabs");
+  tabs.innerHTML = "";
+  SCHEDULE[week].forEach((sess,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "tab"+(i===0?" active":"");
+    btn.textContent = sess.name+" • "+sess.day;
+    btn.dataset.day = sess.id;
+    btn.onclick = ()=>showDay(sess.id, btn);
+    tabs.appendChild(btn);
+  });
+}
+
+// ===== РЕНДЕР ДНЯ =====
+function renderDay(sess){
+  const prog = getProg();
+  let rows = "";
+  
+  sess.data.forEach((ex,idx)=>{
+    const uid = "w"+week+"_"+sess.id+"_"+idx;
+    const done = prog[uid] ? "checked" : "";
+    const cls = prog[uid] ? "done" : "";
+    
+    rows += `<tr class="${cls}" data-uid="${uid}">
+      <td class="check-cell"><input type="checkbox" ${done} onchange="toggleEx('${uid}',this)"></td>
+      <td><a href="#" class="ex-link" onclick="return false">${ex.n}</a></td>
+      <td><span class="sets-badge">${ex.s}<div class="tooltip">💡 Отдых: ${ex.r}</div></span></td>
+      <td><button class="info-link">ℹ<div class="tooltip">${ex.t}</div></button></td>
+    </tr>`;
+  });
+  
+  const doneCount = sess.data.filter((_,i)=>prog["w"+week+"_"+sess.id+"_"+i]).length;
+  const pct = Math.round(doneCount*100/sess.data.length);
+  
+  return `<div id="${sess.id}" class="day${activeDay===sess.id?' active':''}">
+    <table>
+      <thead><tr><th style="width:30px"></th><th>Упражнение</th><th>Подходы</th><th>Техника</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="day-progress">
+      <div class="progress-label"><span>Прогресс</span><span>${doneCount}/${sess.data.length} ✓</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+  </div>`;
+}
+
+// ===== РЕНДЕР ВСЕХ ДНЕЙ =====
+function renderDays(){
+  const cont = document.getElementById("daysContainer");
+  cont.innerHTML = "";
+  SCHEDULE[week].forEach(sess=>{
+    cont.innerHTML += renderDay(sess);
+  });
+  if(!activeDay || !document.getElementById(activeDay)){
+    activeDay = SCHEDULE[week][0].id;
+    updateVisibility();
+  }
+}
+
+function updateVisibility(){
+  document.querySelectorAll(".day").forEach(d=>d.classList.toggle("active",d.id===activeDay));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.day===activeDay));
+}
+
+function showDay(id,btn){
+  activeDay = id;
+  updateVisibility();
+}
+
+function toggleEx(uid,cb){
+  setProg(uid, cb.checked);
+  const row = cb.closest("tr");
+  row.classList.toggle("done", cb.checked);
+  
+  // Обновляем прогресс
+  const sess = SCHEDULE[week].find(s=>s.id===activeDay);
+  if(sess){
+    const prog = getProg();
+    const done = sess.data.filter((_,i)=>prog["w"+week+"_"+activeDay+"_"+i]).length;
+    const pct = Math.round(done*100/sess.data.length);
+    const fill = document.querySelector(`#${activeDay} .progress-fill`);
+    const label = document.querySelector(`#${activeDay} .progress-label span:last-child`);
+    if(fill) fill.style.width = pct+"%";
+    if(label) label.textContent = done+"/"+sess.data.length+" ✓";
+  }
+}
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+function init(){
+  // Недели
+  document.querySelectorAll(".weekBtn").forEach(btn=>{
+    btn.onclick = e=>{
+      document.querySelectorAll(".weekBtn").forEach(b=>b.classList.remove("active"));
+      e.target.classList.add("active");
+      week = parseInt(e.target.dataset.week);
+      activeDay = SCHEDULE[week][0].id;
+      renderTabs();
+      renderDays();
+    };
+  });
+  
+  // Тема
+  const themeBtn = document.getElementById("themeToggle");
+  if(localStorage.getItem("ul_theme")==="dark"){
+    document.body.classList.add("dark");
+    themeBtn.textContent = "☀️";
+  }
+  themeBtn.onclick = ()=>{
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    themeBtn.textContent = dark?"☀️":"🌙";
+    localStorage.setItem("ul_theme", dark?"dark":"light");
+  };
+  
+  // Старт
+  renderTabs();
+  renderDays();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

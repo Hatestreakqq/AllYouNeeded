@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 9 ЕГЭ: правописание корней</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .badge-new {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 9. Правописание корней</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена безударная чередующаяся гласная корня (или проверяемая, или непроверяемая). Запишите номера ответов.</p>
+                    <p><span class="badge-new">НОВОЕ В 2026!</span> В задание добавлены слова на правило, изучаемое в 5 классе (например, <strong>бюллетень, жюри, парашют</strong> — буквы после шипящих и ц).</p>
+                </div>
+
+                <h3>📌 Три типа гласных в корне</h3>
+                <p>В задании 9 нужно различать три типа орфограмм:</p>
+                
+                <table>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Что это?</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Проверяемые</strong></td>
+                        <td>Гласную можно проверить ударением (подобрать однокоренное слово)</td>
+                        <td>посв<strong>я</strong>тить (св<strong>я</strong>то), посв<strong>е</strong>тить (св<strong>е</strong>т), объед<strong>и</strong>нение (ед<strong>и</strong>ный)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Непроверяемые</strong></td>
+                        <td>Словарные слова, нужно запомнить</td>
+                        <td>интелл<strong>и</strong>гент, пал<strong>и</strong>садник, в<strong>и</strong>негрет</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Чередующиеся</strong></td>
+                        <td>Зависят от суффикса, ударения, следующей буквы или значения</td>
+                        <td>соб<strong>и</strong>рать (есть суффикс -а-), заг<strong>о</strong>реть (без ударения), р<strong>а</strong>стение (перед СТ)</td>
+                    </tr>
+                </table>
+
+                <h3>🔄 Полная таблица чередующихся корней</h3>
+                <p><em>Самая важная часть задания 9 — знать все корни с чередованием!</em></p>
+
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>Группа</th>
+                            <th>Корни</th>
+                            <th>Правило</th>
+                            <th>Исключения</th>
+                        </tr>
+                        <tr>
+                            <td rowspan="4"><strong>Зависят от суффикса -А-</strong></td>
+                            <td>-бер-/-бир-</td>
+                            <td>если после корня есть суффикс -а-, пиши И (иначе Е)</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>-дер-/-дир-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>-мер-/-мир-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td><strong>замирать</strong> (черед.) vs <strong>примерять</strong> (провер.)</td>
+                        </tr>
+                        <tr>
+                            <td>-пер-/-пир-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-тер-/-тир-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-блест-/-блист-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-жег-/-жиг-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-стел-/-стил-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-чет-/-чит-</td>
+                            <td>если после корня есть суффикс -а-, пиши И</td>
+                            <td><strong>сочетать, сочетание</strong></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-кас-/-кос-</td>
+                            <td>если после корня есть суффикс -а-, пиши А (иначе О)</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-лаг-/-лож-</td>
+                            <td>если после корня есть суффикс -а-, пиши А (иначе О)</td>
+                            <td><strong>полог</strong></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>Зависят от ударения</strong></td>
+                            <td>-гар-/-гор-</td>
+                            <td>под ударением А, без ударения О</td>
+                            <td><strong>выгарки, изгарь, пригарь</strong></td>
+                        </tr>
+                        <tr>
+                            <td>-зар-/-зор-</td>
+                            <td>под ударением О, без ударения А</td>
+                            <td><strong>зоревать, зарево</strong></td>
+                        </tr>
+                        <tr>
+                            <td>-клан-/-клон-</td>
+                            <td>под ударением А/О, без ударения О</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-твар-/-твор-</td>
+                            <td>под ударением А/О, без ударения О</td>
+                            <td><strong>утварь</strong></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>-плав-/-плов-</td>
+                            <td>под ударением А, без ударения А (кроме исключ.)</td>
+                            <td><strong>пловец, пловчиха, плывуны</strong></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>Зависят от следующей буквы</strong></td>
+                            <td>-раст-/-ращ-/-рос-</td>
+                            <td>перед СТ, Щ пиши А, перед С пиши О</td>
+                            <td><strong>росток, Ростов, ростовщик, отрасль</strong></td>
+                        </tr>
+                        <tr>
+                            <td>-скак-/-скоч-</td>
+                            <td>перед К пиши А, перед Ч пиши О</td>
+                            <td><strong>скачок, скачу</strong></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>Зависят от значения</strong></td>
+                            <td>-мак-/-мок-</td>
+                            <td>-мак- = погружать в жидкость, -мок- = пропускать жидкость</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>-равн-/-ровн-</td>
+                            <td>-равн- = одинаковый, -ровн- = гладкий</td>
+                            <td><strong>равнина, уровень</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="memory-tip">
+                    <strong>🧠 Мнемотехника для запоминания:</strong><br>
+                    • Корни с чередованием, зависящие от суффикса -а-: <em>"Если за корнем -а- — в корне пиши И (или А)"</em><br>
+                    • Для корней -гар-/-гор-: <em>"Загорел на солнце, но загар"</em><br>
+                    • Для -раст-/-ращ-/-рос-: <em>"Растение выращено, но выросло"</em><br>
+                    • Исключения: <em>"Ростовщик Ростислав из Ростова вырастил росток для отрасли"</em>
+                </div>
+
+                <h3>📚 Словарные слова (непроверяемые) — самые частотные</h3>
+                <p>Эти слова нужно просто запомнить. Они часто встречаются в задании 9 как "лишние" в ряду с чередованием.</p>
+
+                <div class="word-grid">
+                    <span class="word-item">абонемент</span>
+                    <span class="word-item">апелляция</span>
+                    <span class="word-item">бюллетень</span>
+                    <span class="word-item">ветеран</span>
+                    <span class="word-item">винегрет</span>
+                    <span class="word-item">галерея</span>
+                    <span class="word-item">десерт</span>
+                    <span class="word-item">директор</span>
+                    <span class="word-item">интеллигент</span>
+                    <span class="word-item">искусство</span>
+                    <span class="word-item">кампания (мероприятие)</span>
+                    <span class="word-item">компания (друзей)</span>
+                    <span class="word-item">коридор</span>
+                    <span class="word-item">лаборатория</span>
+                    <span class="word-item">палисадник</span>
+                    <span class="word-item">периферия</span>
+                    <span class="word-item">стипендия</span>
+                    <span class="word-item">эксперимент</span>
+                </div>
+
+                <h3>🆕 НОВОЕ В 2026: Правила из 5 класса</h3>
+                
+                <div class="important-block">
+                    <p><strong>Буквы И/Ы после Ц</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Ы</strong> пишется в окончаниях (птиц<strong>ы</strong>, улиц<strong>ы</strong>) и в суффиксе -ын- (сестриц<strong>ы</strong>н)</li>
+                        <li><strong>И</strong> пишется в корнях (ц<strong>и</strong>рк, ц<strong>и</strong>фра) и в словах на -ция (лекц<strong>и</strong>я)</li>
+                        <li><strong>Исключения:</strong> ц<strong>ы</strong>ган, ц<strong>ы</strong>почки, ц<strong>ы</strong>плёнок, ц<strong>ы</strong>кнуть, ц<strong>ы</strong>ц</li>
+                    </ul>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>Буквы О/Ё после шипящих в корне</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Ё</strong> пишется, если можно подобрать однокоренное слово с Е (ш<strong>ё</strong>лк — шелка, ж<strong>ё</strong>лтый — желтеть)</li>
+                        <li><strong>О</strong> пишется в словах-исключениях и заимствованиях (ш<strong>о</strong>в, ш<strong>о</strong>рох, капюш<strong>о</strong>н, ж<strong>о</strong>кей)</li>
+                    </ul>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>Буквы И/Ы после приставок</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>После русских приставок на согласную <strong>Ы</strong> (пред<strong>ы</strong>дущий, без<strong>ы</strong>дейный)</li>
+                        <li>После приставок сверх-, меж- — <strong>И</strong> (сверх<strong>и</strong>нтересный, меж<strong>и</strong>нститутский)</li>
+                        <li>После иноязычных приставок (дез-, суб-, контр-) — <strong>И</strong> (дез<strong>и</strong>нфекция)</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ Омонимичные корни (самые сложные случаи)</h3>
+                <p>Важно различать чередующиеся корни и проверяемые ударением!</p>
+
+                <table>
+                    <tr>
+                        <th>Корень</th>
+                        <th>Чередование (зависит от правила)</th>
+                        <th>Проверяемое (можно проверить ударением)</th>
+                    </tr>
+                    <tr>
+                        <td>-мир-/-мер-</td>
+                        <td>зам<strong>и</strong>рать (замереть) — чередование</td>
+                        <td>прим<strong>е</strong>рять (м<strong>е</strong>рка) — проверка</td>
+                    </tr>
+                    <tr>
+                        <td>-блист-/-блест-</td>
+                        <td>бл<strong>и</strong>стать (блестеть) — чередование</td>
+                        <td>бл<strong>е</strong>стеть (блеск) — проверка</td>
+                    </tr>
+                    <tr>
+                        <td>-кос-/-кас-</td>
+                        <td>к<strong>а</strong>саться (есть -а-) — чередование</td>
+                        <td>к<strong>о</strong>са (к<strong>о</strong>сы) — проверка</td>
+                    </tr>
+                    <tr>
+                        <td>-гор-/-гар-</td>
+                        <td>заг<strong>о</strong>реть (без удар.) — чередование</td>
+                        <td>г<strong>о</strong>ра (г<strong>о</strong>рный) — проверка</td>
+                    </tr>
+                    <tr>
+                        <td>-плов-/-плав-</td>
+                        <td>попл<strong>а</strong>вок — чередование</td>
+                        <td>пл<strong>о</strong>вец (искл.) — запомнить</td>
+                    </tr>
+                </table>
+
+                <div class="example-row">
+                    <div class="example-card">
+                        <strong>❌ Частая ошибка:</strong> считать "зам<strong>и</strong>рать" проверяемым словом к "м<strong>и</strong>р". На самом деле это чередование.
+                    </div>
+                    <div class="example-card">
+                        <strong>✅ Правильно:</strong> зам<strong>и</strong>рать (черед.) — замереть; м<strong>и</strong>ровой (проверка: м<strong>и</strong>р).
+                    </div>
+                </div>
+
+                <h3>🧠 Алгоритм выполнения задания 9</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Прочитайте все ряды слов</strong> (обычно их 5).</li>
+                    <li><strong>Определите тип пропущенной гласной</strong> в каждом слове:
+                        <ul>
+                            <li>Если слово можно проверить ударением → проверяемая</li>
+                            <li>Если слово из списка словарных → непроверяемая</li>
+                            <li>Если подходит под одно из правил чередования → чередующаяся</li>
+                        </ul>
+                    </li>
+                    <li><strong>Найдите ряды, где ВСЕ слова одного типа</strong> (например, только чередующиеся).</li>
+                    <li><strong>Запишите номера этих рядов</strong> в ответ.</li>
+                </ol>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена безударная чередующаяся гласная корня.</p>
+                    
+                    <p>1) заг...реть, прик...сновение, выр...сший<br>
+                    2) предл...гать, отв...рить (овощи), к...рзина<br>
+                    3) бл...стательный, зам...реть, расст...лить<br>
+                    4) к...сательная, выск...чка, з...ря<br>
+                    5) р...стовщик, ур...вень, пл...вец</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) все чередующиеся: загореть, прикосновение, выросший ✅</li>
+                        <li>2) предл<strong>а</strong>гать (черед.) — отв<strong>а</strong>рить (проверка: в<strong>а</strong>рит) — корзина (словарное) ❌</li>
+                        <li>3) все чередующиеся: блистательный, замереть, расстелить ✅</li>
+                        <li>4) все чередующиеся: касательная, выскочка, заря ✅</li>
+                        <li>5) все чередующиеся (хоть и исключения): ростовщик, уровень, пловец ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 1345</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2 (с новыми правилами):</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена безударная проверяемая гласная корня.</p>
+                    
+                    <p>1) посв...тить (фонарём), обл...чать, разр...дить (посадки)<br>
+                    2) ц...рк, ц...ган, ц...плёнок<br>
+                    3) ш...пот, ж...лудь, ч...рный<br>
+                    4) интелл...гент, в...негрет, пал...садник<br>
+                    5) разв...вается (флаг), посв...щение (другу), ст...рожил (дом)</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) все проверяемые: посветить (свет), обличать (лик), разредить (редкий) ✅</li>
+                        <li>2) правила после ц — не проверяемые ❌</li>
+                        <li>3) о/ё после шипящих — не проверяемые (хоть и есть проверка, это другая орфограмма) ❌</li>
+                        <li>4) словарные слова ❌</li>
+                        <li>5) все проверяемые: развевается (веять), посвящение (святость), сторожил (сторож) ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 15</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 9: Правописание корней</p>
+        </div>
+    </footer>
+</body>
+</html>

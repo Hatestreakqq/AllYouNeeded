@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 11 ЕГЭ: правописание суффиксов</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .suffix-rule {
+            background: #4a3f96;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 5px 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 11. Правописание суффиксов (всех частей речи)</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.</p>
+                    <p><span class="badge">Важно!</span> В задании 11 проверяются суффиксы существительных, прилагательных, глаголов и наречий. Нужно знать правила для каждой части речи.</p>
+                </div>
+
+                <h3>📌 Суффиксы имён существительных</h3>
+                
+                <h4>Суффиксы -ЕК- / -ИК-</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ИК-</strong></td>
+                        <td>Если при склонении гласная сохраняется (нет ключ<strong>ик</strong>а)</td>
+                        <td>ключ<strong>ик</strong> — ключика, дожд<strong>ик</strong> — дождика</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЕК-</strong></td>
+                        <td>Если при склонении гласная выпадает</td>
+                        <td>замоч<strong>ек</strong> — замочка, горош<strong>ек</strong> — горошка</td>
+                    </tr>
+                </table>
+
+                <h4>Суффиксы -ЕЦ- / -ИЦ-</h4>
+                <table>
+                    <tr>
+                        <th>Род</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Мужской род</strong></td>
+                        <td>пишем <strong>-ЕЦ-</strong></td>
+                        <td>красав<strong>е</strong>ц, гвард<strong>е</strong>ец</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Женский род</strong></td>
+                        <td>пишем <strong>-ИЦ-</strong></td>
+                        <td>красав<strong>и</strong>ца, лужиц<strong>а</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Средний род</strong></td>
+                        <td>если ударение на окончание — <strong>-ЕЦ-</strong><br>если ударение на основу — <strong>-ИЦ-</strong></td>
+                        <td>письм<strong>е</strong>цо (на -о), кресл<strong>и</strong>це (на -е)</td>
+                    </tr>
+                </table>
+
+                <h4>Суффиксы -ИНК- / -ЕНК-</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ИНК-</strong></td>
+                        <td>Образовано от слов на -ИНА</td>
+                        <td>горош<strong>ин</strong>а → горош<strong>инк</strong>а, трещ<strong>ин</strong>а → трещ<strong>инк</strong>а</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЕНК-</strong></td>
+                        <td>В остальных случаях (уменьшительно-ласкательные)</td>
+                        <td>виш<strong>енк</strong>а, пес<strong>енк</strong>а, баш<strong>енк</strong>а</td>
+                    </tr>
+                </table>
+
+                <h4>Суффиксы -ИЧК- / -ЕЧК-</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ИЧК-</strong></td>
+                        <td>Образовано от слов на -ИЦА</td>
+                        <td>луковица → луков<strong>ичк</strong>а, синица → син<strong>ичк</strong>а</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЕЧК-</strong></td>
+                        <td>В остальных случаях</td>
+                        <td>сем<strong>ечк</strong>о, утр<strong>ечк</strong>о, Ван<strong>ечк</strong>а</td>
+                    </tr>
+                </table>
+
+                <h4>Суффиксы -ИВ- / -ЕВ- (безударные)</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ИВ-</strong></td>
+                        <td>Под ударением</td>
+                        <td>крас<strong>и</strong>вый, лен<strong>и</strong>вый (искл: милост<strong>и</strong>вый, юрод<strong>и</strong>вый)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЕВ-</strong></td>
+                        <td>Без ударения</td>
+                        <td>алюмини<strong>е</strong>вый, фланел<strong>е</strong>вый, сирен<strong>е</strong>вый</td>
+                    </tr>
+                </table>
+
+                <h3>📌 Суффиксы имён прилагательных</h3>
+                
+                <h4>Суффиксы -ЧИВ- / -ЛИВ-</h4>
+                <div class="rule-block">
+                    <p><strong>Всегда пишутся с буквой И:</strong> забот<strong>лив</strong>ый, довер<strong>чив</strong>ый, придир<strong>чив</strong>ый, уступ<strong>чив</strong>ый.</p>
+                    <p><span class="badge">Запомни!</span> Суффиксов -чев- и -лев- не существует!</p>
+                </div>
+
+                <h4>Суффиксы -ОВ- / -ЕВ- после шипящих и Ц</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ОВ-</strong></td>
+                        <td>Под ударением</td>
+                        <td>камыш<strong>о</strong>вый, кумач<strong>о</strong>вый, свинц<strong>о</strong>вый</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЕВ-</strong></td>
+                        <td>Без ударения</td>
+                        <td>ситц<strong>е</strong>вый, замш<strong>е</strong>вый, груш<strong>е</strong>вый</td>
+                    </tr>
+                </table>
+
+                <h4>Суффиксы -К- и -СК-</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-К-</strong></td>
+                        <td>
+                            • У качественных прилагательных (есть краткая форма)<br>
+                            • У прилагательных, образованных от существительных на -К, -Ч, -Ц
+                        </td>
+                        <td>
+                            рез<strong>к</strong>ий (резок), ве<strong>с</strong>кий (весок)<br>
+                            ткац<strong>к</strong>ий (ткач), немец<strong>к</strong>ий (немец)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>-СК-</strong></td>
+                        <td>В остальных случаях</td>
+                        <td>француз<strong>ск</strong>ий, матрос<strong>ск</strong>ий</td>
+                    </tr>
+                </table>
+
+                <h3>📌 Суффиксы глаголов</h3>
+                
+                <h4>Суффиксы -ОВА- / -ЕВА- и -ЫВА- / -ИВА-</h4>
+                <table>
+                    <tr>
+                        <th>Суффикс</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-ОВА- / -ЕВА-</strong></td>
+                        <td>Если в 1 лице ед.ч. суффикс чередуется с -УЮ/-ЮЮ</td>
+                        <td>совет<strong>ова</strong>ть — совет<strong>ую</strong>, команд<strong>ова</strong>ть — команд<strong>ую</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ЫВА- / -ИВА-</strong></td>
+                        <td>Если в 1 лице ед.ч. суффикс сохраняется</td>
+                        <td>рассказ<strong>ыва</strong>ть — рассказ<strong>ываю</strong>, наста<strong>ива</strong>ть — наста<strong>иваю</strong></td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    <strong>🧠 Запоминалка:</strong> Если глагол оканчивается на <strong>-ую/-юю</strong> — пиши <strong>-ова-/-ева-</strong>. Если на <strong>-ываю/-иваю</strong> — пиши <strong>-ыва-/-ива-</strong>.
+                </div>
+
+                <h4>Глаголы с суффиксом -ВА-</h4>
+                <p>В глаголах с суффиксом <strong>-ВА-</strong> перед ним пишется та же гласная, что и в инфинитиве (без -ВА-).</p>
+                
+                <table>
+                    <tr>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Проверяем, убрав суффикс -ВА-</td>
+                        <td>
+                            преодол<strong>е</strong>вать — преодол<strong>е</strong>ть (е)<br>
+                            застр<strong>е</strong>вать — застр<strong>я</strong>ть? (нет, проверка: застр<strong>е</strong>ть — устаревшее)<br>
+                            <strong>Исключения:</strong> затм<strong>е</strong>вать, продл<strong>е</strong>вать, застр<strong>е</strong>вать (запомнить!)
+                        </td>
+                    </tr>
+                </table>
+
+                <h4>Глаголы прошедшего времени</h4>
+                <p>Перед суффиксом -Л- пишется та же гласная, что и в инфинитиве перед -ТЬ.</p>
+                
+                <div class="word-grid">
+                    <span class="word-item">увид<strong>е</strong>л (увид<strong>е</strong>ть)</span>
+                    <span class="word-item">обид<strong>е</strong>л (обид<strong>е</strong>ть)</span>
+                    <span class="word-item">кле<strong>и</strong>л (кле<strong>и</strong>ть)</span>
+                    <span class="word-item">стро<strong>и</strong>л (стро<strong>и</strong>ть)</span>
+                    <span class="word-item">се<strong>я</strong>л (се<strong>я</strong>ть)</span>
+                    <span class="word-item">та<strong>я</strong>л (та<strong>я</strong>ть)</span>
+                </div>
+
+                <h3>📌 Суффиксы наречий</h3>
+                
+                <h4>Суффиксы -А и -О на конце наречий</h4>
+                <table>
+                    <tr>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Если есть приставки ИЗ-, ДО-, С- → пиши <strong>-А</strong></td>
+                        <td>изредк<strong>а</strong>, досух<strong>а</strong>, слев<strong>а</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Если есть приставки В-, НА-, ЗА- → пиши <strong>-О</strong></td>
+                        <td>влев<strong>о</strong>, направ<strong>о</strong>, затемн<strong>о</strong></td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    <strong>🧠 Запоминалка:</strong> "Из дома, до дома, с дома — А" (приставки из, до, с). "В окно, на окно, за окно — О" (приставки в, на, за).
+                </div>
+
+                <h3>⚠️ Самые сложные случаи (исключения)</h3>
+                
+                <div class="important-block">
+                    <p><strong>Глаголы-исключения с суффиксом -ВА-:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>застр<strong>е</strong>вать (не проверяется, запомнить)</li>
+                        <li>затм<strong>е</strong>вать (не проверяется, запомнить)</li>
+                        <li>продл<strong>е</strong>вать (не проверяется, запомнить)</li>
+                    </ul>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>Существительные на -ИНК- / -ЕНК-:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>галстуч<strong>ек</strong> (а не -ик, проверка: галстучечка — гласная выпадает)</li>
+                        <li>горош<strong>ек</strong> (проверка: горошка — гласная выпадает)</li>
+                        <li>ключ<strong>ик</strong> (проверка: ключика — гласная сохраняется)</li>
+                    </ul>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>Прилагательные-исключения с -ИВ- (под ударением):</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>милост<strong>и</strong>вый</li>
+                        <li>юрод<strong>и</strong>вый</li>
+                    </ul>
+                </div>
+
+                <h3>🧠 Алгоритм выполнения задания 11</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Определите часть речи</strong> каждого слова в ряду.</li>
+                    <li><strong>Вспомните правило</strong> для суффикса этой части речи.</li>
+                    <li><strong>Примените правило</strong> (проверьте ударением, поставьте в нужную форму, уберите суффикс).</li>
+                    <li><strong>Вставьте пропущенную букву</strong>.</li>
+                    <li><strong>Найдите ряды, где во всех словах одна и та же буква</strong>.</li>
+                    <li><strong>Запишите номера ответов</strong>.</li>
+                </ol>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) застр...вать, затм...вать<br>
+                    2) ключ...к, замоч...к<br>
+                    3) заботл...вый, доверч...вый<br>
+                    4) алюмини...вый, сирен...вый<br>
+                    5) команд...вать, рассказ...вать</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) застр<strong>е</strong>вать (искл.), затм<strong>е</strong>вать (искл.) — обе Е ✅</li>
+                        <li>2) ключ<strong>и</strong>к (сохраняется), замоч<strong>е</strong>к (выпадает) — разные буквы ❌</li>
+                        <li>3) заботл<strong>и</strong>вый, доверч<strong>и</strong>вый — обе И ✅</li>
+                        <li>4) алюмини<strong>е</strong>вый, сирен<strong>е</strong>вый — обе Е ✅</li>
+                        <li>5) команд<strong>ова</strong>ть (командую), рассказ<strong>ыва</strong>ть (рассказываю) — разные (О/Ы) ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 134</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) горош...к, кусоч...к<br>
+                    2) выздоравл...вать, удоста...вать<br>
+                    3) юрод...вый, милост...вый<br>
+                    4) изредк..., досух...<br>
+                    5) камыш...вый, свинц...вый</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) горош<strong>е</strong>к (выпадает), кусоч<strong>е</strong>к (выпадает) — обе Е ✅</li>
+                        <li>2) выздоравл<strong>и</strong>вать (выздоравливаю), удоста<strong>и</strong>вать (удостаиваю) — обе И ✅</li>
+                        <li>3) юрод<strong>и</strong>вый, милост<strong>и</strong>вый — обе И (исключения) ✅</li>
+                        <li>4) изредк<strong>а</strong> (прист. из-), досух<strong>а</strong> (прист. до-) — обе А ✅</li>
+                        <li>5) камыш<strong>о</strong>вый (под удар.), свинц<strong>о</strong>вый (под удар.) — обе О ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 12345 (все ряды верны)</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) фланел...вый, груш...вый<br>
+                    2) заноч...вать, потч...вать<br>
+                    3) нищ...нка, француж...нка<br>
+                    4) застр...вать, обур...вать<br>
+                    5) танц...вать, команд...вать</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) фланел<strong>е</strong>вый, груш<strong>е</strong>вый — обе Е ✅</li>
+                        <li>2) заноч<strong>е</strong>вать (ночую), потч<strong>е</strong>вать (потчую) — обе Е ✅</li>
+                        <li>3) нищ<strong>е</strong>нка, француж<strong>е</strong>нка — обе Е (суффикс -енк-) ✅</li>
+                        <li>4) застр<strong>е</strong>вать (искл.), обур<strong>е</strong>вать (обуреваю? проверка: обуревать — от обуревать, словарное) — обе Е ✅</li>
+                        <li>5) танц<strong>е</strong>вать (танцую), команд<strong>ова</strong>ть (командую) — разные (Е/О) ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 1234</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 11: Правописание суффиксов</p>
+        </div>
+    </footer>
+</body>
+</html>

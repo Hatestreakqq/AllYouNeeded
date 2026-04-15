@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 15 ЕГЭ: правописание Н и НН</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .algorithm {
+            background: #4a3f96;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .algorithm ol {
+            margin-left: 20px;
+            color: white;
+        }
+
+        .algorithm li {
+            margin: 8px 0;
+        }
+
+        .comparison {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-item {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .comparison-left {
+            background: #fff0f0;
+            border-left: 5px solid #f56565;
+        }
+
+        .comparison-right {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 15. Правописание Н и НН в разных частях речи</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Укажите все цифры, на месте которых пишется Н (или НН).</p>
+                    <p><span class="badge">Важно!</span> В задании 15 нужно определить, сколько Н пишется в суффиксах разных частей речи: прилагательных, причастий, существительных, наречий.</p>
+                </div>
+
+                <h3>📌 Общая таблица: когда пишется Н и НН</h3>
+                
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>Часть речи</th>
+                            <th>Н (одна буква)</th>
+                            <th>НН (две буквы)</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Отглагольные прилагательные и причастия</strong></td>
+                            <td>
+                                • От глаголов несовершенного вида (краше<u>н</u>ый)<br>
+                                • Нет зависимых слов<br>
+                                • Нет приставки (кроме НЕ)
+                            </td>
+                            <td>
+                                • От глаголов совершенного вида (решё<u>нн</u>ый)<br>
+                                • Есть зависимые слова (краше<u>нн</u>ый краской)<br>
+                                • Есть приставка (покраше<u>нн</u>ый)<br>
+                                • На -ованный, -ёванный (маринова<u>нн</u>ый)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Именные прилагательные</strong></td>
+                            <td>
+                                • Суффиксы -АН-, -ЯН-, -ИН- (кожа<u>н</u>ый, серебря<u>н</u>ый, лебеди<u>н</u>ый)<br>
+                                <strong>Искл:</strong> стекля<u>нн</u>ый, оловя<u>нн</u>ый, деревя<u>нн</u>ый
+                            </td>
+                            <td>
+                                • Суффиксы -ОНН-, -ЕНН- (соломе<u>нн</u>ый, революцио<u>нн</u>ый)<br>
+                                • Основа на Н + суффикс Н (карма<u>нн</u>ый, маши<u>нн</u>ый)<br>
+                                <strong>Искл:</strong> ветре<u>н</u>ый (но безветре<u>нн</u>ый)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Краткие формы</strong></td>
+                            <td>
+                                • Краткие причастия (задача реше<u>н</u>а)<br>
+                                • Краткие прилагательные ср.р. ед.ч. (пусты<u>нн</u>а? здесь зависит от полной формы)
+                            </td>
+                            <td>
+                                • Краткие прилагательные = столько Н, сколько в полной форме (цен<u>нн</u>ая вещь — вещь цен<u>нн</u>а)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Наречия</strong></td>
+                            <td colspan="2">Пишется столько Н, сколько в слове, от которого образовано (говорил взволнова<u>нн</u>о — от взволнова<u>нн</u>ый)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Существительные</strong></td>
+                            <td colspan="2">Пишется столько Н, сколько в слове, от которого образовано (нефтя<u>н</u>ик — от нефтя<u>н</u>ой, воспита<u>нн</u>ик — от воспита<u>нн</u>ый)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="section-title">1️⃣ Н и НН в отглагольных прилагательных и причастиях</div>
+                
+                <h4>Полные формы</h4>
+                <table>
+                    <tr>
+                        <th>Пишется Н</th>
+                        <th>Пишется НН</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>1. От глаголов несовершенного вида (что делать?)</strong><br>
+                            краше<u>н</u>ый пол (красить — что делать?)<br>
+                            коше<u>н</u>ый луг (косить)<br>
+                            гружё<u>н</u>ый вагон (грузить)<br>
+                            жаре<u>н</u>ая рыба (жарить)<br><br>
+                            <strong>2. Нет приставки (кроме НЕ)</strong><br>
+                            некраше<u>н</u>ый — всё равно Н<br><br>
+                            <strong>3. Нет зависимых слов</strong>
+                        </td>
+                        <td>
+                            <strong>1. От глаголов совершенного вида (что сделать?)</strong><br>
+                            купле<u>нн</u>ый билет (купить)<br>
+                            решё<u>нн</u>ая задача (решить)<br>
+                            броше<u>нн</u>ый камень (бросить)<br><br>
+                            <strong>2. Есть приставка (кроме НЕ)</strong><br>
+                            покраше<u>нн</u>ый пол<br>
+                            зажаренная рыба<br><br>
+                            <strong>3. Есть зависимые слова</strong><br>
+                            краше<u>нн</u>ый <strong>масляной</strong> краской пол<br><br>
+                            <strong>4. На -ованный, -ёванный</strong><br>
+                            маринова<u>нн</u>ые огурцы<br>
+                            корчёва<u>нн</u>ый лес
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Исключения (отглагольные прилагательные, которые пишутся с НН, хотя нет приставок и зависимых слов):</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>жела<u>нн</u>ый</li>
+                        <li>свяще<u>нн</u>ый</li>
+                        <li>неожида<u>нн</u>ый</li>
+                        <li>негада<u>нн</u>ый</li>
+                        <li>невида<u>нн</u>ый</li>
+                        <li>неслыха<u>нн</u>ый</li>
+                        <li>нечая<u>нн</u>ый</li>
+                        <li>отчая<u>нн</u>ый</li>
+                        <li>дела<u>нн</u>ый (искусственный)</li>
+                        <li>медле<u>нн</u>ый</li>
+                        <li>чита<u>нн</u>ый-перечитанный</li>
+                    </ul>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Исключения (отглагольные прилагательные, которые пишутся с Н, хотя есть приставки):</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>смышлё<u>н</u>ый (мальчик)</li>
+                        <li>назва<u>н</u>ый (брат)</li>
+                        <li>посажё<u>н</u>ый (отец)</li>
+                        <li>прида<u>н</u>ое (невесты)</li>
+                        <li>конче<u>н</u>ый (человек)</li>
+                        <li>прощё<u>н</u>ое (воскресенье)</li>
+                    </ul>
+                </div>
+
+                <h4>Краткие формы</h4>
+                <table>
+                    <tr>
+                        <th>Краткие причастия (всегда Н)</th>
+                        <th>Краткие прилагательные (столько Н, сколько в полной форме)</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            Задача реше<u>н</u>а.<br>
+                            Поле засея<u>н</u>о.<br>
+                            Войска сосредоточе<u>н</u>ы на границе.
+                        </td>
+                        <td>
+                            Девочка воспита<u>нн</u>а (воспитанная) — умна, образованна.<br>
+                            Девочка воспита<u>н</u>а (воспитана) — бабушкой (причастие).<br>
+                            Пустыня пусты<u>нн</u>а (пустынная).<br>
+                            Дорога дли<u>нн</u>а (длинная).
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    <strong>🧠 Как различить краткое причастие и краткое прилагательное:</strong>
+                    <ul style="margin-left: 20px;">
+                        <li>Причастие можно заменить глаголом: войска сосредоточены → войска сосредоточили.</li>
+                        <li>Прилагательное обозначает качество, его можно заменить синонимом: девочка воспитанна → умна, культурна.</li>
+                    </ul>
+                </div>
+
+                <div class="section-title">2️⃣ Н и НН в именных прилагательных (от существительных)</div>
+                
+                <table>
+                    <tr>
+                        <th>Суффиксы</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>-АН-, -ЯН-, -ИН-</strong></td>
+                        <td>пишется <strong>Н</strong></td>
+                        <td>кожа<u>н</u>ый, глиня<u>н</u>ый, серебря<u>н</u>ый, лебеди<u>н</u>ый, звери<u>н</u>ый</td>
+                    </tr>
+                    <tr>
+                        <td><strong>-ОНН-, -ЕНН-</strong></td>
+                        <td>пишется <strong>НН</strong></td>
+                        <td>соломе<u>нн</u>ый, клюкве<u>нн</u>ый, революцио<u>нн</u>ый, лекцио<u>нн</u>ый</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Основа на Н + суффикс Н</strong></td>
+                        <td>пишется <strong>НН</strong></td>
+                        <td>карма<u>нн</u>ый (карман + н), маши<u>нн</u>ый (машин + н), дли<u>нн</u>ый (длин + н)</td>
+                    </tr>
+                </table>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Исключения:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>стекля<u>нн</u>ый</strong>, <strong>оловя<u>нн</u>ый</strong>, <strong>деревя<u>нн</u>ый</strong> (пишутся с НН, хотя суффикс -ЯН-)</li>
+                        <li><strong>ветре<u>н</u>ый</strong> (пишется с Н, хотя есть -ЕН-), но: <strong>безветре<u>нн</u>ый</strong></li>
+                        <li><strong>масля<u>н</u>ый</strong> (из масла) — <strong>масле<u>н</u>ый</strong> (блин) — разные значения</li>
+                    </ul>
+                </div>
+
+                <div class="section-title">3️⃣ Н и НН в наречиях</div>
+                
+                <p>В наречиях пишется столько же Н, сколько в слове, от которого они образованы.</p>
+                
+                <table>
+                    <tr>
+                        <th>Наречие</th>
+                        <th>От какого слова образовано</th>
+                        <th>Сколько Н</th>
+                    </tr>
+                    <tr>
+                        <td>говорил взволнова<u>нн</u>о</td>
+                        <td>взволнова<u>нн</u>ый</td>
+                        <td>НН</td>
+                    </tr>
+                    <tr>
+                        <td>смотрел растеря<u>нн</u>о</td>
+                        <td>растеря<u>нн</u>ый</td>
+                        <td>НН</td>
+                    </tr>
+                    <tr>
+                        <td>ветре<u>н</u>о вести</td>
+                        <td>ветре<u>н</u>ый</td>
+                        <td>Н</td>
+                    </tr>
+                    <tr>
+                        <td>пута<u>н</u>о объяснять</td>
+                        <td>пута<u>н</u>ый</td>
+                        <td>Н</td>
+                    </tr>
+                </table>
+
+                <div class="section-title">4️⃣ Н и НН в существительных</div>
+                
+                <p>В существительных пишется столько же Н, сколько в слове, от которого они образованы.</p>
+                
+                <table>
+                    <tr>
+                        <th>Существительное</th>
+                        <th>От какого слова образовано</th>
+                        <th>Сколько Н</th>
+                    </tr>
+                    <tr>
+                        <td>нефтя<u>н</u>ик</td>
+                        <td>нефтя<u>н</u>ой</td>
+                        <td>Н</td>
+                    </tr>
+                    <tr>
+                        <td>гости<u>н</u>ица</td>
+                        <td>гости<u>н</u>ый</td>
+                        <td>Н</td>
+                    </tr>
+                    <tr>
+                        <td>воспита<u>нн</u>ик</td>
+                        <td>воспита<u>нн</u>ый</td>
+                        <td>НН</td>
+                    </tr>
+                    <tr>
+                        <td>избра<u>нн</u>ик</td>
+                        <td>избра<u>нн</u>ый</td>
+                        <td>НН</td>
+                    </tr>
+                    <tr>
+                        <td>труже<u>н</u>ик</td>
+                        <td>(исключение, запомнить!)</td>
+                        <td>Н</td>
+                    </tr>
+                </table>
+
+                <h3>📋 Сводная таблица исключений</h3>
+                
+                <div class="word-grid">
+                    <span class="word-item exception">стеклянный</span>
+                    <span class="word-item exception">оловянный</span>
+                    <span class="word-item exception">деревянный</span>
+                    <span class="word-item exception">ветреный</span>
+                    <span class="word-item exception">безветренный</span>
+                    <span class="word-item exception">желанный</span>
+                    <span class="word-item exception">священный</span>
+                    <span class="word-item exception">неожиданный</span>
+                    <span class="word-item exception">негаданный</span>
+                    <span class="word-item exception">невиданный</span>
+                    <span class="word-item exception">неслыханный</span>
+                    <span class="word-item exception">нечаянный</span>
+                    <span class="word-item exception">отчаянный</span>
+                    <span class="word-item exception">деланный</span>
+                    <span class="word-item exception">медленный</span>
+                    <span class="word-item exception">смышлёный</span>
+                    <span class="word-item exception">названый (брат)</span>
+                    <span class="word-item exception">посажёный (отец)</span>
+                    <span class="word-item exception">приданое</span>
+                    <span class="word-item exception">конченый</span>
+                    <span class="word-item exception">прощёное</span>
+                    <span class="word-item exception">труженик</span>
+                </div>
+
+                <h3>🧠 Алгоритм выполнения задания 15</h3>
+                
+                <div class="algorithm">
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Определите часть речи</strong> каждого слова с пропуском.</li>
+                        <li><strong>Для прилагательных от существительных:</strong>
+                            <ul>
+                                <li>Посмотрите на суффикс: -АН-, -ЯН-, -ИН- → Н (кроме искл.)</li>
+                                <li>-ОНН-, -ЕНН- → НН</li>
+                                <li>Основа на Н + суффикс Н → НН</li>
+                            </ul>
+                        </li>
+                        <li><strong>Для отглагольных форм:</strong>
+                            <ul>
+                                <li>Есть приставка (кроме НЕ) → НН</li>
+                                <li>Есть зависимые слова → НН</li>
+                                <li>На -ОВАННЫЙ, -ЁВАННЫЙ → НН</li>
+                                <li>От глагола сов. вида → НН</li>
+                                <li>От глагола несов. вида → Н (если нет условий выше)</li>
+                                <li>Проверьте, не исключение ли это</li>
+                            </ul>
+                        </li>
+                        <li><strong>Для кратких форм:</strong>
+                            <ul>
+                                <li>Если это причастие → Н</li>
+                                <li>Если это прилагательное → столько Н, сколько в полной форме</li>
+                            </ul>
+                        </li>
+                        <li><strong>Для наречий и существительных:</strong> столько Н, сколько в слове, от которого образованы.</li>
+                        <li><strong>Запишите все цифры</strong> на месте которых пишется Н (или НН).</li>
+                    </ol>
+                </div>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Укажите все цифры, на месте которых пишется НН.</p>
+                    
+                    <p>На столе стояла хрусталь(1)ая ваза с ветре(2)ыми тюльпанами и жаре(3)ыми в масле грибами, а также невида(4)ой красоты пирожные, приготовле(5)ые искусным поваром.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) хрусталь<u>н</u>ая — от хрусталь (основа на Н + суффикс Н) → НН (но в слове "хрустальный" одна Н? проверка: хрусталь + н = хрустальный — да, НН? основа хрусталь оканчивается на Л, не на Н. Это суффикс -Н-? нет, здесь корень хрусталь- и суффикс -н-, поэтому одна Н. Ошибка! хрустальный — одна Н. Значит, 1 - Н ❌</li>
+                        <li>2) ветре<u>н</u>ыми — исключение (ветреный) → Н ❌</li>
+                        <li>3) жаре<u>н</u>ыми — от жарить (несов.в.), нет приставки, нет зависимых → Н ❌</li>
+                        <li>4) невида<u>нн</u>ой — исключение (невиданный) → НН ✅</li>
+                        <li>5) приготовле<u>нн</u>ые — от приготовить (сов.в.), есть приставка → НН ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 45</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Укажите все цифры, на месте которых пишется Н.</p>
+                    
+                    <p>На ветре(1)ом утре бабушка подала румя(2)ые блины, политые сгущё(3)ым молоком, и серебря(4)ую ложку к чаю, заваре(5)ому в пузатом чайнике.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) ветре<u>н</u>ом — исключение → Н ✅</li>
+                        <li>2) румя<u>н</u>ые — прилагательное (румяный, словарное) → Н ✅</li>
+                        <li>3) сгущё<u>нн</u>ым — от сгустить (сов.в.), есть приставка → НН ❌</li>
+                        <li>4) серебря<u>н</u>ую — суффикс -ЯН- → Н ✅</li>
+                        <li>5) заваре<u>нн</u>ому — от заварить (сов.в.), есть приставка → НН ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 124</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Укажите все цифры, на месте которых пишется НН.</p>
+                    
+                    <p>Девушка была воспита(1)а в строгости, образова(2)а и начита(3)а. Её манеры были изыска(4)ы, а речь всегда взволнова(5)а и искрен(6)я.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) воспита<u>н</u>а — краткое причастие (воспитана кем-то) → Н ❌</li>
+                        <li>2) образова<u>нн</u>а — краткое прилагательное (образованная) → НН ✅</li>
+                        <li>3) начита<u>нн</u>а — краткое прилагательное (начитанная) → НН ✅</li>
+                        <li>4) изыска<u>нн</u>ы — краткое прилагательное (изысканные) → НН ✅</li>
+                        <li>5) взволнова<u>нн</u>а — краткое прилагательное (взволнованная) → НН ✅</li>
+                        <li>6) искре<u>нн</u>я — краткое прилагательное (искренняя) → НН ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 23456</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 15: Правописание Н и НН</p>
+        </div>
+    </footer>
+</body>
+</html>

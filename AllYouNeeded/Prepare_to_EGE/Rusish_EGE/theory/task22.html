@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 22 — Языковые средства выразительности</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Inter',sans-serif;
+background:#f8fafc;
+color:#0f172a;
+line-height:1.6;
+}
+
+.container{
+max-width:1000px;
+margin:0 auto;
+padding:40px 24px;
+}
+
+.back-btn{
+display:inline-block;
+margin-bottom:25px;
+padding:10px 18px;
+background:#e2e8f0;
+color:#0f172a;
+text-decoration:none;
+border-radius:14px;
+font-weight:500;
+transition:0.2s;
+}
+
+.back-btn:hover{
+background:#cbd5e1;
+transform:translateY(-2px);
+}
+
+.header{
+margin-bottom:30px;
+}
+
+.header h1{
+font-size:2.2rem;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#64748b;
+background:#f1f5f9;
+display:inline-block;
+padding:6px 16px;
+border-radius:30px;
+}
+
+.card{
+background:white;
+padding:36px;
+border-radius:30px;
+box-shadow:0 12px 35px rgba(0,0,0,0.05);
+margin-bottom:30px;
+}
+
+.card h2{
+font-size:1.6rem;
+margin-bottom:20px;
+}
+
+.card h3{
+margin-top:25px;
+margin-bottom:15px;
+font-size:1.2rem;
+}
+
+.card ul{
+margin-left:20px;
+}
+
+.example{
+background:#f0f9ff;
+border-left:5px solid #0284c7;
+padding:18px;
+border-radius:16px;
+margin:20px 0;
+}
+
+button{
+margin-top:15px;
+padding:12px 18px;
+border:none;
+border-radius:12px;
+background:#0369a1;
+color:white;
+cursor:pointer;
+font-weight:500;
+transition:0.2s;
+}
+
+button:hover{
+background:#075985;
+}
+
+.result{
+margin-top:15px;
+font-weight:600;
+}
+
+.footer{
+text-align:center;
+margin-top:50px;
+color:#64748b;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<a href="../main/index.html" class="back-btn">← На главную</a>
+
+<div class="header">
+<h1>Задание 22. Языковые средства выразительности</h1>
+<div class="subtitle">ЕГЭ по русскому языку · 1–2 балла</div>
+</div>
+
+<div class="card">
+
+<h2>📚 Теория</h2>
+
+<h3>1. Тропы (образные средства)</h3>
+<ul>
+<li><strong>Эпитет</strong> — образное определение: <em>золотые руки</em></li>
+<li><strong>Метафора</strong> — скрытое сравнение: <em>река времени</em></li>
+<li><strong>Сравнение</strong> — есть слова «как», «словно», «будто»</li>
+<li><strong>Олицетворение</strong> — неживому приписываются свойства живого</li>
+<li><strong>Гипербола</strong> — преувеличение</li>
+<li><strong>Литота</strong> — преуменьшение</li>
+<li><strong>Метонимия</strong> — перенос по смежности («читать Пушкина»)</li>
+</ul>
+
+<h3>2. Фигуры речи (синтаксические средства)</h3>
+<ul>
+<li><strong>Анафора</strong> — повтор в начале предложений</li>
+<li><strong>Эпифора</strong> — повтор в конце</li>
+<li><strong>Градация</strong> — усиление значения</li>
+<li><strong>Инверсия</strong> — необычный порядок слов</li>
+<li><strong>Риторический вопрос</strong> — вопрос без ответа</li>
+<li><strong>Парцелляция</strong> — намеренное деление предложения</li>
+</ul>
+
+<h3>3. Лексические средства</h3>
+<ul>
+<li>Разговорная лексика</li>
+<li>Книжная лексика</li>
+<li>Фразеологизмы</li>
+<li>Синонимы и антонимы</li>
+</ul>
+
+<h3>💡 Как решать:</h3>
+<ul>
+<li>Определи, что требуется: троп или фигура речи</li>
+<li>Ищи переносное значение</li>
+<li>Обращай внимание на повторы и порядок слов</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🧠 Тренировка</h2>
+<p>Отметьте предложения, где используется троп:</p>
+
+<div class="example">
+<label><input type="checkbox" class="check"> Золотые руки мастера.</label><br><br>
+<label><input type="checkbox" class="check"> Он пришёл домой.</label><br><br>
+<label><input type="checkbox" class="check"> Ветер поёт в проводах.</label><br><br>
+<label><input type="checkbox" class="check"> Книга лежит на столе.</label><br><br>
+
+<button id="checkBtn">Проверить</button>
+<div class="result" id="result"></div>
+</div>
+
+</div>
+
+<div class="footer">
+Сайт для подготовки к ЕГЭ · 2026
+</div>
+
+</div>
+
+<script>
+const checkBtn = document.getElementById("checkBtn");
+const checkboxes = document.querySelectorAll(".check");
+const result = document.getElementById("result");
+
+checkBtn.addEventListener("click", ()=>{
+let score = 0;
+
+checkboxes.forEach((cb,i)=>{
+if((i===0 || i===2) && cb.checked) score++;
+if((i===1 || i===3) && !cb.checked) score++;
+});
+
+result.textContent = "Правильных ответов: " + score + " из " + checkboxes.length;
+});
+</script>
+
+</body>
+</html>

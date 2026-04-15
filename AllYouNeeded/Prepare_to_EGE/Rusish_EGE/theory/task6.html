@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 6 ЕГЭ: лексические нормы</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .error-block {
+            background: #fff0f0;
+            border-left: 5px solid #f56565;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .correct-block {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            background: white;
+            vertical-align: top;
+        }
+
+        .example-pair {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-wrong {
+            flex: 1;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #fc8181;
+        }
+
+        .example-correct {
+            flex: 1;
+            background: #f0fff4;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #68d391;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .term-definition {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #1890ff;
+        }
+
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 30px;
+            color: #4a3f96;
+            font-weight: 500;
+            text-align: center;
+            border: 1px solid #cbd5e0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 6. Лексические нормы (редактирование текста)</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Отредактируйте предложение: исправьте лексическую ошибку, <strong>исключив лишнее слово</strong> или <strong>заменив неверно употреблённое слово</strong>. Запишите подобранное слово, соблюдая нормы современного русского литературного языка.</p>
+                    <p><span class="badge">Важно!</span> В 2026 году в задании 6 нужно либо <strong>удалить лишнее слово</strong> (плеоназм), либо <strong>заменить слово</strong>, нарушающее лексическую сочетаемость.</p>
+                </div>
+
+                <h3>📌 Основные типы лексических ошибок</h3>
+                
+                <div class="term-definition">
+                    <strong>1. Плеоназм (смысловая избыточность)</strong> — употребление в словосочетании или предложении лишнего слова, дублирующего смысл.
+                </div>
+                <div class="example-pair">
+                    <div class="example-wrong">
+                        <strong>❌ Неправильно:</strong> памятный сувенир, свободная вакансия, первая премьера
+                    </div>
+                    <div class="example-correct">
+                        <strong>✅ Правильно:</strong> сувенир, вакансия, премьера
+                    </div>
+                </div>
+
+                <div class="term-definition">
+                    <strong>2. Тавтология</strong> — повторение однокоренных слов или одинаковых морфем.
+                </div>
+                <div class="example-pair">
+                    <div class="example-wrong">
+                        <strong>❌ Неправильно:</strong> масло масляное, спросить вопрос, рассказать рассказ
+                    </div>
+                    <div class="example-correct">
+                        <strong>✅ Правильно:</strong> масло, задать вопрос, поведать историю
+                    </div>
+                </div>
+
+                <div class="term-definition">
+                    <strong>3. Нарушение лексической сочетаемости</strong> — слова не сочетаются по смыслу или традиции.
+                </div>
+                <div class="example-pair">
+                    <div class="example-wrong">
+                        <strong>❌ Неправильно:</strong> играть значение (надо: иметь значение или играть роль), одержать успех (надо: добиться успеха или одержать победу)
+                    </div>
+                    <div class="example-correct">
+                        <strong>✅ Правильно:</strong> иметь значение, добиться успеха
+                    </div>
+                </div>
+
+                <h3>📋 Самые частотные плеоназмы (лишние слова)</h3>
+                <p><em>Запомните эти сочетания — в них нужно убрать выделенное слово:</em></p>
+
+                <table>
+                    <tr>
+                        <th>Неправильно (с плеоназмом)</th>
+                        <th>Правильно</th>
+                    </tr>
+                    <tr><td>памятный <strong>сувенир</strong></td><td>сувенир</td></tr>
+                    <tr><td>свободная <strong>вакансия</strong></td><td>вакансия</td></tr>
+                    <tr><td>первая <strong>премьера</strong></td><td>премьера</td></tr>
+                    <tr><td>период <strong>времени</strong></td><td>период</td></tr>
+                    <tr><td>впервые <strong>знакомиться</strong></td><td>знакомиться</td></tr>
+                    <tr><td>неожиданный <strong>сюрприз</strong></td><td>сюрприз</td></tr>
+                    <tr><td>хронометраж <strong>времени</strong></td><td>хронометраж</td></tr>
+                    <tr><td>вернуться <strong>обратно</strong></td><td>вернуться</td></tr>
+                    <tr><td>коллеги <strong>по работе</strong></td><td>коллеги</td></tr>
+                    <tr><td>народный <strong>фольклор</strong></td><td>фольклор</td></tr>
+                    <tr><td>молодой <strong>юноша</strong></td><td>юноша</td></tr>
+                    <tr><td>старая <strong>старушка</strong></td><td>старушка</td></tr>
+                    <tr><td>проливной <strong>ливень</strong></td><td>ливень</td></tr>
+                    <tr><td>март <strong>месяц</strong></td><td>март</td></tr>
+                    <tr><td>в конечном <strong>счёте</strong></td><td>в конечном итоге (или в конечном счёте — одно из двух)</td></tr>
+                    <tr><td>главная <strong>суть</strong></td><td>суть</td></tr>
+                    <tr><td>моя <strong>личная</strong> автобиография</td><td>автобиография</td></tr>
+                    <tr><td>совместное <strong>взаимное</strong> соглашение</td><td>соглашение</td></tr>
+                    <tr><td>полный <strong>аншлаг</strong></td><td>аншлаг</td></tr>
+                </table>
+
+                <h3>🔗 Нарушения лексической сочетаемости</h3>
+                <p><em>В этих случаях нужно ЗАМЕНИТЬ одно слово на другое.</em></p>
+
+                <table>
+                    <tr>
+                        <th>Неправильно</th>
+                        <th>Правильно</th>
+                    </tr>
+                    <tr><td>играть <strong>значение</strong></td><td>иметь значение / играть роль</td></tr>
+                    <tr><td>одержать <strong>успех</strong></td><td>одержать победу / добиться успеха</td></tr>
+                    <tr><td>повысить <strong>кругозор</strong></td><td>расширить кругозор</td></tr>
+                    <tr><td>улучшить <strong>уровень</strong></td><td>повысить уровень</td></tr>
+                    <tr><td>оплатить <strong>за проезд</strong></td><td>оплатить проезд / заплатить за проезд</td></tr>
+                    <tr><td>предпринять <strong>меры</strong></td><td>принять меры / предпринять шаги</td></tr>
+                    <tr><td>придать <strong>внимание</strong></td><td>уделить внимание / придать значение</td></tr>
+                    <tr><td>одержать <strong>поражение</strong></td><td>потерпеть поражение</td></tr>
+                    <tr><td>большая <strong>половина</strong></td><td>большая часть / половина</td></tr>
+                    <tr><td>стоять <strong>облокотившись</strong> руками</td><td>облокотившись (руки и так подразумеваются)</td></tr>
+                </table>
+
+                <h3>🧠 Тавтология (однокоренные слова рядом)</h3>
+                <div class="word-list">
+                    <span class="word-item">масло масляное</span>
+                    <span class="word-item">спросить вопрос</span>
+                    <span class="word-item">рассказать рассказ</span>
+                    <span class="word-item">слушать слушая</span>
+                    <span class="word-item">писать письмо</span>
+                    <span class="word-item">подарить подарок</span>
+                    <span class="word-item">соединить воедино</span>
+                    <span class="word-item">увидеть вид</span>
+                    <span class="word-item">танцевать танец</span>
+                    <span class="word-item">случился случай</span>
+                </div>
+
+                <div class="memory-tip">
+                    💡 Чтобы исправить тавтологию, замените одно из слов на синоним:<br>
+                    "рассказать историю", "подарить сувенир", "соединить вместе", "увидеть пейзаж".
+                </div>
+
+                <h3>📚 Полный список самых частотных ошибок (по версии ФИПИ)</h3>
+                
+                <h4>Плеоназмы (лишнее слово — удалить)</h4>
+                <div class="word-list">
+                    <span class="word-item">главная суть</span>
+                    <span class="word-item">памятный сувенир</span>
+                    <span class="word-item">свободная вакансия</span>
+                    <span class="word-item">первая премьера</span>
+                    <span class="word-item">проливной ливень</span>
+                    <span class="word-item">неожиданный сюрприз</span>
+                    <span class="word-item">март месяц</span>
+                    <span class="word-item">коллега по работе</span>
+                    <span class="word-item">вернуться обратно</span>
+                    <span class="word-item">период времени</span>
+                    <span class="word-item">хронометраж времени</span>
+                    <span class="word-item">молодой юноша</span>
+                    <span class="word-item">старая старушка</span>
+                    <span class="word-item">народный фольклор</span>
+                    <span class="word-item">автобиография жизни</span>
+                    <span class="word-item">впервые знакомиться</span>
+                    <span class="word-item">передовой авангард</span>
+                    <span class="word-item">полный аншлаг</span>
+                    <span class="word-item">совместное соглашение</span>
+                    <span class="word-item">демобилизация из армии</span>
+                </div>
+
+                <h4>Нарушение сочетаемости (нужно заменить слово)</h4>
+                <table>
+                    <tr>
+                        <th>Ошибочное сочетание</th>
+                        <th>Правильный вариант</th>
+                    </tr>
+                    <tr><td>одержать успех</td><td>добиться успеха / одержать победу</td></tr>
+                    <tr><td>потерпеть победу</td><td>потерпеть поражение / одержать победу</td></tr>
+                    <tr><td>играть значение</td><td>иметь значение / играть роль</td></tr>
+                    <tr><td>предпринять меры</td><td>принять меры / предпринять шаги</td></tr>
+                    <tr><td>повысить кругозор</td><td>расширить кругозор</td></tr>
+                    <tr><td>улучшить уровень</td><td>повысить уровень</td></tr>
+                    <tr><td>придать внимание</td><td>уделить внимание / придать значение</td></tr>
+                    <tr><td>оплатить за проезд</td><td>оплатить проезд / заплатить за проезд</td></tr>
+                    <tr><td>закончить вуз (разг.)</td><td>окончить вуз (литер.)</td></tr>
+                    <tr><td>большая половина</td><td>большая часть / половина</td></tr>
+                    <tr><td>скоропостишно выздороветь</td><td>быстро выздороветь (скоропостишно — только о смерти)</td></tr>
+                    <tr><td>допустить ошибку (разг.)</td><td>совершить ошибку (книжн.)</td></tr>
+                </table>
+
+                <h3>🧠 Разбор сложных случаев</h3>
+
+                <div class="error-block">
+                    <p><strong>Пример 1:</strong> "В конце своей автобиографии известный актёр рассказал о своей семье."</p>
+                    <p><strong>Ошибка:</strong> автобиография уже означает "описание своей жизни". Слово "своей" лишнее.</p>
+                    <p><strong>Исправление:</strong> убрать "своей" → "В конце автобиографии..."</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 2:</strong> "Этот фильм оказал на зрителей огромное значение."</p>
+                    <p><strong>Ошибка:</strong> нарушение сочетаемости. Можно "оказать влияние" или "иметь значение".</p>
+                    <p><strong>Исправление:</strong> "Этот фильм оказал на зрителей огромное влияние." (замена слова)</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 3:</strong> "Писателя интересовали взаимоотношения участников друг с другом."</p>
+                    <p><strong>Ошибка:</strong> плеоназм. "Взаимоотношения друг с другом" — лишнее "друг с другом".</p>
+                    <p><strong>Исправление:</strong> убрать "друг с другом" → "взаимоотношения участников".</p>
+                </div>
+
+                <div class="error-block">
+                    <p><strong>Пример 4:</strong> "Депутаты приняли важное решение, которое поможет решить проблему."</p>
+                    <p><strong>Ошибка:</strong> тавтология (решение — решить).</p>
+                    <p><strong>Исправление:</strong> заменить глагол → "поможет справиться с проблемой" или "поможет разрешить проблему".</p>
+                </div>
+
+                <h3>⚠️ Типичные ошибки при выполнении</h3>
+                <div class="important-block">
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Не различают плеоназм и тавтологию:</strong> в задании неважно, как называется ошибка, важно её исправить.</li>
+                        <li><strong>Удаляют не то слово:</strong> в плеоназме нужно оставить основное слово, убрать дублирующее. Например, "памятный сувенир" → оставляем "сувенир", убираем "памятный".</li>
+                        <li><strong>Меняют слово там, где нужно удалить:</strong> внимательно читайте задание — иногда нужно ИСКЛЮЧИТЬ, иногда ЗАМЕНИТЬ.</li>
+                        <li><strong>Не видят скрытую тавтологию:</strong> например, "спросил вопрос" — спросил уже подразумевает вопрос.</li>
+                    </ul>
+                </div>
+
+                <h3>✅ Алгоритм выполнения</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Прочитайте предложение</strong> и найдите "подозрительное" место (где что-то режет слух).</li>
+                    <li><strong>Определите тип ошибки:</strong>
+                        <ul>
+                            <li>Если есть дублирование смысла — это плеоназм → нужно УДАЛИТЬ лишнее слово.</li>
+                            <li>Если есть однокоренные слова рядом — это тавтология → нужно ЗАМЕНИТЬ одно из слов.</li>
+                            <li>Если слова не сочетаются по смыслу — нарушение сочетаемости → нужно ЗАМЕНИТЬ одно слово.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Подберите правильный вариант</strong> (удалите лишнее слово или замените неверное).</li>
+                    <li><strong>Запишите подобранное слово</strong> (то, которое вы вставили, или то, которое убрали — зависит от формулировки).</li>
+                    <li><strong>Проверьте</strong>, не появилась ли новая ошибка.</li>
+                </ol>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1 (плеоназм):</strong> Отредактируйте предложение: исправьте лексическую ошибку, исключив лишнее слово.</p>
+                    <p style="font-size: 1.1rem;">"На ярмарке можно было купить недорогие и дешёвые сувениры."</p>
+                    <p><strong>Ошибка:</strong> недорогие и дешёвые — синонимы, одно лишнее.</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> дешёвые (или недорогие) — нужно выписать одно из двух</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2 (сочетаемость):</strong> Отредактируйте предложение: исправьте лексическую ошибку, заменив неверно употреблённое слово.</p>
+                    <p style="font-size: 1.1rem;">"Спортсменам пришлось предпринять особые меры, чтобы выиграть соревнования."</p>
+                    <p><strong>Ошибка:</strong> "предпринять меры" — неправильно, надо "принять меры".</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> принять</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3 (тавтология):</strong> Отредактируйте предложение.</p>
+                    <p style="font-size: 1.1rem;">"В рассказе автора рассказывается о судьбе простого солдата."</p>
+                    <p><strong>Ошибка:</strong> рассказе — рассказывается (однокоренные).</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> повествуется / идёт речь / говорится (любой синоним)</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 4 (плеоназм):</strong> Исправьте ошибку.</p>
+                    <p style="font-size: 1.1rem;">"Премьера нового спектакля состоялась впервые в этом театре."</p>
+                    <p><strong>Ошибка:</strong> премьера уже означает "первый показ", слово "впервые" лишнее.</p>
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> впервые (убираем)</p>
+                </div>
+
+                <!-- Кнопка возврата внизу -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 6: Лексические нормы (редактирование текста)</p>
+        </div>
+    </footer>
+</body>
+</html>

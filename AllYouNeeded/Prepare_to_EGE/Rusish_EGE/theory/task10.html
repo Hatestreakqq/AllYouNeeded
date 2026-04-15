@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 10 ЕГЭ: правописание приставок</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .formula {
+            background: #4a3f96;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 10. Правописание приставок</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Запишите номера ответов.</p>
+                    <p><span class="badge">Важно!</span> В задании 10 проверяются три основные темы: неизменяемые приставки, приставки на -З/-С, приставки ПРЕ-/ПРИ-, а также Ы/И после приставок и разделительные Ъ/Ь.</p>
+                </div>
+
+                <h3>📌 Три группы приставок</h3>
+                
+                <h4>1️⃣ Неизменяемые приставки (пишутся всегда одинаково)</h4>
+                <p>Их нужно просто запомнить. Они не зависят от произношения.</p>
+                
+                <div class="word-grid">
+                    <span class="word-item">В- (во-)</span>
+                    <span class="word-item">Вы-</span>
+                    <span class="word-item">До-</span>
+                    <span class="word-item">За-</span>
+                    <span class="word-item">На-</span>
+                    <span class="word-item">Над- (надо-)</span>
+                    <span class="word-item">О-</span>
+                    <span class="word-item">Об- (обо-)</span>
+                    <span class="word-item">От- (ото-)</span>
+                    <span class="word-item">Па- (паводок)</span>
+                    <span class="word-item">Пере-</span>
+                    <span class="word-item">По-</span>
+                    <span class="word-item">Под- (подо-)</span>
+                    <span class="word-item">Пра- (прадед)</span>
+                    <span class="word-item">Пред- (предо-)</span>
+                    <span class="word-item">Про-</span>
+                    <span class="word-item">Разо-</span>
+                    <span class="word-item">С- (со-)</span>
+                    <span class="word-item">Су- (сумерки)</span>
+                    <span class="word-item">У-</span>
+                </div>
+
+                <div class="memory-tip">
+                    <strong>🧠 Важно!</strong> Приставки <strong>З-</strong> в русском языке НЕТ! Есть только приставка <strong>С-</strong>.
+                    Слова "здесь", "здание", "здоровье", "зги" — начинаются с корня, а не с приставки.
+                </div>
+
+                <h4>2️⃣ Приставки на -З и -С (пишутся так, как слышатся)</h4>
+                <p>Перед звонкими согласными пишем <strong>-З</strong>, перед глухими — <strong>-С</strong>.</p>
+                
+                <table>
+                    <tr>
+                        <th>Приставки</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Без-/Бес-</td>
+                        <td rowspan="6">Перед звонкими (б,в,г,д,ж,з,л,м,н,р) → З<br>
+                        Перед глухими (к,п,с,т,ф,х,ц,ч,ш,щ) → С</td>
+                        <td>бе<strong>з</strong>умный, бе<strong>с</strong>покойный</td>
+                    </tr>
+                    <tr>
+                        <td>Воз-/Вос-</td>
+                        <td>во<strong>з</strong>дать, во<strong>с</strong>петь</td>
+                    </tr>
+                    <tr>
+                        <td>Вз-/Вс-</td>
+                        <td>в<strong>з</strong>лететь, в<strong>с</strong>порхнуть</td>
+                    </tr>
+                    <tr>
+                        <td>Из-/Ис-</td>
+                        <td>и<strong>з</strong>брать, и<strong>с</strong>портить</td>
+                    </tr>
+                    <tr>
+                        <td>Низ-/Нис-</td>
+                        <td>ни<strong>з</strong>вергнуть, ни<strong>с</strong>ходить</td>
+                    </tr>
+                    <tr>
+                        <td>Раз-/Рас-</td>
+                        <td>ра<strong>з</strong>бег, ра<strong>с</strong>писание</td>
+                    </tr>
+                    <tr>
+                        <td>Через-/Черес-</td>
+                        <td>чере<strong>з</strong>чур, чере<strong>с</strong>полосица</td>
+                    </tr>
+                </table>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Важно запомнить слова-исключения:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>З</strong>десь, <strong>з</strong>дание, <strong>з</strong>доровье, <strong>з</strong>ги — корень начинается с З, это не приставка!</li>
+                        <li><strong>Не</strong>смотря на правило, слово <strong>расчёт</strong> пишется с одной С (корень -чёт-), а <strong>рассчитывать</strong> — с двумя (приставка рас- + корень -счит-).</li>
+                    </ul>
+                </div>
+
+                <h4>3️⃣ Приставки ПРЕ- и ПРИ- (зависят от значения)</h4>
+                
+                <table>
+                    <tr>
+                        <th>Значение приставки ПРИ-</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Приближение</strong></td>
+                        <td>пр<strong>и</strong>ближаться, пр<strong>и</strong>ехать, пр<strong>и</strong>лететь</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Присоединение</strong></td>
+                        <td>пр<strong>и</strong>клеить, пр<strong>и</strong>шить, пр<strong>и</strong>крепить</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Близость (около)</strong></td>
+                        <td>пр<strong>и</strong>школьный, пр<strong>и</strong>морский, пр<strong>и</strong>вокзальный</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Неполнота действия</strong></td>
+                        <td>пр<strong>и</strong>открыть, пр<strong>и</strong>лечь, пр<strong>и</strong>сесть</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Действие в чьих-то интересах</strong></td>
+                        <td>пр<strong>и</strong>беречь, пр<strong>и</strong>прятать</td>
+                    </tr>
+                </table>
+
+                <table style="margin-top: 20px;">
+                    <tr>
+                        <th>Значение приставки ПРЕ-</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>= очень</strong> (высокая степень)</td>
+                        <td>пр<strong>е</strong>мудрый (очень мудрый), пр<strong>е</strong>интересный</td>
+                    </tr>
+                    <tr>
+                        <td><strong>= пере-</strong></td>
+                        <td>пр<strong>е</strong>рвать (перервать), пр<strong>е</strong>ступить (переступить)</td>
+                    </tr>
+                </table>
+
+                <h4>Словарик для запоминания (трудные случаи ПРЕ-/ПРИ-)</h4>
+                <div class="word-grid">
+                    <span class="word-item">пр<strong>и</strong>бывать (на вокзал)</span>
+                    <span class="word-item">пр<strong>е</strong>бывать (в неведении)</span>
+                    <span class="word-item">пр<strong>и</strong>дать (форму)</span>
+                    <span class="word-item">пр<strong>е</strong>дать (друга)</span>
+                    <span class="word-item">пр<strong>и</strong>дел (в храме)</span>
+                    <span class="word-item">пр<strong>е</strong>дел (терпения)</span>
+                    <span class="word-item">пр<strong>и</strong>емник (радио)</span>
+                    <span class="word-item">пр<strong>е</strong>емник (последователь)</span>
+                    <span class="word-item">пр<strong>и</strong>ступить (к работе)</span>
+                    <span class="word-item">пр<strong>е</strong>ступить (закон)</span>
+                    <span class="word-item">пр<strong>и</strong>клонить (ветку)</span>
+                    <span class="word-item">пр<strong>е</strong>клонить (колени)</span>
+                    <span class="word-item">пр<strong>и</strong>творить (дверь)</span>
+                    <span class="word-item">пр<strong>е</strong>творить (в жизнь)</span>
+                </div>
+
+                <h3>📝 Буквы Ы и И после приставок</h3>
+                
+                <table>
+                    <tr>
+                        <th>Условие</th>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>После русских приставок на согласную</td>
+                        <td>пиши <strong>Ы</strong> (вместо И)</td>
+                        <td>пред<strong>ы</strong>дущий, без<strong>ы</strong>дейный, под<strong>ы</strong>тожить</td>
+                    </tr>
+                    <tr>
+                        <td>После приставок сверх-, меж-</td>
+                        <td>пиши <strong>И</strong></td>
+                        <td>сверх<strong>и</strong>нтересный, меж<strong>и</strong>нститутский</td>
+                    </tr>
+                    <tr>
+                        <td>После иноязычных приставок (дез-, суб-, контр-, пан-, пост-)</td>
+                        <td>пиши <strong>И</strong></td>
+                        <td>дез<strong>и</strong>нфекция, контр<strong>и</strong>гра, пост<strong>и</strong>мпрессионизм</td>
+                    </tr>
+                    <tr>
+                        <td>В сложносокращённых словах</td>
+                        <td>пиши <strong>И</strong></td>
+                        <td>спорт<strong>и</strong>нвентарь, пед<strong>и</strong>нститут</td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    <strong>🧠 Запоминалка:</strong> После русских приставок на согласную пишем Ы (кроме меж- и сверх-). После иноязычных — И.
+                </div>
+
+                <h3>✂️ Разделительные Ъ и Ь знаки</h3>
+                
+                <table>
+                    <tr>
+                        <th>Знак</th>
+                        <th>Когда пишется</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Ъ</strong> (твёрдый)</td>
+                        <td>
+                            • после приставок на согласную перед Е, Ё, Ю, Я<br>
+                            • в сложных словах с двух-, трёх-, четырёх-<br>
+                            • в иноязычных словах (адъютант, инъекция)
+                        </td>
+                        <td>
+                            под<strong>ъ</strong>езд, с<strong>ъ</strong>ёмка, об<strong>ъ</strong>явление<br>
+                            двух<strong>ъ</strong>ярусный, трёх<strong>ъ</strong>язычный<br>
+                            ад<strong>ъ</strong>ютант, ин<strong>ъ</strong>екция
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ь</strong> (мягкий)</td>
+                        <td>
+                            • в корне и после корня перед Е, Ё, Ю, Я, И<br>
+                            • в некоторых иноязычных словах перед О
+                        </td>
+                        <td>
+                            в<strong>ь</strong>юга, л<strong>ь</strong>ёт, солов<strong>ь</strong>и<br>
+                            бул<strong>ь</strong>он, почтал<strong>ь</strong>он
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Важно!</strong> После приставок, оканчивающихся на гласную, Ъ не пишется: <strong>по</strong>ехал, <strong>за</strong>явление.</p>
+                </div>
+
+                <h3>📋 Полный список слов с Ъ для запоминания</h3>
+                <div class="word-grid">
+                    <span class="word-item">подъезд</span>
+                    <span class="word-item">съёмка</span>
+                    <span class="word-item">объявление</span>
+                    <span class="word-item">разъярённый</span>
+                    <span class="word-item">изъян</span>
+                    <span class="word-item">объём</span>
+                    <span class="word-item">адъютант</span>
+                    <span class="word-item">инъекция</span>
+                    <span class="word-item">фельдъегерь</span>
+                    <span class="word-item">двухъярусный</span>
+                    <span class="word-item">трёхъязычный</span>
+                    <span class="word-item">сверхъестественный</span>
+                </div>
+
+                <h3>🧠 Алгоритм выполнения задания 10</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Прочитайте все ряды слов</strong> (обычно их 5).</li>
+                    <li><strong>Определите, какая орфограмма пропущена</strong> в каждом слове:
+                        <ul>
+                            <li>Неизменяемая приставка</li>
+                            <li>Приставка на -З/-С</li>
+                            <li>Приставка ПРЕ-/ПРИ-</li>
+                            <li>Ы/И после приставок</li>
+                            <li>Разделительный Ъ/Ь</li>
+                        </ul>
+                    </li>
+                    <li><strong>Вставьте пропущенную букву</strong> в каждом слове.</li>
+                    <li><strong>Найдите ряды, где во всех словах пропущена ОДНА И ТА ЖЕ буква</strong>.</li>
+                    <li><strong>Запишите номера этих рядов</strong> в ответ.</li>
+                </ol>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) бе...вкусный, бе...шумный, ...доровье<br>
+                    2) пр...открыть, пр...школьный, пр...рвать<br>
+                    3) без...нициативный, сверх...нтересный, дез...нформация<br>
+                    4) под...ём, об...явление, с...ёмка<br>
+                    5) пр...бывать (на вокзал), пр...клеить, пр...морский</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) без<strong>в</strong>кусный (з), бе<strong>с</strong>шумный (с), <strong>з</strong>доровье (не приставка) — буквы разные (З, С, З) ❌</li>
+                        <li>2) пр<strong>и</strong>открыть, пр<strong>и</strong>школьный, пр<strong>е</strong>рвать — буквы разные (И, И, Е) ❌</li>
+                        <li>3) без<strong>ы</strong>нициативный (после русской приставки Ы), сверх<strong>и</strong>нтересный (после сверх- И), дез<strong>и</strong>нформация (после иноязычной И) — буквы разные (Ы, И, И) ❌</li>
+                        <li>4) под<strong>ъ</strong>ём, об<strong>ъ</strong>явление, с<strong>ъ</strong>ёмка — везде Ъ ✅</li>
+                        <li>5) пр<strong>и</strong>бывать (приближение), пр<strong>и</strong>клеить (присоединение), пр<strong>и</strong>морский (близость) — везде И ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 45</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) ра...писание, и...пугать, бе...жалостный<br>
+                    2) пр...града, пр...мудрый, пр...рвать<br>
+                    3) под...тожить, пред...стория, без...скусный<br>
+                    4) об...ективный, двух...ядерный, ад...ютант<br>
+                    5) пр...бежище, пр...вратник, пр...стол</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) ра<strong>с</strong>писание (с), и<strong>с</strong>пугать (с), бе<strong>з</strong>жалостный (з) — буквы разные ❌</li>
+                        <li>2) пр<strong>е</strong>града (=пере), пр<strong>е</strong>мудрый (=очень), пр<strong>е</strong>рвать (=пере) — везде Е ✅</li>
+                        <li>3) под<strong>ы</strong>тожить (Ы), пред<strong>ы</strong>стория (Ы), без<strong>ы</strong>скусный (Ы) — везде Ы ✅</li>
+                        <li>4) об<strong>ъ</strong>ективный, двух<strong>ъ</strong>ядерный, ад<strong>ъ</strong>ютант — везде Ъ ✅</li>
+                        <li>5) пр<strong>и</strong>бежище (место, где прибегают), пр<strong>и</strong>вратник (стоящий при вратах), пр<strong>е</strong>стол (пере-? нет, словарное) — буквы разные ❌</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 234</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква.</p>
+                    
+                    <p>1) ...дание, ...доровье, ...десь<br>
+                    2) во...хождение, ни...вергать, ...делать<br>
+                    3) пр...тензия, пр...оритет, пр...ватный<br>
+                    4) транс...ранский, спорт...нвентарь, мед...нститут<br>
+                    5) в...юга, л...ёт, солов...и</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) <strong>з</strong>дание, <strong>з</strong>доровье, <strong>з</strong>десь — везде З (но это корни, а не приставки, но буква одна) ✅</li>
+                        <li>2) во<strong>с</strong>хождение (с), ни<strong>с</strong>вергать (с), <strong>с</strong>делать (с) — везде С ✅</li>
+                        <li>3) пр<strong>е</strong>тензия, пр<strong>и</strong>оритет, пр<strong>и</strong>ватный — словарные слова, буквы разные ❌</li>
+                        <li>4) транс<strong>и</strong>ранский (иноязычная приставка), спорт<strong>и</strong>нвентарь (сложносокр.), мед<strong>и</strong>нститут (сложносокр.) — везде И ✅</li>
+                        <li>5) в<strong>ь</strong>юга, л<strong>ь</strong>ёт, солов<strong>ь</strong>и — везде Ь ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> 1245</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 10: Правописание приставок</p>
+        </div>
+    </footer>
+</body>
+</html>

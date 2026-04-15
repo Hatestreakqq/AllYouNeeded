@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 8 ЕГЭ: синтаксические нормы</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .error-block {
+            background: #fff0f0;
+            border-left: 5px solid #f56565;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .correct-block {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            background: white;
+            vertical-align: top;
+        }
+
+        .error-type-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e7ff;
+        }
+
+        .error-type-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #d53f8c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-number {
+            background: #d53f8c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .example-pair {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-wrong {
+            flex: 1;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #fc8181;
+        }
+
+        .example-correct {
+            flex: 1;
+            background: #f0fff4;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #68d391;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 8. Синтаксические нормы (грамматические ошибки)</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Установите соответствие между грамматическими ошибками и предложениями, в которых они допущены: к каждой позиции первого столбца подберите соответствующую позицию из второго столбца.</p>
+                    <p><span class="badge">Важно!</span> В задании 8 представлены 9 грамматических ошибок (А-Д) и 9 предложений (1-9), среди которых 4 — без ошибок. Нужно найти соответствие для 5 ошибок.</p>
+                </div>
+
+                <h3>📌 Полная классификация грамматических ошибок</h3>
+                <p>В ЕГЭ представлены 9 типов ошибок. Рассмотрим каждый подробно:</p>
+
+                <!-- А -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">А</span> Неправильное употребление падежной формы существительного с предлогом
+                    </div>
+                    <p><strong>Что проверяет:</strong> Умение правильно выбирать падеж после предлогов (благодаря, согласно, вопреки, по окончании, по приезде).</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            благодаря <strong>решения</strong> (Р.п.) <br>
+                            согласно <strong>приказа</strong> (Р.п.) <br>
+                            по приезду <strong>домой</strong> <br>
+                            вопреки <strong>обстоятельствам</strong> (Д.п. - правильно!)
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            благодаря <strong>решению</strong> (Д.п.) <br>
+                            согласно <strong>приказу</strong> (Д.п.) <br>
+                            по приезде <strong>домой</strong> (П.п.) <br>
+                            вопреки <strong>обстоятельствам</strong> (уже Д.п.)
+                        </div>
+                    </div>
+                    <p><strong>Запомните предлоги, требующие Д.п.:</strong> <em>благодаря, согласно, вопреки, навстречу, подобно</em></p>
+                    <p><strong>Производные предлоги с П.п.:</strong> <em>по приезде, по окончании, по завершении, по прибытии</em></p>
+                </div>
+
+                <!-- Б -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">Б</span> Нарушение связи между подлежащим и сказуемым
+                    </div>
+                    <p><strong>Что проверяет:</strong> Согласование подлежащего и сказуемого в роде и числе.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Все, кто <strong>бывали</strong> в Крыму... <br>
+                            МГУ <strong>открыли</strong> новый факультет <br>
+                            Несколько человек <strong>опоздали</strong> (тут верно, а ошибка: <strong>опоздало</strong> - книжный вариант)
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Все, кто <strong>бывал</strong> в Крыму... <br>
+                            МГУ <strong>открыл</strong> новый факультет <br>
+                            Несколько человек <strong>опоздало</strong> (книжн.) / <strong>опоздали</strong> (разг.)
+                        </div>
+                    </div>
+                    <p><strong>Правила:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>С подлежащим <strong>кто</strong> — сказуемое в ед.ч. (те, кто <strong>пришёл</strong>)</li>
+                        <li>Аббревиатуры — по роду главного слова (МГУ — университет, м.р.)</li>
+                        <li>С числительными: пять человек <strong>пришло</strong> (ед.ч.)</li>
+                    </ul>
+                </div>
+
+                <!-- В -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">В</span> Нарушение в построении предложения с несогласованным приложением
+                    </div>
+                    <p><strong>Что проверяет:</strong> Названия в кавычках (книги, фильмы, газеты) не изменяются, если есть родовое слово.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            В романе «Войне и мире» <br>
+                            В газете «Известиях» <br>
+                            К фильму «Анной Карениной»
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            В романе «Война и мир» <br>
+                            В газете «Известия» <br>
+                            К фильму «Анна Каренина»
+                        </div>
+                    </div>
+                    <p><strong>Правило:</strong> Если есть родовое слово (роман, газета, фильм), название в кавычках не склоняется. Если родового слова нет — склоняется: "В «Войне и мире»".</p>
+                </div>
+
+                <!-- Г -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">Г</span> Ошибка в построении предложения с однородными членами
+                    </div>
+                    <p><strong>Что проверяет:</strong> Правильное соединение однородных членов.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Люблю читать книги и <strong>музыку</strong> (разные падежи) <br>
+                            <strong>Не только</strong> способности, <strong>а также</strong> трудолюбие <br>
+                            Посмотрел и <strong>восхитился</strong> фильмом
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Люблю читать книги и <strong>слушать музыку</strong> <br>
+                            <strong>Не только</strong> способности, <strong>но и</strong> трудолюбие <br>
+                            <strong>Посмотрел</strong> фильм и <strong>восхитился</strong> им
+                        </div>
+                    </div>
+                    <p><strong>Частые ошибки:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Смешение видовременных форм глаголов</li>
+                        <li>Неверные двойные союзы (не только..., но и; как..., так и)</li>
+                        <li>Разное управление (люблю (что?) и восхищаюсь (чем?))</li>
+                    </ul>
+                </div>
+
+                <!-- Д -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">Д</span> Неправильное построение предложения с деепричастным оборотом
+                    </div>
+                    <p><strong>Что проверяет:</strong> Действие, обозначаемое деепричастием, должно выполняться тем же лицом, что и действие-сказуемое.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Подъезжая к дому, <strong>собака залаяла</strong> <br>
+                            Открывая дверь, <strong>она скрипнула</strong> <br>
+                            Прочитав книгу, <strong>герои запомнились</strong>
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Подъезжая к дому, <strong>я услышал лай собаки</strong> <br>
+                            Открывая дверь, <strong>он услышал скрип</strong> <br>
+                            Прочитав книгу, <strong>я запомнил героев</strong>
+                        </div>
+                    </div>
+                    <p><strong>Правило:</strong> Деепричастие и глагол должны относиться к одному действующему лицу. Нельзя употреблять деепричастный оборот в безличных предложениях (кроме инфинитива).</p>
+                </div>
+
+                <!-- Е -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">Е</span> Нарушение в построении предложения с причастным оборотом
+                    </div>
+                    <p><strong>Что проверяет:</strong> Согласование причастия с определяемым словом, правильное место оборота.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Одно из чудес, <strong>поразившее</strong> нас <br>
+                            Приехавшие делегаты <strong>на конференцию</strong> <br>
+                            Трава, <strong>скошенная</strong> и <strong>которую</strong> высушили
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Одно из чудес, <strong>поразивших</strong> нас <br>
+                            Делегаты, <strong>приехавшие на конференцию</strong> <br>
+                            Трава, <strong>скошенная и высушенная</strong>
+                        </div>
+                    </div>
+                    <p><strong>Правила:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Причастие согласуется с определяемым словом в роде, числе, падеже</li>
+                        <li>Определяемое слово не может стоять внутри причастного оборота</li>
+                        <li>Нельзя соединять причастный оборот и придаточное предложение союзом "и"</li>
+                    </ul>
+                </div>
+
+                <!-- Ж -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">Ж</span> Неправильное построение предложения с косвенной речью
+                    </div>
+                    <p><strong>Что проверяет:</strong> Замена прямой речи косвенной.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Он сказал, что <strong>"я приду"</strong> <br>
+                            Я спросил, <strong>когда ты приедешь</strong> <br>
+                            Он спросил, <strong>что знаю ли я</strong>
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Он сказал, что <strong>придёт</strong> <br>
+                            Я спросил, <strong>когда он приедет</strong> <br>
+                            Он спросил, <strong>знаю ли я</strong>
+                        </div>
+                    </div>
+                    <p><strong>Правило:</strong> В косвенной речи местоимения и глаголы меняются с 1-го лица на 3-е. Нельзя смешивать прямую и косвенную речь.</p>
+                </div>
+
+                <!-- З -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">З</span> Ошибка в построении сложного предложения
+                    </div>
+                    <p><strong>Что проверяет:</strong> Правильное использование союзов и союзных слов, неоправданное нагромождение придаточных.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Думал о том, <strong>что если</strong> не сдам <br>
+                            Книга, <strong>что</strong> лежала на столе <br>
+                            Я спросил, <strong>что</strong> не хочет ли он
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Думал о том, <strong>что</strong> не сдам <br>
+                            Книга, <strong>которая</strong> лежала на столе <br>
+                            Я спросил, <strong>не хочет</strong> ли он
+                        </div>
+                    </div>
+                    <p><strong>Частые ошибки:</strong> нанизывание союзов (что если), неверное использование "что" вместо "который", употребление указательного слова не в том падеже.</p>
+                </div>
+
+                <!-- И -->
+                <div class="error-type-card">
+                    <div class="error-type-title">
+                        <span class="error-number">И</span> Нарушение видовременной соотнесённости глагольных форм
+                    </div>
+                    <p><strong>Что проверяет:</strong> Глаголы в однородном ряду должны быть одного вида и времени.</p>
+                    
+                    <div class="example-pair">
+                        <div class="example-wrong">
+                            <strong>❌ Неправильно:</strong> <br>
+                            Он <strong>подошёл</strong> к окну и <strong>открывает</strong> его <br>
+                            Книга <strong>даёт</strong> знания и <strong>научила</strong> думать <br>
+                            Она <strong>сидит</strong> у окна и <strong>читала</strong>
+                        </div>
+                        <div class="example-correct">
+                            <strong>✅ Правильно:</strong> <br>
+                            Он <strong>подошёл</strong> к окну и <strong>открыл</strong> его <br>
+                            Книга <strong>даёт</strong> знания и <strong>учит</strong> думать <br>
+                            Она <strong>сидит</strong> у окна и <strong>читает</strong>
+                        </div>
+                    </div>
+                    <p><strong>Правило:</strong> Однородные сказуемые должны стоять в одном времени и виде (оба совершенного или оба несовершенного, оба прошедшего или оба настоящего).</p>
+                </div>
+
+                <h3>📝 Шпаргалка: как определить тип ошибки</h3>
+                <table>
+                    <tr>
+                        <th>Если в предложении...</th>
+                        <th>Тип ошибки</th>
+                    </tr>
+                    <tr>
+                        <td>Есть предлоги <strong>благодаря, согласно, вопреки, по приезде</strong></td>
+                        <td><strong>А</strong> (падежная форма)</td>
+                    </tr>
+                    <tr>
+                        <td>Есть слова <strong>кто, все, МГУ, ООН, несколько человек</strong></td>
+                        <td><strong>Б</strong> (подлежащее-сказуемое)</td>
+                    </tr>
+                    <tr>
+                        <td>Название в кавычках (<strong>роман "Война и мир"</strong>)</td>
+                        <td><strong>В</strong> (несогласованное приложение)</td>
+                    </tr>
+                    <tr>
+                        <td>Двойные союзы (<strong>не только..., но и</strong>) или <strong>разное управление</strong></td>
+                        <td><strong>Г</strong> (однородные члены)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Деепричастный оборот</strong> в начале или конце</td>
+                        <td><strong>Д</strong> (деепричастный оборот)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Причастный оборот</strong> и нарушение согласования</td>
+                        <td><strong>Е</strong> (причастный оборот)</td>
+                    </tr>
+                    <tr>
+                        <td>Смешение прямой и косвенной речи, местоимения <strong>"я"</strong> в придаточной части</td>
+                        <td><strong>Ж</strong> (косвенная речь)</td>
+                    </tr>
+                    <tr>
+                        <td>Два союза подряд (<strong>что если, что хотя</strong>) или лишнее <strong>"то"</strong></td>
+                        <td><strong>З</strong> (сложное предложение)</td>
+                    </tr>
+                    <tr>
+                        <td>Глаголы разного времени в одном ряду (<strong>пришёл и открывает</strong>)</td>
+                        <td><strong>И</strong> (видовременная соотнесённость)</td>
+                    </tr>
+                </table>
+
+                <h3>🧠 Алгоритм выполнения</h3>
+                <ol style="margin-left: 25px; margin-bottom: 30px; line-height: 2;">
+                    <li><strong>Внимательно прочитайте все предложения</strong> (их 9).</li>
+                    <li><strong>Найдите предложения, в которых есть ошибка</strong> (обычно их 5).</li>
+                    <li><strong>Определите тип ошибки</strong> по шпаргалке выше.</li>
+                    <li><strong>Сопоставьте номер предложения с буквой ошибки</strong>.</li>
+                    <li><strong>Проверьте</strong>, что 4 предложения остались без соответствия — они правильные.</li>
+                    <li><strong>Запишите ответ</strong> в виде последовательности цифр (например, 42759).</li>
+                </ol>
+
+                <h3>📝 Тренировочное задание</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Установите соответствие:</strong></p>
+                    
+                    <p><strong>Грамматические ошибки:</strong></p>
+                    <p>А) неправильное употребление падежной формы существительного с предлогом<br>
+                    Б) нарушение связи между подлежащим и сказуемым<br>
+                    В) нарушение в построении предложения с несогласованным приложением<br>
+                    Г) ошибка в построении предложения с однородными членами<br>
+                    Д) неправильное построение предложения с деепричастным оборотом</p>
+                    
+                    <p><strong>Предложения:</strong></p>
+                    <ol>
+                        <li>Благодаря <strong>усилий</strong> врачей больной пошёл на поправку.</li>
+                        <li>Все, кто <strong>бывали</strong> в этом городе, восхищаются его архитектурой.</li>
+                        <li>В романе «Война и мир» Толстой описывает судьбы героев.</li>
+                        <li>Люблю читать книги и <strong>музыку</strong>.</li>
+                        <li>Подъезжая к дому, <strong>собака залаяла</strong>.</li>
+                        <li>МГУ <strong>открыли</strong> новый факультет.</li>
+                        <li>В газете «Известия» опубликована интересная статья.</li>
+                        <li>Он не только талантлив, <strong>а также</strong> трудолюбив.</li>
+                        <li>Согласно <strong>приказа</strong> директора все вышли на работу.</li>
+                    </ol>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1 — А (благодаря + Р.п. вместо Д.п.)</li>
+                        <li>2 — Б (все, кто бывали → все, кто бывал)</li>
+                        <li>3 — без ошибки (В? нет, родовое слово есть, название не склоняется)</li>
+                        <li>4 — Г (разное управление: люблю (что?) и музыку (что?) — надо: слушать музыку)</li>
+                        <li>5 — Д (деепричастие и сказуемое о разных лицах)</li>
+                        <li>6 — Б (МГУ — м.р., надо: открыл)</li>
+                        <li>7 — без ошибки</li>
+                        <li>8 — Г (не только..., но и, а не а также)</li>
+                        <li>9 — А (согласно + Р.п. вместо Д.п.)</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> А-1, Б-2, Г-4, Д-5, (второе Б-6, второе А-9) → последовательность: 1,2,4,5,6,9 — но нужно 5 цифр. Обычно в задании 5 ошибок, здесь их 6 — для тренировки.</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 8: Синтаксические нормы</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 14 ЕГЭ: слитное, раздельное и дефисное написание слов</title>
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .header__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .header__subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #4a3f96;
+            margin-bottom: 20px;
+            border-left: 7px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #5a4faa;
+            margin: 25px 0 15px;
+            background: #f0f3ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .rule-block {
+            background: #f8faff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .important-block {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e7ff;
+            vertical-align: top;
+        }
+
+        .exception {
+            background: #fff3cd;
+            font-weight: 500;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .word-item {
+            background: #e6e9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #4a3f96;
+            font-weight: 500;
+            border: 1px solid #cbd5e0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #4a3f96;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .memory-tip {
+            background: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-row {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-card {
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #e0e7ff;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .comparison {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-item {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .comparison-left {
+            background: #fff0f0;
+            border-left: 5px solid #f56565;
+        }
+
+        .comparison-right {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #4a3f96;
+            margin: 30px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Русский язык ЕГЭ 2026</h1>
+            <p class="header__subtitle">Теория и практика по заданиям</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ссылка на главную через main/index.html -->
+            <a href="../main/index.html" class="back-link">← Назад ко всем заданиям</a>
+
+            <div class="theory-card">
+                <h2>Задание 14. Слитное, раздельное и дефисное написание слов</h2>
+                
+                <div class="rule-block">
+                    <p style="font-size: 1.2rem;"><strong>Формулировка задания:</strong> Определите предложение, в котором оба выделенных слова пишутся СЛИТНО (или РАЗДЕЛЬНО). Раскройте скобки и выпишите эти два слова.</p>
+                    <p><span class="badge">Важно!</span> В задании 14 проверяется написание служебных частей речи (союзов, предлогов, частиц) и наречий, которые нужно отличать от омонимичных сочетаний.</p>
+                </div>
+
+                <h3>📌 Основные группы слов</h3>
+                
+                <div class="section-title">1️⃣ Союзы (всегда слитно)</div>
+                
+                <table>
+                    <tr>
+                        <th>Союз (слитно)</th>
+                        <th>Омонимичное сочетание (раздельно)</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>чтобы</strong> (чтоб)</td>
+                        <td>что бы (местоимение + частица)</td>
+                        <td>Я пришёл, <u>чтобы</u> помочь. / <u>Что бы</u> мне сделать?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>тоже</strong></td>
+                        <td>то же (местоимение + частица)</td>
+                        <td>Я <u>тоже</u> хочу. / Он сделал <u>то же</u> самое.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>также</strong></td>
+                        <td>так же (наречие + частица)</td>
+                        <td>Он <u>также</u> пришёл. / Он <u>так же</u> красив, как и отец.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>причём</strong></td>
+                        <td>при чём (предлог + местоимение)</td>
+                        <td>Он умён, <u>причём</u> скромен. / <u>При чём</u> тут я?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>притом</strong></td>
+                        <td>при том (предлог + местоимение)</td>
+                        <td>Он согласился, <u>притом</u> сразу. / <u>При том</u> доме есть сад.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>итак</strong></td>
+                        <td>и так (союз + наречие)</td>
+                        <td><u>Итак</u>, начнём. / Он устал <u>и так</u> замёрз.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>зато</strong></td>
+                        <td>за то (предлог + местоимение)</td>
+                        <td>Он некрасив, <u>зато</u> умён. / Спасибо <u>за то</u> письмо.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>отчего</strong></td>
+                        <td>от чего (предлог + местоимение)</td>
+                        <td><u>Отчего</u> ты грустишь? / <u>От чего</u> зависит результат?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>почему</strong></td>
+                        <td>по чему (предлог + местоимение)</td>
+                        <td><u>Почему</u> ты ушёл? / <u>По чему</u> ударил?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>потому</strong></td>
+                        <td>по тому (предлог + местоимение)</td>
+                        <td>Он болен, <u>потому</u> не пришёл. / Иди <u>по тому</u> пути.</td>
+                    </tr>
+                </table>
+
+                <div class="memory-tip">
+                    <strong>🧠 Как различить союз и омонимичное сочетание:</strong>
+                    <ul style="margin-left: 20px;">
+                        <li>К местоимению можно задать вопрос, оно указывает на предмет.</li>
+                        <li>Частицу <strong>бы</strong> можно переставить или убрать: <u>Что бы</u> мне сделать? → Что мне сделать?</li>
+                        <li>Частицу <strong>же</strong> можно убрать: <u>То же</u> самое → То самое.</li>
+                        <li>Наречие <strong>так</strong> можно заменить на <strong>как</strong>: <u>Так же</u> красиво → Как же красиво?</li>
+                    </ul>
+                </div>
+
+                <div class="section-title">2️⃣ Предлоги</div>
+                
+                <h4>Производные предлоги (слитно)</h4>
+                <table>
+                    <tr>
+                        <th>Предлог (слитно)</th>
+                        <th>Существительное с предлогом (раздельно)</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td><strong>ввиду</strong> (= из-за)</td>
+                        <td>в виду (иметь в виду)</td>
+                        <td><u>Ввиду</u> дождей экскурсию отменили. / Имей это <u>в виду</u>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>вместо</strong></td>
+                        <td>в место (в какое-то место)</td>
+                        <td>Он пришёл <u>вместо</u> меня. / Попал <u>в место</u> падения.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>вследствие</strong> (= из-за)</td>
+                        <td>в следствие (в судебное следствие)</td>
+                        <td><u>Вследствие</u> болезни он отсутствовал. / Вмешались <u>в следствие</u>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>наподобие</strong> (= как)</td>
+                        <td>на подобие (на сходство)</td>
+                        <td>Фигура <u>наподобие</u> шара. / Обрати внимание <u>на подобие</u> фигур.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>насчёт</strong> (= о)</td>
+                        <td>на счёт (на банковский счёт)</td>
+                        <td>Поговорим <u>насчёт</u> работы. / Положи деньги <u>на счёт</u>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>несмотря на</strong> (= вопреки)</td>
+                        <td>не смотря на (деепричастие)</td>
+                        <td><u>Несмотря на</u> дождь, пошли гулять. / Шёл, <u>не смотря</u> по сторонам.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>невзирая на</strong> (= вопреки)</td>
+                        <td>не взирая на (деепричастие)</td>
+                        <td><u>Невзирая на</u> трудности, он добился цели. / Сидел, <u>не взирая</u> на публику.</td>
+                    </tr>
+                </table>
+
+                <h4>Предлоги, пишущиеся через дефис</h4>
+                <div class="word-grid">
+                    <span class="word-item">из-за</span>
+                    <span class="word-item">из-под</span>
+                    <span class="word-item">по-над</span>
+                    <span class="word-item">по-за</span>
+                    <span class="word-item">для-ради (устар.)</span>
+                </div>
+
+                <h4>Предлоги, пишущиеся раздельно</h4>
+                <div class="word-grid">
+                    <span class="word-item">в виде</span>
+                    <span class="word-item">в связи с</span>
+                    <span class="word-item">в продолжение</span>
+                    <span class="word-item">в течение</span>
+                    <span class="word-item">в заключение</span>
+                    <span class="word-item">в отличие от</span>
+                    <span class="word-item">в целях</span>
+                    <span class="word-item">за счёт</span>
+                    <span class="word-item">по мере</span>
+                    <span class="word-item">по поводу</span>
+                    <span class="word-item">по причине</span>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Важно различать:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>в течение</strong> (предлог, время) — <strong>в течении</strong> (сущ. с предлогом, течение реки)</li>
+                        <li><strong>в продолжение</strong> (предлог, время) — <strong>в продолжении</strong> (сущ. с предлогом, продолжение книги)</li>
+                        <li><strong>в заключение</strong> (предлог, в конце) — <strong>в заключении</strong> (сущ. с предлогом, в тюрьме)</li>
+                    </ul>
+                </div>
+
+                <div class="section-title">3️⃣ Наречия</div>
+                
+                <h4>Слитное написание наречий</h4>
+                <table>
+                    <tr>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Наречия, образованные от существительных, которые не употребляются без предлога</td>
+                        <td>вдребезги, насмарку, дотла, натощак</td>
+                    </tr>
+                    <tr>
+                        <td>Наречия с пространственным значением</td>
+                        <td>вверх, вниз, вдаль, вглубь, вширь, сначала</td>
+                    </tr>
+                    <tr>
+                        <td>Наречия, образованные от кратких прилагательных</td>
+                        <td>влево, направо, засветло, докрасна</td>
+                    </tr>
+                    <tr>
+                        <td>Наречия, образованные от собирательных числительных с приставками в-, на-</td>
+                        <td>вдвое, втрое, надвое</td>
+                    </tr>
+                </table>
+
+                <h4>Раздельное написание наречий</h4>
+                <table>
+                    <tr>
+                        <th>Правило</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Существительное сохранило падежную форму</td>
+                        <td>на корточки, под мышками, за границу</td>
+                    </tr>
+                    <tr>
+                        <td>Между предлогом и словом можно вставить определение</td>
+                        <td>в (полном) одиночестве, на (всём) скаку</td>
+                    </tr>
+                    <tr>
+                        <td>Предлог оканчивается на согласную, а слово начинается на гласную</td>
+                        <td>в обнимку, в упор, в одиночку</td>
+                    </tr>
+                </table>
+
+                <h4>Наречия и наречные сочетания, которые нужно запомнить</h4>
+                
+                <div class="word-grid">
+                    <span class="word-item"><strong>Слитно:</strong> поодиночке</span>
+                    <span class="word-item"><strong>Слитно:</strong> поутру</span>
+                    <span class="word-item"><strong>Слитно:</strong> подчас</span>
+                    <span class="word-item"><strong>Слитно:</strong> сплеча</span>
+                    <span class="word-item"><strong>Слитно:</strong> смолоду</span>
+                    <span class="word-item"><strong>Слитно:</strong> сослепу</span>
+                </div>
+                
+                <div class="word-grid">
+                    <span class="word-item"><strong>Раздельно:</strong> без устали</span>
+                    <span class="word-item"><strong>Раздельно:</strong> до упаду</span>
+                    <span class="word-item"><strong>Раздельно:</strong> на лету</span>
+                    <span class="word-item"><strong>Раздельно:</strong> на ходу</span>
+                    <span class="word-item"><strong>Раздельно:</strong> с разбегу</span>
+                    <span class="word-item"><strong>Раздельно:</strong> с налёта</span>
+                </div>
+
+                <div class="section-title">4️⃣ Частицы</div>
+                
+                <h4>Дефисное написание частиц</h4>
+                <table>
+                    <tr>
+                        <th>Частицы</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>-то, -либо, -нибудь, кое- (кой-)</td>
+                        <td>кто<u>-то</u>, где<u>-либо</u>, когда<u>-нибудь</u>, <u>кое-</u>кто</td>
+                    </tr>
+                    <tr>
+                        <td>-таки (после глаголов и наречий)</td>
+                        <td>сделал<u>-таки</u>, опять<u>-таки</u></td>
+                    </tr>
+                    <tr>
+                        <td>-ка</td>
+                        <td>пойдём<u>-ка</u>, смотри<u>-ка</u></td>
+                    </tr>
+                    <tr>
+                        <td>-де (разг.)</td>
+                        <td>он<u>-де</u> говорил</td>
+                    </tr>
+                </table>
+
+                <h4>Раздельное написание частиц</h4>
+                <div class="word-grid">
+                    <span class="word-item">же (ж)</span>
+                    <span class="word-item">бы (б)</span>
+                    <span class="word-item">ли (ль)</span>
+                    <span class="word-item">ведь</span>
+                    <span class="word-item">вон</span>
+                    <span class="word-item">вот</span>
+                    <span class="word-item">даже</span>
+                    <span class="word-item">уже</span>
+                </div>
+
+                <div class="important-block">
+                    <p><strong>⚠️ Особые случаи:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>то есть</strong> — всегда раздельно</li>
+                        <li><strong>как будто</strong> — всегда раздельно</li>
+                        <li><strong>вряд ли</strong> — всегда раздельно</li>
+                        <li><strong>точь-в-точь</strong> — через дефис</li>
+                        <li><strong>бок о бок</strong> — раздельно</li>
+                        <li><strong>с глазу на глаз</strong> — раздельно</li>
+                    </ul>
+                </div>
+
+                <div class="section-title">5️⃣ Сложные прилагательные и существительные</div>
+                
+                <h4>Дефис в сложных словах</h4>
+                <table>
+                    <tr>
+                        <th>Случай</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Сложные существительные без соединительной гласной</td>
+                        <td>диван-кровать, плащ-палатка</td>
+                    </tr>
+                    <tr>
+                        <td>Названия промежуточных сторон света</td>
+                        <td>юго-запад, норд-ост</td>
+                    </tr>
+                    <tr>
+                        <td>Прилагательные, образованные от существительных через дефис</td>
+                        <td>нью-йоркский, алма-атинский</td>
+                    </tr>
+                    <tr>
+                        <td>Прилагательные, обозначающие оттенки цветов</td>
+                        <td>ярко-красный, иссиня-чёрный</td>
+                    </tr>
+                    <tr>
+                        <td>Прилагательные с первым компонентом на -ико</td>
+                        <td>физико-математический, историко-архивный</td>
+                    </tr>
+                    <tr>
+                        <td>Прилагательные, между частями которых можно поставить И</td>
+                        <td>мясо-молочный (мясной и молочный)</td>
+                    </tr>
+                </table>
+
+                <h4>Слитное написание сложных слов</h4>
+                <table>
+                    <tr>
+                        <th>Случай</th>
+                        <th>Примеры</th>
+                    </tr>
+                    <tr>
+                        <td>Сложные существительные с соединительной гласной О/Е</td>
+                        <td>пароход, птицефабрика</td>
+                    </tr>
+                    <tr>
+                        <td>Сложносокращённые слова</td>
+                        <td>стенгазета, профсоюз</td>
+                    </tr>
+                    <tr>
+                        <td>Прилагательные, образованные от слитных существительных</td>
+                        <td>железнодорожный (железная дорога)</td>
+                    </tr>
+                    <tr>
+                        <td>Прилагательные, первая часть которых — наречие</td>
+                        <td>высокооплачиваемый, быстрорастворимый</td>
+                    </tr>
+                </table>
+
+                <h3>🧠 Алгоритм выполнения задания 14</h3>
+                
+                <div class="algorithm" style="background: #4a3f96; color: white; padding: 20px; border-radius: 10px;">
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Определите часть речи</strong> каждого выделенного слова.</li>
+                        <li><strong>Для союзов:</strong> проверьте, можно ли убрать/переставить частицу (бы, же) — если да, то раздельно.</li>
+                        <li><strong>Для предлогов:</strong> различайте производные предлоги (ввиду, насчёт) и существительные с предлогами (иметь в виду, на счёт).</li>
+                        <li><strong>Для наречий:</strong> проверьте, можно ли вставить слово между предлогом и существительным — если да, то раздельно.</li>
+                        <li><strong>Для частиц:</strong> запомните, какие пишутся через дефис (-то, -либо, -нибудь, кое-).</li>
+                        <li><strong>Сложные слова:</strong> определите, есть ли соединительная гласная, оттенок цвета, равноправные части.</li>
+                        <li><strong>Выпишите два слова</strong> в ответ (так, как они должны писаться).</li>
+                    </ol>
+                </div>
+
+                <h3>📝 Тренировочные задания</h3>
+                
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 1:</strong> Определите предложение, в котором оба выделенных слова пишутся СЛИТНО. Раскройте скобки и выпишите эти два слова.</p>
+                    
+                    <p>1) (В)ТЕЧЕНИЕ дня мы (не)РАЗ вспоминали о встрече.<br>
+                    2) ЧТО(БЫ) ни случилось, я (ТО)ЖЕ приду.<br>
+                    3) Он говорил (ТО)ЖЕ самое, (ПРИ)ЧЁМ очень убедительно.<br>
+                    4) (И)ТАК, начнём (С)НАЧАЛА.<br>
+                    5) Мы договорились (НА)СЧЁТ экскурсии, (ЧТО)БЫ поехать всем классом.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) в течение (предлог, раздельно), не раз (числительное с частицей, раздельно) ❌</li>
+                        <li>2) что бы ни (местоимение + частица, раздельно), тоже (союз, слитно) — одно слитно, одно раздельно ❌</li>
+                        <li>3) то же самое (местоимение + частица, раздельно), причём (союз, слитно) ❌</li>
+                        <li>4) итак (союз, слитно), сначала (наречие, слитно) ✅</li>
+                        <li>5) насчёт (предлог, слитно), чтобы (союз, слитно) ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> итак сначала (или насчёт чтобы — два варианта, выбирайте по заданию)</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 2:</strong> Определите предложение, в котором оба выделенных слова пишутся РАЗДЕЛЬНО. Раскройте скобки и выпишите эти два слова.</p>
+                    
+                    <p>1) (В)ВИДУ непогоды мы остались дома, (ТО)ЖЕ сделали и другие.<br>
+                    2) ЧТО(БЫ) ни случилось, нужно верить (В)СВОИ силы.<br>
+                    3) Он говорил (ТО)ЖЕ, ЧТО(БЫ) мы не сомневались.<br>
+                    4) Мы шли (ПО)ТОМУ берегу, (ПО)ЭТОМУ задерживались.<br>
+                    5) (В)ТЕЧЕНИЕ часа мы плыли (ПО)ТЕЧЕНИЮ реки.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) ввиду (предлог, слитно), тоже (союз, слитно) ❌</li>
+                        <li>2) что бы ни (местоимение + частица, раздельно), в свои (предлог + местоимение, раздельно) ✅</li>
+                        <li>3) то же (местоимение + частица, раздельно), чтобы (союз, слитно) ❌</li>
+                        <li>4) по тому (предлог + местоимение, раздельно), поэтому (наречие, слитно) ❌</li>
+                        <li>5) в течение (предлог, раздельно), по течению (сущ. с предлогом, раздельно) ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> что бы в свои (или в течение по течению — два варианта)</p>
+                </div>
+
+                <div style="background: #f0f3ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Задание 3:</strong> Определите предложение, в котором оба выделенных слова пишутся ЧЕРЕЗ ДЕФИС. Раскройте скобки и выпишите эти два слова.</p>
+                    
+                    <p>1) (ПО)ОСЕННЕМУ лесу бродить (ПО)ОСЕННЕМУ приятно.<br>
+                    2) (КОЕ)КТО из нас (ВСЁ)ТАКИ пришёл.<br>
+                    3) (ЯРКО)КРАСНЫЙ закат разлился (ПО)ВСЮДУ.<br>
+                    4) (ИЗ)ЗА туч выглянуло солнце, и мы (ПО)НОВОМУ увидели мир.<br>
+                    5) Он сделал (ТОЧЬ)В(ТОЧЬ) так, как просили, и был (ПО)СВОЕМУ прав.</p>
+                    
+                    <p><strong>Разбор:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>1) по осеннему (предлог + прил., раздельно), по-осеннему (наречие, через дефис) ❌</li>
+                        <li>2) кое-кто (через дефис), всё-таки (через дефис) ✅</li>
+                        <li>3) ярко-красный (оттенок цвета, через дефис), повсюду (наречие, слитно) ❌</li>
+                        <li>4) из-за (предлог, через дефис), по-новому (наречие, через дефис) ✅</li>
+                        <li>5) точь-в-точь (через дефис), по-своему (наречие, через дефис) ✅</li>
+                    </ul>
+                    
+                    <p style="color: #2e7d32;"><strong>Ответ:</strong> кое-кто всё-таки (или из-за по-новому, или точь-в-точь по-своему)</p>
+                </div>
+
+                <!-- Кнопка возврата внизу (исправлена) -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="../main/index.html" style="background: #667eea; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(102,126,234,0.4); transition: all 0.3s; display: inline-block;">← Вернуться к списку заданий</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p>Теория по заданию 14: Слитное, раздельное и дефисное написание слов</p>
+        </div>
+    </footer>
+</body>
+</html>

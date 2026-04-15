@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1: Логико-смысловые отношения | ЕГЭ Русский язык</title>
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e9d9ff;
+            color: #6b21a5;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+            line-height: 1.2;
+        }
+
+        .task-range {
+            color: #64748b;
+            font-size: 1rem;
+            background: #f1f4f9;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        .back-nav {
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            color: #0f172a;
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .theory-card {
+            background: white;
+            border-radius: 32px;
+            padding: 36px;
+            margin-bottom: 30px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+        }
+
+        .theory-card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .theory-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 36px 0 16px;
+        }
+
+        .theory-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 24px 0 12px;
+        }
+
+        .theory-card p {
+            margin-bottom: 16px;
+            color: #334155;
+        }
+
+        .theory-card ul, .theory-card ol {
+            margin: 12px 0 20px 24px;
+            color: #334155;
+        }
+
+        .theory-card li {
+            margin-bottom: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 600;
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        .example-block {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #6b21a5;
+        }
+
+        .example-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .example-item {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .important-block {
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 24px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .memory-block {
+            background: #e9f2ff;
+            border-left: 5px solid #3b82f6;
+            padding: 24px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .word-item {
+            background: #f1f4f9;
+            padding: 12px 16px;
+            border-radius: 40px;
+            color: #1e293b;
+            font-weight: 500;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .back-to-main {
+            display: inline-block;
+            background: white;
+            color: #0f172a;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+            margin-top: 20px;
+        }
+
+        .back-to-main:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 60px;
+            padding-top: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .theory-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">ЕГЭ 2026 · Русский язык</span>
+            <h1>Задание 1. Логико-смысловые отношения в тексте</h1>
+            <div class="task-range">Задание 1 · базовая сложность · 1 первичный балл</div>
+        </div>
+
+        <div class="back-nav">
+            <a href="../main/index.html" class="back-link">
+                <span>←</span> Назад к списку заданий
+            </a>
+        </div>
+
+        <div class="theory-card">
+            <h2>📌 Формулировка задания</h2>
+            <p>Самостоятельно подберите слово (или сочетание слов), которое должно стоять на месте пропуска в тексте. Это слово должно быть служебной частью речи или вводным словом и обеспечивать логическую связь предложений.</p>
+
+            <h2>✏️ Что нужно знать?</h2>
+            <p>В этом задании проверяется понимание того, <strong>как связаны предложения в тексте</strong>. Вам нужно восстановить пропущенное слово, которое чаще всего является:</p>
+            <ul>
+                <li>Союзом (и, а, но, однако, зато, также, тоже)</li>
+                <li>Союзным словом (который, что, где, куда)</li>
+                <li>Частицей (именно, как раз, лишь, только)</li>
+                <li>Вводным словом (конечно, во-первых, итак, следовательно, например)</li>
+                <li>Местоимением или наречием в связующей функции (поэтому, потому, оттого, здесь, так)</li>
+            </ul>
+
+            <h2>🔗 Основные виды смысловых отношений</h2>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Тип отношений</th>
+                        <th>Союзы и слова-связки</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Причина и следствие</strong></td>
+                        <td>поэтому, так что, в результате, следовательно, значит, из-за этого</td>
+                        <td>Шёл дождь, <strong>поэтому</strong> мы остались дома.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Пояснение, уточнение</strong></td>
+                        <td>то есть, а именно, например, так, как то</td>
+                        <td>Он любил классику, <strong>например</strong> Баха.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Противопоставление</strong></td>
+                        <td>а, но, однако, зато, же, напротив</td>
+                        <td>Она обещала, <strong>но</strong> не пришла.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Дополнение, развитие мысли</strong></td>
+                        <td>также, к тому же, кроме того, при этом</td>
+                        <td>Он талантлив. <strong>Кроме того</strong>, трудолюбив.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Порядок мыслей</strong></td>
+                        <td>во-первых, во-вторых, с одной стороны</td>
+                        <td><strong>Во-первых</strong>, это дёшево.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Итог, вывод</strong></td>
+                        <td>итак, таким образом, следовательно</td>
+                        <td><strong>Итак</strong>, подведём итоги.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2>📋 Словарик средств связи</h2>
+            <div class="word-grid">
+                <span class="word-item">однако</span>
+                <span class="word-item">например</span>
+                <span class="word-item">итак</span>
+                <span class="word-item">во-первых</span>
+                <span class="word-item">следовательно</span>
+                <span class="word-item">поэтому</span>
+                <span class="word-item">кроме того</span>
+                <span class="word-item">напротив</span>
+                <span class="word-item">впрочем</span>
+                <span class="word-item">между тем</span>
+                <span class="word-item">при этом</span>
+                <span class="word-item">тем не менее</span>
+                <span class="word-item">потому что</span>
+                <span class="word-item">благодаря этому</span>
+                <span class="word-item">иначе говоря</span>
+            </div>
+
+            <div class="important-block">
+                <strong>⚠️ ВАЖНО!</strong>
+                <ul style="margin-top: 12px;">
+                    <li>Не путайте союзы и омонимичные части речи: «чтобы» (союз) vs «что бы» (местоимение + частица).</li>
+                    <li>Вводные слова выделяются запятыми, но в задании 1 нужно подобрать само слово.</li>
+                </ul>
+            </div>
+
+            <h2>✅ Алгоритм выполнения</h2>
+            <ol style="margin-left: 20px;">
+                <li>Прочитайте текст целиком, поймите его смысл.</li>
+                <li>Обратите внимание на предложение с пропуском и соседние.</li>
+                <li>Определите, какие отношения связывают эти предложения (противопоставление, причина, следствие, дополнение, пример).</li>
+                <li>Подберите подходящее слово из списка возможных.</li>
+                <li>Проверьте, не нарушает ли это слово грамматической связи.</li>
+                <li>Запишите слово в той форме, в какой оно должно быть в тексте.</li>
+            </ol>
+
+            <h2>📝 Пример из демоверсии</h2>
+            <div class="example-block">
+                <p><strong>Текст:</strong> Многие считают, что достаточно выучить правила, чтобы писать грамотно. (…) это не совсем так: грамотность вырабатывается годами чтения.</p>
+                <p><strong>Анализ:</strong> Первое предложение — мнение, второе — возражение. Нужен противительный союз.</p>
+                <p><strong>Ответ:</strong> ОДНАКО (или НО)</p>
+            </div>
+
+            <h2>✏️ Тренировка</h2>
+            <div style="background: #f8fafc; border-radius: 20px; padding: 24px; margin: 20px 0;">
+                <p>В русском языке много слов, которые пишутся не так, как слышатся. (…), в слове «солнце» мы не произносим звук [л], но на письме его обозначаем.</p>
+                <p><strong>Подсказка:</strong> Здесь второе предложение поясняет первое, приводит пример.</p>
+                <p style="color: #10b981; font-weight: 600; margin-top: 20px;">✅ Ответ: НАПРИМЕР (или ТАК, К ПРИМЕРУ)</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="../main/index.html" class="back-to-main">← Вернуться к списку заданий</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Материалы для подготовки к ЕГЭ по русскому языку 2026</p>
+            <p style="margin-top: 8px;">Задание 1: Логико-смысловые отношения</p>
+        </div>
+    </div>
+</body>
+</html>
